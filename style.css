@@ -414,8 +414,6 @@ section {
     align-items: stretch;
 }
 
-/* All seven category cards have equal height */
-
 #shop-by-category .category-card {
     display: block !important;
     position: relative !important;
@@ -428,8 +426,6 @@ section {
     text-align: center;
     color: #fff;
 }
-
-/* Category image */
 
 #shop-by-category .category-card > img {
     position: absolute;
@@ -444,8 +440,6 @@ section {
 #shop-by-category .category-card:hover > img {
     transform: scale(1.05);
 }
-
-/* Empty category image placeholder */
 
 #shop-by-category .category-card .category-no-image {
     position: absolute !important;
@@ -463,8 +457,6 @@ section {
     font-weight: 600;
     text-align: center;
 }
-
-/* Category text */
 
 #shop-by-category .category-card .category-info {
     position: absolute !important;
@@ -1271,7 +1263,10 @@ section {
     }
 }
 
-/* HOTANI MOVING GRADIENT EFFECT */
+/* ==========================================
+   HOTANI MOVING GRADIENT EFFECT
+   ANNOUNCEMENT BAR
+========================================== */
 
 @keyframes hotaniMovingGradient {
     0% {
@@ -1315,9 +1310,10 @@ section {
     animation: hotaniMovingGradient 7s ease infinite;
 }
 
-
 /* ==========================================
-   HOTANI - PREMIUM FOLLOWING LIGHT BUTTONS
+   HOTANI PREMIUM ANIMATED BUTTON SYSTEM
+   CONTINUOUS GOLDEN GRADIENT
+   MOUSE FOLLOW LIGHT
 ========================================== */
 
 .btn-primary,
@@ -1335,57 +1331,67 @@ section {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #252525 !important;
-    color: #fff !important;
-    border: 1px solid #a9895b !important;
+
+    color: #ffffff !important;
+    background-color: #202020 !important;
+
+    background-image:
+        radial-gradient(
+            circle 120px at var(--spot-x) var(--spot-y),
+            rgba(255, 225, 170, .75),
+            rgba(190, 150, 90, .25) 45%,
+            transparent 75%
+        ),
+        linear-gradient(
+            270deg,
+            #171717,
+            #76552f,
+            #c09a62,
+            #654725,
+            #171717
+        ) !important;
+
+    background-size:
+        100% 100%,
+        400% 400% !important;
+
+    background-position:
+        center,
+        0% 50%;
+
+    background-repeat: no-repeat;
+
+    border: 1px solid #b38b59 !important;
     border-radius: 5px;
+
     font-weight: 600;
-    letter-spacing: .4px;
+    letter-spacing: .5px;
+
+    animation: hotaniButtonGradient 7s ease infinite;
+
     transition:
         transform .3s ease,
         box-shadow .3s ease,
         border-color .3s ease;
 }
 
-/* FOLLOWING GOLDEN LIGHT */
+/* CONTINUOUS MOVING GRADIENT */
 
-.btn-primary::after,
-.btn-outline::after,
-.hero-button::after,
-.custom-design-button::after,
-.stock-button::after,
-.view-all-button::after,
-.add-to-cart-btn::after,
-.checkout-button::after,
-.newsletter-form button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(
-        circle 110px at var(--spot-x) var(--spot-y),
-        rgba(226, 190, 125, .48),
-        rgba(179, 139, 89, .16) 45%,
-        transparent 75%
-    );
-    opacity: 0;
-    transition: opacity .25s ease;
+@keyframes hotaniButtonGradient {
+    0% {
+        background-position: center, 0% 50%;
+    }
+
+    50% {
+        background-position: center, 100% 50%;
+    }
+
+    100% {
+        background-position: center, 0% 50%;
+    }
 }
 
-.btn-primary:hover::after,
-.btn-outline:hover::after,
-.hero-button:hover::after,
-.custom-design-button:hover::after,
-.stock-button:hover::after,
-.view-all-button:hover::after,
-.add-to-cart-btn:hover::after,
-.checkout-button:hover::after,
-.newsletter-form button:hover::after {
-    opacity: 1;
-}
-
-/* HOVER EFFECT */
+/* BUTTON HOVER */
 
 .btn-primary:hover,
 .btn-outline:hover,
@@ -1397,13 +1403,14 @@ section {
 .checkout-button:hover,
 .newsletter-form button:hover {
     transform: translateY(-3px);
-    border-color: #e1c18e !important;
+    border-color: #f1d19b !important;
+
     box-shadow:
-        0 5px 18px rgba(179, 139, 89, .22),
-        0 0 12px rgba(179, 139, 89, .12);
+        0 5px 20px rgba(179,139,89,.35),
+        0 0 15px rgba(179,139,89,.2);
 }
 
-/* CLICK EFFECT */
+/* BUTTON PRESS */
 
 .btn-primary:active,
 .btn-outline:active,
@@ -1414,10 +1421,34 @@ section {
 .add-to-cart-btn:active,
 .checkout-button:active,
 .newsletter-form button:active {
-    transform: scale(.97);
+    transform: scale(.96);
 }
 
-/* ACCESSIBILITY */
+/* MOBILE BUTTON GRADIENT */
+
+@media (hover: none) {
+    .btn-primary,
+    .btn-outline,
+    .hero-button,
+    .custom-design-button,
+    .stock-button,
+    .view-all-button,
+    .add-to-cart-btn,
+    .checkout-button,
+    .newsletter-form button {
+        background-image:
+            linear-gradient(
+                270deg,
+                #171717,
+                #76552f,
+                #c09a62,
+                #654725,
+                #171717
+            ) !important;
+    }
+}
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     .btn-primary,
@@ -1428,7 +1459,11 @@ section {
     .view-all-button,
     .add-to-cart-btn,
     .checkout-button,
-    .newsletter-form button {
+    .newsletter-form button,
+    #announcement-bar,
+    .announcement-bar,
+    .gradient-moving {
+        animation: none !important;
         transition: none !important;
     }
 }
