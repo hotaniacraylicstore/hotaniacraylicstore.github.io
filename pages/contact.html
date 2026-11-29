@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Contact Us | HOTANI ACRYLIC STORE</title>
     <link rel="stylesheet" href="../style.css">
 
@@ -16,30 +17,42 @@
 
         .contact-heading {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
         }
 
         .contact-heading h1 {
-            font-size: 34px;
+            font-size: 36px;
             margin-bottom: 12px;
         }
 
         .contact-heading p {
             color: #777;
+            line-height: 1.7;
         }
 
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 25px;
         }
 
         .contact-card {
-            padding: 30px 25px;
+            padding: 35px 22px;
             border: 1px solid #e5e5e5;
             border-radius: 12px;
             text-align: center;
-            background: #fff;
+            background: white;
+            transition: .3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+        }
+
+        .contact-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
         }
 
         .contact-card h2 {
@@ -50,19 +63,61 @@
         .contact-card p {
             color: #777;
             line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #171717;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: .3s;
+        }
+
+        .contact-btn:hover {
+            background: #b58b55;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
         }
 
         .contact-note {
-            margin-top: 35px;
-            padding: 25px;
+            margin-top: 40px;
+            padding: 35px 20px;
             text-align: center;
             background: #f7f7f7;
             border-radius: 12px;
         }
 
-        @media (max-width: 600px) {
+        .contact-note h2 {
+            margin-bottom: 12px;
+        }
+
+        .contact-note p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin: 35px 0;
+            color: #171717;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 750px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
             .contact-heading h1 {
-                font-size: 27px;
+                font-size: 28px;
             }
         }
     </style>
@@ -74,35 +129,73 @@
 
         <div class="contact-heading">
             <h1>Contact Us</h1>
-            <p>We would love to hear from you. Get in touch with HOTANI ACRYLIC STORE.</p>
+            <p>
+                We're always happy to help you.
+                Contact HOTANI ACRYLIC STORE for orders and inquiries.
+            </p>
         </div>
 
         <div class="contact-grid">
 
             <div class="contact-card">
-                <h2>Customer Support</h2>
-                <p>Have a question about our products or services? Our contact details will be added here soon.</p>
+                <div class="contact-icon">💬</div>
+                <h2>WhatsApp Support</h2>
+                <p>
+                    Have questions about products, prices or designs?
+                    Chat with us directly on WhatsApp.
+                </p>
+                <a
+                    href="https://wa.me/923096789111"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact-btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
             </div>
 
             <div class="contact-card">
-                <h2>Order Assistance</h2>
-                <p>Need help with an order? Order support information will be available here soon.</p>
+                <div class="contact-icon">📞</div>
+                <h2>Call Us</h2>
+                <p>
+                    Need assistance? Call us for product
+                    information and order support.
+                </p>
+                <a
+                    href="tel:+923096789111"
+                    class="contact-btn">
+                    Call Now
+                </a>
             </div>
 
             <div class="contact-card">
-                <h2>Business Inquiries</h2>
-                <p>For business and custom product inquiries, contact information will be added soon.</p>
+                <div class="contact-icon">🎨</div>
+                <h2>Custom Orders</h2>
+                <p>
+                    Want a personalized acrylic design?
+                    Submit your name, size and design requirements.
+                </p>
+                <a
+                    href="custom-order.html"
+                    class="contact-btn">
+                    Place Custom Order
+                </a>
             </div>
 
         </div>
 
         <div class="contact-note">
             <h2>We're Here to Help!</h2>
-            <p>Thank you for choosing HOTANI ACRYLIC STORE.</p>
+            <p>
+                Thank you for choosing HOTANI ACRYLIC STORE.
+                Your satisfaction is our priority.
+            </p>
         </div>
+
+        <a href="../index.html" class="back-home">
+            ← Back to Home
+        </a>
 
     </main>
 
 </body>
 </html>
-
