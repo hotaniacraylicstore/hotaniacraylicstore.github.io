@@ -1,10 +1,13 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   ALTERNATING ROW SCROLL ANIMATION
+   PROFESSIONAL FULL CARD SCROLL ANIMATION
+
    ROW 1: RIGHT TO LEFT
    ROW 2: LEFT TO RIGHT
    REPEATS ON SCROLL UP AND DOWN
+
+   FULL CARD CONTENT MOVES TOGETHER
 ========================================== */
 
 (function () {
@@ -35,7 +38,7 @@
         ".video-grid"
     ].join(",");
 
-    const ROW_TOLERANCE = 12;
+    const ROW_TOLERANCE = 15;
 
     const observedCards = new WeakSet();
     const allCards = new Set();
@@ -51,6 +54,7 @@
     ).matches;
 
     if (reduceMotion) {
+
         document.querySelectorAll(CARD_SELECTOR).forEach(card => {
             card.classList.add(
                 "hotani-scroll-card",
@@ -59,12 +63,14 @@
         });
 
         const motionObserver = new MutationObserver(() => {
+
             document.querySelectorAll(CARD_SELECTOR).forEach(card => {
                 card.classList.add(
                     "hotani-scroll-card",
                     "hotani-card-visible"
                 );
             });
+
         });
 
         motionObserver.observe(document.body, {
@@ -77,32 +83,41 @@
 
     /* ======================================
        INTERSECTION OBSERVER
-       REPLAYS ON EVERY RE-ENTRY
+       REPLAY ON EVERY SCROLL ENTRY
     ====================================== */
 
     const revealObserver = new IntersectionObserver(
         entries => {
+
             entries.forEach(entry => {
+
                 const card = entry.target;
 
                 if (entry.isIntersecting) {
+
                     card.classList.add("hotani-card-visible");
+
                 } else {
+
                     card.classList.remove("hotani-card-visible");
+
                 }
+
             });
+
         },
         {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px"
+            threshold: 0.08,
+            rootMargin: "0px 0px -30px 0px"
         }
     );
 
     /* ======================================
-       COLLECT CARDS
+       COLLECT COMPLETE OUTER CARDS
     ====================================== */
 
     function collectCards(root = document) {
+
         const foundCards = [];
 
         if (
@@ -114,37 +129,55 @@
         }
 
         if (root.querySelectorAll) {
+
             root.querySelectorAll(CARD_SELECTOR).forEach(card => {
                 foundCards.push(card);
             });
+
         }
 
         foundCards.forEach(card => {
+
             if (!allCards.has(card)) {
+
                 allCards.add(card);
+
+                // Animation applies to the complete outer card
                 card.classList.add("hotani-scroll-card");
+
             }
+
         });
+
     }
 
     /* ======================================
-       FIND ROWS INSIDE EACH GRID
+       FIND GRID
     ====================================== */
 
     function getGrid(card) {
+
         return card.closest(GRID_SELECTOR) || card.parentElement;
+
     }
 
+    /* ======================================
+       ASSIGN ALTERNATING ROW DIRECTIONS
+    ====================================== */
+
     function assignAlternatingRows() {
+
         const groups = new Map();
 
         allCards.forEach(card => {
+
             if (!card.isConnected) {
+
                 allCards.delete(card);
+
                 return;
             }
 
-            /* Ignore hidden cards until they become visible */
             if (
                 card.getClientRects().length === 0 ||
                 card.offsetWidth === 0
@@ -167,76 +200,89 @@
                 top: rect.top,
                 left: rect.left
             });
-        });
 
-        /* Process each grid independently */
+        });
 
         groups.forEach(cards => {
 
             cards.sort((a, b) => {
+
                 return a.top - b.top || a.left - b.left;
+
             });
 
             const rows = [];
 
             cards.forEach(item => {
+
                 let matchingRow = rows.find(row => {
+
                     return Math.abs(row.top - item.top) <= ROW_TOLERANCE;
+
                 });
 
                 if (!matchingRow) {
+
                     matchingRow = {
                         top: item.top,
                         cards: []
                     };
 
                     rows.push(matchingRow);
+
                 }
 
                 matchingRow.cards.push(item);
+
             });
 
             rows.sort((a, b) => a.top - b.top);
 
-            /* Alternate direction row by row */
-
             rows.forEach((row, rowIndex) => {
+
+                // Row 1: Right to Left
+                // Row 2: Left to Right
+                // Row 3: Right to Left
 
                 const fromLeft = rowIndex % 2 === 1;
 
                 row.cards.forEach(item => {
 
-                    if (fromLeft) {
-                        item.card.classList.add("hotani-from-left");
-                    } else {
-                        item.card.classList.remove("hotani-from-left");
-                    }
+                    item.card.classList.toggle(
+                        "hotani-from-left",
+                        fromLeft
+                    );
 
                 });
 
             });
 
         });
+
     }
 
     /* ======================================
-       OBSERVE NEW CARDS
+       OBSERVE COMPLETE CARDS
     ====================================== */
 
     function observeCards() {
+
         allCards.forEach(card => {
 
             if (!observedCards.has(card)) {
+
                 observedCards.add(card);
+
                 revealObserver.observe(card);
+
             }
 
         });
+
     }
 
     /* ======================================
-       SCHEDULE UPDATE
-       PREVENTS REPEATED LAYOUT CALCULATIONS
+       UPDATE ANIMATION
     ====================================== */
 
     function scheduleUpdate() {
@@ -256,10 +302,11 @@
             observeCards();
 
         });
+
     }
 
     /* ======================================
-       WATCH DYNAMICALLY ADDED PRODUCTS
+       DYNAMIC PRODUCTS AND CONTENT
     ====================================== */
 
     const mutationObserver = new MutationObserver(mutations => {
@@ -271,8 +318,11 @@
             mutation.addedNodes.forEach(node => {
 
                 if (node.nodeType === 1) {
+
                     collectCards(node);
+
                     shouldUpdate = true;
+
                 }
 
             });
@@ -280,7 +330,9 @@
         });
 
         if (shouldUpdate) {
+
             scheduleUpdate();
+
         }
 
     });
@@ -291,8 +343,7 @@
     });
 
     /* ======================================
-       WINDOW RESIZE
-       RECALCULATE ROWS FOR MOBILE/TABLET
+       RESIZE SUPPORT
     ====================================== */
 
     window.addEventListener("resize", scheduleUpdate, {
