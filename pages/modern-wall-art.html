@@ -1,11 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Modern Wall Art | HOTANI ACRYLIC STORE</title>
-    <meta name="description" content="Explore modern wall art designs at HOTANI ACRYLIC STORE.">
+
+    <meta name="description"
+        content="Explore modern wall art designs at HOTANI ACRYLIC STORE.">
+
     <link rel="stylesheet" href="../style.css">
 
     <style>
@@ -72,6 +77,26 @@
             margin-bottom: 12px;
         }
 
+        .category-old-price {
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+
+        .category-sale-price {
+            color: #c0392b;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
         .view-details {
             display: inline-block;
             padding: 10px 18px;
@@ -100,7 +125,10 @@
         <a href="../index.html" style="font-size:22px;font-weight:bold;">
             HOTANI ACRYLIC STORE
         </a>
-        <a href="../index.html" style="float:right;">Home</a>
+
+        <a href="../index.html" style="float:right;">
+            Home
+        </a>
     </header>
 
     <nav style="padding:15px 4%;background:#f7f7f7;">
@@ -124,9 +152,15 @@
         © 2026 HOTANI ACRYLIC STORE. All Rights Reserved.
     </footer>
 
+    <!-- PRODUCT DATABASE -->
     <script src="../data/products.js"></script>
 
+    <!-- MODERN WALL ART PRODUCTS -->
+    <script src="../products/modern-wall-art/kashmiri-leaf-wall-decor/product.js"></script>
+
+    <!-- DISPLAY PRODUCTS -->
     <script>
+
         const container = document.getElementById("category-products");
 
         const products = window.HOTANI_GET_PRODUCTS_BY_CATEGORY
@@ -146,14 +180,15 @@
             container.innerHTML = products.map(product => {
 
                 const price = Number(product.offerPrice) > 0
-                    ? product.offerPrice
-                    : product.price;
+                    ? Number(product.offerPrice)
+                    : Number(product.price);
 
                 const detailLink =
                     "product-details.html?id=" +
                     encodeURIComponent(product.id);
 
                 return `
+
                     <div class="category-product">
 
                         <a class="product-image" href="${detailLink}">
@@ -166,10 +201,26 @@
 
                         <div class="category-product-info">
 
+                            ${product.badge
+                                ? `<span class="category-badge">${product.badge}</span>`
+                                : ""
+                            }
+
                             <h3>${product.name}</h3>
 
                             <p class="category-price">
-                                Rs. ${Number(price).toLocaleString("en-PK")}
+
+                                ${Number(product.offerPrice) > 0
+                                    ? `<span class="category-old-price">
+                                        Rs. ${Number(product.price).toLocaleString("en-PK")}
+                                       </span>`
+                                    : ""
+                                }
+
+                                <strong class="category-sale-price">
+                                    Rs. ${price.toLocaleString("en-PK")}
+                                </strong>
+
                             </p>
 
                             <a class="view-details" href="${detailLink}">
@@ -179,11 +230,13 @@
                         </div>
 
                     </div>
+
                 `;
 
             }).join("");
 
         }
+
     </script>
 
 </body>
