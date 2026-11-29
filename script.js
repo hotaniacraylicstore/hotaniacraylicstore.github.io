@@ -29,6 +29,9 @@
         // WALL CLOCK PRODUCTS
         "products/wall-clocks/luxury-gold-black-roman-numeral/product.js",
 
+        // MODERN WALL ART PRODUCTS
+        "products/modern-wall-art/kashmiri-leaf-wall-decor/product.js",
+
         // PRODUCT DISPLAY
         "products/render-products.js",
 
