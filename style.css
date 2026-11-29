@@ -1431,28 +1431,42 @@ section {
 }
 
 /* ==========================================
-   HOTANI - SMOOTH CARD SCROLL REVEAL
+   HOTANI - ALTERNATING ROW SCROLL ANIMATION
+   ROW 1 RIGHT / ROW 2 LEFT / ROW 3 RIGHT
 ========================================== */
 
 .hotani-scroll-card {
     opacity: 0;
-    transform: translateX(65px);
+
+    /* Default direction: Right to Left */
+    translate: 100px 0;
+
     transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
+        opacity 1.4s ease,
+        translate 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: opacity, translate;
 }
+
+/* Alternate rows: Left to Right */
+
+.hotani-scroll-card.hotani-from-left {
+    translate: -100px 0;
+}
+
+/* Card reaches original position */
 
 .hotani-scroll-card.hotani-card-visible {
     opacity: 1;
-    transform: translateX(0);
+    translate: 0 0;
 }
 
-/* Accessibility */
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
     .hotani-scroll-card {
         opacity: 1;
-        transform: none;
+        translate: none;
         transition: none;
     }
 }
