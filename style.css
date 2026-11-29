@@ -1429,3 +1429,30 @@ section {
         transition: none !important;
     }
 }
+
+/* ==========================================
+   HOTANI - SMOOTH CARD SCROLL REVEAL
+========================================== */
+
+.hotani-scroll-card {
+    opacity: 0;
+    transform: translateX(65px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.hotani-scroll-card.hotani-card-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hotani-scroll-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
