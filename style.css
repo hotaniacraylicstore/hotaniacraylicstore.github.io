@@ -53,7 +53,7 @@
         background-position .15s ease;
 }
 
-/* NORMAL CONTINUOUS GRADIENT */
+/* NORMAL MOVING GRADIENT */
 
 @keyframes hotaniButtonGradient {
 
@@ -71,7 +71,7 @@
 
 }
 
-/* MOUSE ENTER - PAUSE ANIMATION */
+/* MOUSE HOVER - PAUSE AND FOLLOW */
 
 .btn-primary:hover,
 .btn-outline:hover,
