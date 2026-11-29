@@ -1478,3 +1478,73 @@ section {
         transition: none !important;
     }
 }
+
+/* ==========================================
+   HOTANI MOBILE WIDTH + WHATSAPP FIX
+========================================== */
+
+@media (max-width: 768px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    #hotani-site-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    img,
+    video,
+    iframe {
+        max-width: 100%;
+    }
+
+    .whatsapp-float {
+        position: fixed !important;
+
+        right: 12px !important;
+        left: auto !important;
+
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+
+        width: 54px !important;
+        height: 54px !important;
+
+        min-width: 54px;
+        min-height: 54px;
+
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        z-index: 99999 !important;
+
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    .whatsapp-float svg {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .whatsapp-float {
+        right: 10px !important;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+}
