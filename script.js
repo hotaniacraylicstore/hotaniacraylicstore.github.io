@@ -77,7 +77,7 @@
         ".newsletter-form button"
     ].join(",");
 
-    // Mouse movement: move the SAME gradient
+    // SAME GRADIENT FOLLOWS THE MOUSE
     document.addEventListener("pointermove", function (event) {
 
         if (event.pointerType !== "mouse") {
@@ -105,16 +105,18 @@
         const x = ((event.clientX - rect.left) / rect.width) * 100;
         const y = ((event.clientY - rect.top) / rect.height) * 100;
 
+        const safeX = Math.max(0, Math.min(100, x));
+        const safeY = Math.max(0, Math.min(100, y));
+
         button.style.setProperty(
             "--mouse-gradient-position",
-            Math.max(0, Math.min(100, x)) + "% " +
-            Math.max(0, Math.min(100, y)) + "%"
+            safeX + "% " + safeY + "%"
         );
 
     }, { passive: true });
 
 
-    // Remove mouse position when pointer leaves button
+    // MOUSE LEAVES BUTTON - REMOVE MOUSE POSITION
     document.addEventListener("pointerout", function (event) {
 
         if (event.pointerType !== "mouse") {
@@ -135,6 +137,7 @@
 
         const nextTarget = event.relatedTarget;
 
+        // Do not reset when moving between children of the same button
         if (
             nextTarget &&
             typeof nextTarget.closest === "function" &&
