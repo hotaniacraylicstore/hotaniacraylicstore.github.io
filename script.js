@@ -62,7 +62,7 @@
     ];
 
     /* ==========================================
-       HOTANI - MOUSE FOLLOW GOLDEN LIGHT
+       HOTANI - INTERACTIVE GOLDEN GRADIENT
     ========================================== */
 
     const buttonSelector = [
@@ -77,6 +77,7 @@
         ".newsletter-form button"
     ].join(",");
 
+    // Mouse movement: move the SAME gradient
     document.addEventListener("pointermove", function (event) {
 
         if (event.pointerType !== "mouse") {
@@ -97,11 +98,52 @@
 
         const rect = button.getBoundingClientRect();
 
-        const mouseX = event.clientX - rect.left;
-        const mouseY = event.clientY - rect.top;
+        if (!rect.width || !rect.height) {
+            return;
+        }
 
-        button.style.setProperty("--spot-x", mouseX + "px");
-        button.style.setProperty("--spot-y", mouseY + "px");
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+        button.style.setProperty(
+            "--mouse-gradient-position",
+            Math.max(0, Math.min(100, x)) + "% " +
+            Math.max(0, Math.min(100, y)) + "%"
+        );
+
+    }, { passive: true });
+
+
+    // Remove mouse position when pointer leaves button
+    document.addEventListener("pointerout", function (event) {
+
+        if (event.pointerType !== "mouse") {
+            return;
+        }
+
+        const target = event.target;
+
+        if (!target || typeof target.closest !== "function") {
+            return;
+        }
+
+        const button = target.closest(buttonSelector);
+
+        if (!button) {
+            return;
+        }
+
+        const nextTarget = event.relatedTarget;
+
+        if (
+            nextTarget &&
+            typeof nextTarget.closest === "function" &&
+            nextTarget.closest(buttonSelector) === button
+        ) {
+            return;
+        }
+
+        button.style.removeProperty("--mouse-gradient-position");
 
     }, { passive: true });
 
