@@ -19,7 +19,7 @@
         {
             id: "modern-wall-art",
             name: "Modern Wall Art",
-            link: "/pages/modern-wall-art.html"
+            link: "/pages/product-details.html?id=kashmiri-leaf-wall-decor"
         },
         {
             id: "acrylic-mirrors",
@@ -70,30 +70,15 @@
                             item.category === category.id && item.image
                         );
 
-                        const image = product
-                            ? product.image
-                            : "";
+                        const image = product ? product.image : "";
 
                         return `
-                            <a
-                                href="${category.link}"
-                                class="category-card"
-                            >
+                            <a href="${category.link}" class="category-card">
 
                                 ${
                                     image
-                                    ? `
-                                        <img
-                                            src="${image}"
-                                            alt="${category.name}"
-                                            loading="lazy"
-                                        >
-                                    `
-                                    : `
-                                        <div class="category-no-image">
-                                            Products Coming Soon
-                                        </div>
-                                    `
+                                    ? `<img src="${image}" alt="${category.name}" loading="lazy">`
+                                    : `<div class="category-no-image">Products Coming Soon</div>`
                                 }
 
                                 <div class="category-info">
