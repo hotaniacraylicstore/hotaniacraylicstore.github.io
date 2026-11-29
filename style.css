@@ -1258,7 +1258,9 @@ section {
     }
 }
 
-/* HOTANI MOVING GRADIENT EFFECT */
+/* ==========================================
+   HOTANI MOVING GRADIENT EFFECT
+========================================== */
 
 @keyframes hotaniMovingGradient {
     0% {
@@ -1304,7 +1306,6 @@ section {
 
 /* ==========================================
    HOTANI PREMIUM ANIMATED BUTTON SYSTEM
-   CONTINUOUS GRADIENT + MOUSE CONTROL
 ========================================== */
 
 .btn-primary,
@@ -1338,7 +1339,7 @@ section {
         border-color .3s ease;
 }
 
-/* NORMAL MOVING GRADIENT */
+/* BUTTON GRADIENT */
 
 @keyframes hotaniButtonGradient {
     0% {
@@ -1354,7 +1355,7 @@ section {
     }
 }
 
-/* MOUSE HOVER - PAUSE AND FOLLOW */
+/* MOUSE HOVER */
 
 .btn-primary:hover,
 .btn-outline:hover,
@@ -1410,9 +1411,57 @@ section {
     }
 }
 
-/* REDUCED MOTION */
+/* ==========================================
+   HOTANI GLOBAL SCROLL REVEAL ANIMATION
+
+   CARDS + TEXT + HEADINGS + CONTENT
+
+   ROW 1: RIGHT TO LEFT
+   ROW 2: LEFT TO RIGHT
+   REPEATS ON SCROLL UP AND DOWN
+========================================== */
+
+.hotani-scroll-card,
+.hotani-scroll-element {
+    opacity: 0;
+
+    /* Default direction: Right to Left */
+    translate: 100px 0;
+
+    transition:
+        opacity 1.4s ease,
+        translate 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: opacity, translate;
+}
+
+/* ALTERNATE ROW: LEFT TO RIGHT */
+
+.hotani-scroll-card.hotani-from-left,
+.hotani-scroll-element.hotani-from-left {
+    translate: -100px 0;
+}
+
+/* VISIBLE STATE */
+
+.hotani-scroll-card.hotani-card-visible,
+.hotani-scroll-element.hotani-card-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .hotani-scroll-card,
+    .hotani-scroll-element {
+        opacity: 1;
+        translate: none;
+        transition: none;
+        will-change: auto;
+    }
+
     .btn-primary,
     .btn-outline,
     .hero-button,
@@ -1427,46 +1476,5 @@ section {
     .gradient-moving {
         animation: none !important;
         transition: none !important;
-    }
-}
-
-/* ==========================================
-   HOTANI - ALTERNATING ROW SCROLL ANIMATION
-   ROW 1 RIGHT / ROW 2 LEFT / ROW 3 RIGHT
-========================================== */
-
-.hotani-scroll-card {
-    opacity: 0;
-
-    /* Default direction: Right to Left */
-    translate: 100px 0;
-
-    transition:
-        opacity 1.4s ease,
-        translate 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-
-    will-change: opacity, translate;
-}
-
-/* Alternate rows: Left to Right */
-
-.hotani-scroll-card.hotani-from-left {
-    translate: -100px 0;
-}
-
-/* Card reaches original position */
-
-.hotani-scroll-card.hotani-card-visible {
-    opacity: 1;
-    translate: 0 0;
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    .hotani-scroll-card {
-        opacity: 1;
-        translate: none;
-        transition: none;
     }
 }
