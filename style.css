@@ -1315,14 +1315,11 @@ section {
     animation: hotaniMovingGradient 7s ease infinite;
 }
 
+
 /* ==========================================
-   HOTANI ACRYLIC STORE
-   PREMIUM BUTTON ANIMATIONS
+   HOTANI - PREMIUM FOLLOWING LIGHT BUTTONS
 ========================================== */
 
-/* ALL BUTTONS BASE EFFECT */
-
-button,
 .btn-primary,
 .btn-outline,
 .hero-button,
@@ -1332,158 +1329,82 @@ button,
 .add-to-cart-btn,
 .checkout-button,
 .newsletter-form button {
+    --spot-x: 50%;
+    --spot-y: 50%;
+
     position: relative;
+    isolation: isolate;
     overflow: hidden;
+    background: #252525 !important;
+    color: #fff !important;
+    border: 1px solid #a9895b !important;
+    border-radius: 5px;
+    font-weight: 600;
+    letter-spacing: .4px;
     transition:
-        background 0.35s ease,
-        color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease,
-        transform 0.35s ease;
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
 }
 
-/* GOLDEN SHINE EFFECT */
+/* FOLLOWING GOLDEN LIGHT */
 
-.btn-primary::before,
-.hero-button::before,
-.custom-design-button::before,
-.stock-button::before,
-.view-all-button::before,
-.add-to-cart-btn::before,
-.checkout-button::before,
-.newsletter-form button::before {
+.btn-primary::after,
+.btn-outline::after,
+.hero-button::after,
+.custom-design-button::after,
+.stock-button::after,
+.view-all-button::after,
+.add-to-cart-btn::after,
+.checkout-button::after,
+.newsletter-form button::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: -120%;
-    width: 70%;
-    height: 100%;
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255,255,255,0.35),
-        transparent
-    );
-    transform: skewX(-20deg);
-    transition: left 0.65s ease;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
+    background: radial-gradient(
+        circle 110px at var(--spot-x) var(--spot-y),
+        rgba(226, 190, 125, .48),
+        rgba(179, 139, 89, .16) 45%,
+        transparent 75%
+    );
+    opacity: 0;
+    transition: opacity .25s ease;
 }
 
-.btn-primary:hover::before,
-.hero-button:hover::before,
-.custom-design-button:hover::before,
-.stock-button:hover::before,
-.view-all-button:hover::before,
-.add-to-cart-btn:hover::before,
-.checkout-button:hover::before,
-.newsletter-form button:hover::before {
-    left: 150%;
+.btn-primary:hover::after,
+.btn-outline:hover::after,
+.hero-button:hover::after,
+.custom-design-button:hover::after,
+.stock-button:hover::after,
+.view-all-button:hover::after,
+.add-to-cart-btn:hover::after,
+.checkout-button:hover::after,
+.newsletter-form button:hover::after {
+    opacity: 1;
 }
 
-/* PRIMARY BUTTON */
-
-.btn-primary,
-.hero-button,
-.custom-design-button,
-.stock-button {
-    background: linear-gradient(120deg, #9b713e, #c5a16a, #9b713e);
-    background-size: 200% auto;
-    color: #fff;
-    border: 1px solid #b38b59;
-}
+/* HOVER EFFECT */
 
 .btn-primary:hover,
+.btn-outline:hover,
 .hero-button:hover,
 .custom-design-button:hover,
-.stock-button:hover {
-    background-position: right center;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px rgba(179,139,89,0.3);
-}
-
-/* VIEW ALL BUTTON */
-
-.view-all-button {
-    background: linear-gradient(120deg, #222, #555, #222);
-    background-size: 200% auto;
-    color: #fff;
-    border: 1px solid #b38b59;
-    border-radius: 4px;
-    padding: 14px 32px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-}
-
-.view-all-button:hover {
-    background-position: right center;
-    color: #fff;
-    transform: translateY(-4px);
-    box-shadow: 0 9px 22px rgba(179,139,89,0.3);
-}
-
-/* ADD TO CART */
-
-.add-to-cart-btn {
-    background: #222;
-    color: #fff;
-    border: 1px solid #222;
-}
-
-.add-to-cart-btn:hover {
-    background: linear-gradient(120deg, #9b713e, #c5a16a);
-    border-color: #b38b59;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(179,139,89,0.25);
-}
-
-/* CHECKOUT */
-
-.checkout-button {
-    background: linear-gradient(120deg, #9b713e, #c5a16a, #9b713e);
-    background-size: 200% auto;
-    color: #fff;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-.checkout-button:hover {
-    background-position: right center;
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(179,139,89,0.3);
-}
-
-/* OUTLINE BUTTON */
-
-.btn-outline {
-    border: 1px solid #b38b59;
-    background: transparent;
-    color: #222;
-}
-
-.btn-outline:hover {
-    background: #222;
-    color: #fff;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
-}
-
-/* NEWSLETTER BUTTON */
-
-.newsletter-form button {
-    background: linear-gradient(120deg, #9b713e, #c5a16a);
-    color: #fff;
-    font-weight: 600;
-}
-
+.stock-button:hover,
+.view-all-button:hover,
+.add-to-cart-btn:hover,
+.checkout-button:hover,
 .newsletter-form button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(179,139,89,0.3);
+    border-color: #e1c18e !important;
+    box-shadow:
+        0 5px 18px rgba(179, 139, 89, .22),
+        0 0 12px rgba(179, 139, 89, .12);
 }
 
-/* PRESS / CLICK EFFECT */
+/* CLICK EFFECT */
 
-button:active,
 .btn-primary:active,
 .btn-outline:active,
 .hero-button:active,
@@ -1493,41 +1414,21 @@ button:active,
 .add-to-cart-btn:active,
 .checkout-button:active,
 .newsletter-form button:active {
-    transform: scale(0.96);
+    transform: scale(.97);
 }
 
-/* FOCUS ACCESSIBILITY */
-
-button:focus-visible,
-a:focus-visible {
-    outline: 2px solid #b38b59;
-    outline-offset: 4px;
-}
-
-/* MOBILE TOUCH EFFECT */
-
-@media (hover: none) {
-    button:hover,
-    .btn-primary:hover,
-    .view-all-button:hover,
-    .add-to-cart-btn:hover {
-        transform: none;
-    }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-    button,
-    a,
     .btn-primary,
+    .btn-outline,
+    .hero-button,
+    .custom-design-button,
+    .stock-button,
     .view-all-button,
-    .add-to-cart-btn {
+    .add-to-cart-btn,
+    .checkout-button,
+    .newsletter-form button {
         transition: none !important;
-    }
-
-    button::before,
-    a::before {
-        display: none !important;
     }
 }
