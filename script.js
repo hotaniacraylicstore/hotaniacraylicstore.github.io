@@ -61,6 +61,55 @@
 
     ];
 
+    /* ==========================================
+       HOTANI - MOUSE FOLLOW GOLDEN LIGHT
+    ========================================== */
+
+    const buttonSelector = [
+        ".btn-primary",
+        ".btn-outline",
+        ".hero-button",
+        ".custom-design-button",
+        ".stock-button",
+        ".view-all-button",
+        ".add-to-cart-btn",
+        ".checkout-button",
+        ".newsletter-form button"
+    ].join(",");
+
+    document.addEventListener("pointermove", function (event) {
+
+        if (event.pointerType !== "mouse") {
+            return;
+        }
+
+        const target = event.target;
+
+        if (!target || typeof target.closest !== "function") {
+            return;
+        }
+
+        const button = target.closest(buttonSelector);
+
+        if (!button) {
+            return;
+        }
+
+        const rect = button.getBoundingClientRect();
+
+        const mouseX = event.clientX - rect.left;
+        const mouseY = event.clientY - rect.top;
+
+        button.style.setProperty("--spot-x", mouseX + "px");
+        button.style.setProperty("--spot-y", mouseY + "px");
+
+    }, { passive: true });
+
+
+    /* ==========================================
+       LOAD WEBSITE SCRIPTS
+    ========================================== */
+
     function loadScript(index) {
 
         if (index >= scripts.length) {
