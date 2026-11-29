@@ -24,7 +24,7 @@
                         Choose your name, number and preferred style.
                     </p>
 
-                    <a href="pages/contact.html"
+                    <a href="pages/custom-order.html"
                        class="custom-design-button">
                         Order Your Custom Design →
                     </a>
