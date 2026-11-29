@@ -7,6 +7,7 @@
 (function () {
 
     const product = {
+
         id: "kashmiri-leaf-wall-decor",
 
         name: "Kashmiri Leaf Wall Décor",
@@ -14,6 +15,7 @@
         category: "modern-wall-art",
 
         price: 2696,
+
         offerPrice: 1348,
 
         badge: "50% OFF",
@@ -33,6 +35,7 @@
             "6 x 6 Inch",
             "8 x 8 Inch"
         ]
+
     };
 
     window.HOTANI_PRODUCTS_DATA.products.push(product);
