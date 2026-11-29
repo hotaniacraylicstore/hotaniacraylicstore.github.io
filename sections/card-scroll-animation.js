@@ -1,13 +1,14 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   PROFESSIONAL FULL CARD SCROLL ANIMATION
+   COMPLETE WEBSITE SCROLL ANIMATION
+
+   SECTION HEADINGS + PARAGRAPHS
+   PRODUCT CARDS + CATEGORY CARDS
+   REVIEWS + BENEFITS + OTHER CONTENT
 
    ROW 1: RIGHT TO LEFT
    ROW 2: LEFT TO RIGHT
-   ROW 3: RIGHT TO LEFT
-
-   COMPLETE CARD CONTENT MOVES TOGETHER
    REPLAY ON SCROLL UP AND DOWN
 ========================================== */
 
@@ -15,21 +16,39 @@
 
     "use strict";
 
-
     /* ======================================
-       ANIMATION SELECTORS
+       ALL ANIMATION ELEMENTS
     ====================================== */
 
     const SELECTORS = [
 
+        // SECTION HEADINGS AND TEXT
+        ".section-heading",
+        ".hero-content",
+
+        // PRODUCT AND CATEGORY CARDS
         ".product-card",
         ".category-card",
-        ".review-card",
+
+        // BENEFITS
         ".benefit-item",
+
+        // REVIEWS
+        ".review-card",
+
+        // WHY CHOOSE US
         ".why-choose-card",
+
+        // VIDEO
         ".video-placeholder",
+
+        // CUSTOM DESIGN
         ".custom-design-container",
+
+        // STOCK ANNOUNCEMENT
         ".stock-announcement-content",
+
+        // NEWSLETTER
         ".newsletter-container"
 
     ];
@@ -56,14 +75,14 @@
 
 
     /* ======================================
-       ANIMATION SETTINGS
+       SETTINGS
     ====================================== */
 
     const ROW_TOLERANCE = 15;
 
-    const observedCards = new WeakSet();
-
     const allCards = new Set();
+
+    const observedCards = new WeakSet();
 
     let updateScheduled = false;
 
@@ -71,11 +90,9 @@
 
     let mutationObserver = null;
 
-    let initialized = false;
-
 
     /* ======================================
-       REDUCED MOTION SUPPORT
+       REDUCED MOTION
     ====================================== */
 
     const reduceMotion = window.matchMedia(
@@ -84,12 +101,12 @@
 
 
     /* ======================================
-       COLLECT ALL CARDS
+       COLLECT ANIMATION ELEMENTS
     ====================================== */
 
     function collectCards(root = document) {
 
-        const foundCards = [];
+        const found = [];
 
         if (
             root.nodeType === 1 &&
@@ -97,29 +114,27 @@
             root.matches(CARD_SELECTOR)
         ) {
 
-            foundCards.push(root);
+            found.push(root);
 
         }
 
-
         if (root.querySelectorAll) {
 
-            root.querySelectorAll(CARD_SELECTOR).forEach(card => {
+            root.querySelectorAll(CARD_SELECTOR).forEach(element => {
 
-                foundCards.push(card);
+                found.push(element);
 
             });
 
         }
 
+        found.forEach(element => {
 
-        foundCards.forEach(card => {
+            if (!allCards.has(element)) {
 
-            if (!allCards.has(card)) {
+                allCards.add(element);
 
-                allCards.add(card);
-
-                card.classList.add("hotani-scroll-card");
+                element.classList.add("hotani-scroll-card");
 
             }
 
@@ -129,50 +144,46 @@
 
 
     /* ======================================
-       FIND CARD GRID
+       FIND GRID OR PARENT GROUP
     ====================================== */
 
-    function getGrid(card) {
+    function getGrid(element) {
 
-        return card.closest(GRID_SELECTOR) || card.parentElement;
+        return element.closest(GRID_SELECTOR) || element.parentElement;
 
     }
 
 
     /* ======================================
-       ASSIGN ALTERNATING ROW DIRECTIONS
+       ALTERNATING ROW DIRECTIONS
     ====================================== */
 
     function assignAlternatingRows() {
 
         const groups = new Map();
 
+        allCards.forEach(element => {
 
-        allCards.forEach(card => {
+            if (!element.isConnected) {
 
-            if (!card.isConnected) {
-
-                allCards.delete(card);
+                allCards.delete(element);
 
                 return;
 
             }
 
-
             if (
-                card.getClientRects().length === 0 ||
-                card.offsetWidth === 0
+                element.getClientRects().length === 0 ||
+                element.offsetWidth === 0
             ) {
 
                 return;
 
             }
 
-
-            const grid = getGrid(card);
+            const grid = getGrid(element);
 
             if (!grid) return;
-
 
             if (!groups.has(grid)) {
 
@@ -180,13 +191,11 @@
 
             }
 
-
-            const rect = card.getBoundingClientRect();
-
+            const rect = element.getBoundingClientRect();
 
             groups.get(grid).push({
 
-                card: card,
+                element: element,
 
                 top: rect.top,
 
@@ -197,78 +206,59 @@
         });
 
 
-        groups.forEach(cards => {
+        groups.forEach(elements => {
 
-            // Sort cards by vertical and horizontal position
-
-            cards.sort((a, b) => {
+            elements.sort((a, b) => {
 
                 return a.top - b.top || a.left - b.left;
 
             });
 
-
             const rows = [];
 
+            elements.forEach(item => {
 
-            // Group cards into visual rows
-
-            cards.forEach(item => {
-
-                let matchingRow = rows.find(row => {
+                let row = rows.find(existing => {
 
                     return Math.abs(
-                        row.top - item.top
+                        existing.top - item.top
                     ) <= ROW_TOLERANCE;
 
                 });
 
+                if (!row) {
 
-                if (!matchingRow) {
-
-                    matchingRow = {
+                    row = {
 
                         top: item.top,
 
-                        cards: []
+                        elements: []
 
                     };
 
-                    rows.push(matchingRow);
+                    rows.push(row);
 
                 }
 
-
-                matchingRow.cards.push(item);
-
-            });
-
-
-            // Sort rows from top to bottom
-
-            rows.sort((a, b) => {
-
-                return a.top - b.top;
+                row.elements.push(item);
 
             });
 
 
-            // Apply alternating directions
-
-            rows.forEach((row, rowIndex) => {
-
-                /*
-                   ROW 1 = RIGHT TO LEFT
-                   ROW 2 = LEFT TO RIGHT
-                   ROW 3 = RIGHT TO LEFT
-                */
-
-                const fromLeft = rowIndex % 2 === 1;
+            rows.sort((a, b) => a.top - b.top);
 
 
-                row.cards.forEach(item => {
+            rows.forEach((row, index) => {
 
-                    item.card.classList.toggle(
+                // First row: Right to Left
+                // Second row: Left to Right
+                // Third row: Right to Left
+
+                const fromLeft = index % 2 === 1;
+
+                row.elements.forEach(item => {
+
+                    item.element.classList.toggle(
                         "hotani-from-left",
                         fromLeft
                     );
@@ -283,8 +273,30 @@
 
 
     /* ======================================
-       REVEAL OBSERVER
-       REPLAY ON SCROLL UP AND DOWN
+       OBSERVE ELEMENTS
+    ====================================== */
+
+    function observeCards() {
+
+        if (!revealObserver) return;
+
+        allCards.forEach(element => {
+
+            if (!observedCards.has(element)) {
+
+                observedCards.add(element);
+
+                revealObserver.observe(element);
+
+            }
+
+        });
+
+    }
+
+
+    /* ======================================
+       CREATE INTERSECTION OBSERVER
     ====================================== */
 
     function createRevealObserver() {
@@ -295,12 +307,11 @@
 
         }
 
-
         if (reduceMotion.matches) {
 
-            allCards.forEach(card => {
+            allCards.forEach(element => {
 
-                card.classList.add(
+                element.classList.add(
                     "hotani-scroll-card",
                     "hotani-card-visible"
                 );
@@ -318,23 +329,17 @@
 
                 entries.forEach(entry => {
 
-                    const card = entry.target;
-
+                    const element = entry.target;
 
                     if (entry.isIntersecting) {
 
-                        // Show complete card and its contents
-
-                        card.classList.add(
+                        element.classList.add(
                             "hotani-card-visible"
                         );
 
                     } else {
 
-                        // Hide card when it leaves the screen
-                        // So animation can replay on next entry
-
-                        card.classList.remove(
+                        element.classList.remove(
                             "hotani-card-visible"
                         );
 
@@ -354,63 +359,34 @@
 
         );
 
-
         observeCards();
 
     }
 
 
     /* ======================================
-       OBSERVE ALL CARDS
-    ====================================== */
-
-    function observeCards() {
-
-        if (!revealObserver) return;
-
-
-        allCards.forEach(card => {
-
-            if (!observedCards.has(card)) {
-
-                observedCards.add(card);
-
-                revealObserver.observe(card);
-
-            }
-
-        });
-
-    }
-
-
-    /* ======================================
-       UPDATE ANIMATION
+       UPDATE ANIMATIONS
     ====================================== */
 
     function scheduleUpdate() {
 
         if (updateScheduled) return;
 
-
         updateScheduled = true;
-
 
         requestAnimationFrame(() => {
 
             updateScheduled = false;
 
-
             collectCards();
 
             assignAlternatingRows();
 
-
             if (reduceMotion.matches) {
 
-                allCards.forEach(card => {
+                allCards.forEach(element => {
 
-                    card.classList.add(
+                    element.classList.add(
                         "hotani-scroll-card",
                         "hotani-card-visible"
                     );
@@ -421,7 +397,6 @@
 
             }
 
-
             observeCards();
 
         });
@@ -430,7 +405,7 @@
 
 
     /* ======================================
-       DYNAMIC PRODUCTS AND CONTENT
+       DYNAMIC CONTENT OBSERVER
     ====================================== */
 
     function observeDynamicContent() {
@@ -441,11 +416,9 @@
 
         }
 
-
         mutationObserver = new MutationObserver(mutations => {
 
-            let shouldUpdate = false;
-
+            let changed = false;
 
             mutations.forEach(mutation => {
 
@@ -455,7 +428,7 @@
 
                         collectCards(node);
 
-                        shouldUpdate = true;
+                        changed = true;
 
                     }
 
@@ -463,15 +436,13 @@
 
             });
 
-
-            if (shouldUpdate) {
+            if (changed) {
 
                 scheduleUpdate();
 
             }
 
         });
-
 
         mutationObserver.observe(document.body, {
 
@@ -488,16 +459,9 @@
        RESIZE SUPPORT
     ====================================== */
 
-    function handleResize() {
-
-        scheduleUpdate();
-
-    }
-
-
     window.addEventListener(
         "resize",
-        handleResize,
+        scheduleUpdate,
         { passive: true }
     );
 
@@ -513,7 +477,6 @@
         scheduleUpdate();
 
     }
-
 
     if (typeof reduceMotion.addEventListener === "function") {
 
@@ -535,75 +498,43 @@
 
     function initialize() {
 
-        if (initialized) {
-
-            scheduleUpdate();
-
-            return;
-
-        }
-
-
-        initialized = true;
-
-
-        // Collect existing website cards
-
         collectCards();
-
-
-        // Assign alternating row directions
 
         assignAlternatingRows();
 
-
-        // Create scroll observer
-
         createRevealObserver();
-
-
-        // Watch dynamically added products and sections
 
         observeDynamicContent();
 
-
-        // Initial animation setup
-
         scheduleUpdate();
-
-
-        // Recheck after complete page load
 
         window.addEventListener(
             "load",
             scheduleUpdate
         );
 
-
         console.log(
-            "HOTANI: Professional card scroll animation initialized."
+            "HOTANI: All section headings and cards animation ready."
         );
 
     }
 
 
     /* ======================================
-       GLOBAL INITIALIZATION FUNCTION
-       USED BY MAIN SCRIPT.JS
+       GLOBAL INITIALIZER
     ====================================== */
 
     window.HOTANI_INIT_SCROLL_ANIMATION = function () {
 
-        initialize();
+        scheduleUpdate();
 
     };
 
 
     /* ======================================
-       AUTOMATIC INITIALIZATION
+       START
     ====================================== */
 
     initialize();
-
 
 })();
