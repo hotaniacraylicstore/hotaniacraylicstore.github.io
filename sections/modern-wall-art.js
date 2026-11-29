@@ -1,44 +1,58 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   MODERN WALL ART PRODUCTS
+   MODERN WALL ART COLLECTION
 ========================================== */
 
 (function () {
 
-    const container = document.getElementById("modern-wall-art-products");
+    const section = document.getElementById("wall-art-collection");
 
-    if (!container) return;
+    if (!section) return;
 
-    const product = {
-        id: "kashmiri-leaf-wall-decor",
-        name: "Kashmiri Leaf Wall Décor",
-        price: 2696,
-        offerPrice: 1348,
-        badge: "50% OFF",
-        image: "products/modern-wall-art/kashmiri-leaf-wall-decor/images/main.jpg",
-        link: "pages/product.html?id=kashmiri-leaf-wall-decor"
-    };
+    section.innerHTML = `
 
-    container.innerHTML += `
-        <div class="product-card">
-            <a href="${product.link}">
-                <img src="${product.image}" alt="${product.name}">
-            </a>
+        <div class="section-container">
 
-            <h3>${product.name}</h3>
+            <div class="section-heading">
 
-            <p>
-                <del>Rs. ${product.price.toLocaleString("en-PK")}</del>
-                <strong>Rs. ${product.offerPrice.toLocaleString("en-PK")}</strong>
-            </p>
+                <span class="section-subtitle">
+                    Our Collection
+                </span>
 
-            <span class="product-badge">${product.badge}</span>
+                <h2>Modern Wall Art</h2>
 
-            <a href="${product.link}" class="view-product-btn">
-                View Product
-            </a>
+                <p>
+                    Discover beautiful modern wall art designs
+                    for your home.
+                </p>
+
+            </div>
+
+            <div
+                class="product-grid"
+                id="modern-wall-art-products"
+            >
+
+                <p class="collection-loading">
+                    Products will appear here.
+                </p>
+
+            </div>
+
+            <div class="collection-view-all">
+
+                <a
+                    href="pages/modern-wall-art.html"
+                    class="view-all-button"
+                >
+                    View All Products →
+                </a>
+
+            </div>
+
         </div>
+
     `;
 
 })();
