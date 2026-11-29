@@ -1,7 +1,7 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   SMOOTH PRODUCT SLIDER SYSTEM
+   PRODUCT SLIDER + VIEW ALL SYSTEM
 ========================================== */
 
 (function () {
@@ -91,6 +91,7 @@
                     <button
                         class="add-to-cart-btn"
                         data-product-id="${escapeHTML(product.id)}"
+                        type="button"
                     >
                         Add to Cart
                     </button>
@@ -100,11 +101,25 @@
         `;
     }
 
+    /* INITIALIZE CATEGORY STATE */
+
+    function getState(containerId) {
+
+        if (!states[containerId]) {
+            states[containerId] = {
+                page: 0,
+                expanded: false
+            };
+        }
+
+        return states[containerId];
+    }
+
     /* SLIDER SETUP */
 
     function setupSlider(container) {
 
-        if (container.parentElement.classList.contains("hotani-slider-row")) {
+        if (container.closest(".hotani-slider-row")) {
             return;
         }
 
@@ -150,7 +165,24 @@
             !state.expanded && state.page < totalPages - 1
                 ? "flex"
                 : "none";
+    }
 
+    /* UPDATE VIEW ALL BUTTON */
+
+    function updateViewAllButton(section, state, products) {
+
+        const button = section.querySelector(
+            ".collection-view-all .view-all-button"
+        );
+
+        if (!button) return;
+
+        button.parentElement.style.display =
+            products.length > 0 ? "flex" : "none";
+
+        button.textContent = state.expanded
+            ? "Show Less ↑"
+            : "View All Products →";
     }
 
     /* RENDER CATEGORY */
@@ -158,6 +190,7 @@
     function renderCategory(categoryId, containerId) {
 
         const container = document.getElementById(containerId);
+
         if (!container) return;
 
         if (typeof window.HOTANI_GET_PRODUCTS_BY_CATEGORY !== "function") {
@@ -168,31 +201,29 @@
         const products =
             window.HOTANI_GET_PRODUCTS_BY_CATEGORY(categoryId) || [];
 
-        if (!states[containerId]) {
-            states[containerId] = {
-                page: 0,
-                expanded: false
-            };
-        }
-
-        const state = states[containerId];
+        const state = getState(containerId);
 
         if (products.length === 0) {
+
             container.innerHTML =
                 '<p class="collection-loading">New products coming soon.</p>';
+
+            const section = container.closest(".section-container");
+            const button = section
+                ? section.querySelector(".collection-view-all")
+                : null;
+
+            if (button) button.style.display = "none";
+
             return;
         }
 
         setupSlider(container);
 
-        const wrapper = container.parentElement;
-
+        const wrapper = container.closest(".hotani-slider-row");
         const section = container.closest(".section-container");
-        const viewAll = section
-            ? section.querySelector(".view-all-button")
-            : null;
 
-        /* VIEW ALL MODE */
+        /* EXPANDED VIEW */
 
         if (state.expanded) {
 
@@ -202,16 +233,13 @@
                 .map(product => createProductCard(product))
                 .join("");
 
-            if (viewAll) {
-                viewAll.textContent = "Show Less ↑";
-                viewAll.parentElement.style.display = "flex";
-            }
-
+            updateViewAllButton(section, state, products);
             updateArrows(wrapper, state, products);
+
             return;
         }
 
-        /* NORMAL SLIDER MODE */
+        /* NORMAL SLIDER VIEW */
 
         wrapper.classList.remove("hotani-slider-expanded");
 
@@ -226,11 +254,15 @@
         for (let i = 0; i < totalPages; i++) {
 
             const start = i * LIMIT;
-            const pageProducts = products.slice(start, start + LIMIT);
+
+            const pageProducts = products.slice(
+                start,
+                start + LIMIT
+            );
 
             slidesHTML += `
                 <div class="hotani-slider-slide">
-                    ${pageProducts.map(product => createProductCard(product)).join("")}
+                    ${pageProducts.map(createProductCard).join("")}
                 </div>
             `;
         }
@@ -246,19 +278,8 @@
         track.style.transform =
             `translateX(-${state.page * 100}%)`;
 
+        updateViewAllButton(section, state, products);
         updateArrows(wrapper, state, products);
-
-        /* VIEW ALL BUTTON */
-
-        if (viewAll) {
-
-            if (products.length <= LIMIT) {
-                viewAll.parentElement.style.display = "none";
-            } else {
-                viewAll.parentElement.style.display = "flex";
-                viewAll.textContent = "View All →";
-            }
-        }
     }
 
     /* RENDER ALL CATEGORIES */
@@ -273,10 +294,9 @@
             );
 
         });
-
     }
 
-    /* LEFT / RIGHT SLIDING */
+    /* LEFT / RIGHT SLIDER */
 
     document.addEventListener("click", function (event) {
 
@@ -286,9 +306,11 @@
         if (!previous && !next) return;
 
         const wrapper = event.target.closest(".hotani-slider-row");
+
         if (!wrapper) return;
 
         const container = wrapper.querySelector(".product-grid");
+
         if (!container) return;
 
         const containerId = container.id;
@@ -299,9 +321,9 @@
         const products =
             window.HOTANI_GET_PRODUCTS_BY_CATEGORY(categoryId) || [];
 
-        const state = states[containerId];
+        const state = getState(containerId);
 
-        if (!state || state.expanded) return;
+        if (state.expanded) return;
 
         const totalPages = Math.ceil(products.length / LIMIT);
 
@@ -328,13 +350,18 @@
 
     document.addEventListener("click", function (event) {
 
-        const button = event.target.closest(".view-all-button");
+        const button = event.target.closest(
+            ".collection-view-all .view-all-button"
+        );
+
         if (!button) return;
 
         const section = button.closest(".section-container");
+
         if (!section) return;
 
         const container = section.querySelector(".product-grid");
+
         if (!container) return;
 
         const containerId = container.id;
@@ -344,8 +371,7 @@
 
         event.preventDefault();
 
-        const state = states[containerId];
-        if (!state) return;
+        const state = getState(containerId);
 
         state.expanded = !state.expanded;
         state.page = 0;
@@ -359,6 +385,7 @@
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".add-to-cart-btn");
+
         if (!button) return;
 
         const productId = button.dataset.productId;
@@ -366,6 +393,7 @@
         if (typeof window.HOTANI_GET_PRODUCT !== "function") return;
 
         const product = window.HOTANI_GET_PRODUCT(productId);
+
         if (!product) return;
 
         const price = Number(product.offerPrice) > 0
@@ -386,11 +414,12 @@
 
     });
 
-    /* SLIDER DESIGN + ANIMATION */
+    /* SLIDER CSS */
 
     if (!document.getElementById("hotani-slider-style")) {
 
         const style = document.createElement("style");
+
         style.id = "hotani-slider-style";
 
         style.textContent = `
@@ -451,17 +480,21 @@
             }
 
             .hotani-slider-expanded .hotani-slider-viewport {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px;
+                width: 100%;
                 overflow: visible;
+                flex: 1 1 100%;
             }
 
             .hotani-slider-expanded .hotani-slider-arrow {
                 display: none !important;
             }
 
-            .hotani-slider-expanded .hotani-slider-viewport {
-                display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 14px;
+            .hotani-slider-expanded .product-card {
+                width: 100%;
+                min-width: 0;
             }
 
             .collection-view-all {
@@ -481,6 +514,7 @@
                 text-decoration: none;
                 border-radius: 4px;
                 font-weight: 600;
+                cursor: pointer;
                 transition: background 0.25s ease;
             }
 
