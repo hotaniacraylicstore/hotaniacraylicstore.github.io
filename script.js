@@ -114,10 +114,9 @@
         const safeX = Math.max(0, Math.min(100, x));
         const safeY = Math.max(0, Math.min(100, y));
 
-        // CSS background-position percentages are inverted
-        // so the visible gradient follows the cursor direction
-        const gradientX = 100 - safeX;
-        const gradientY = 100 - safeY;
+        // Gradient now follows the mouse direction
+        const gradientX = safeX;
+        const gradientY = safeY;
 
         button.style.setProperty(
             "--mouse-gradient-x",
