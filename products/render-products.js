@@ -203,6 +203,8 @@
         link.href = getCategoryPageLink(categoryId);
         link.textContent = "View All Products →";
         link.removeAttribute("role");
+
+        wrapper.style.display = "flex";
     }
 
     /* UPDATE ARROWS */
@@ -229,6 +231,14 @@
 
         if (!container) return;
 
+        const section = container.closest(".section-container");
+
+        /* BUTTON WILL SHOW EVEN IF NO PRODUCTS */
+
+        if (section) {
+            setupViewAllLink(section, categoryId);
+        }
+
         if (typeof window.HOTANI_GET_PRODUCTS_BY_CATEGORY !== "function") {
             container.innerHTML = "<p>Products are loading...</p>";
             return;
@@ -239,17 +249,12 @@
 
         const state = getState(containerId);
 
-        const section = container.closest(".section-container");
+        /* EMPTY CATEGORY */
 
         if (products.length === 0) {
 
             container.innerHTML =
                 '<p class="collection-loading">New products coming soon.</p>';
-
-            if (section) {
-                const oldWrapper = section.querySelector(".collection-view-all");
-                if (oldWrapper) oldWrapper.style.display = "none";
-            }
 
             return;
         }
@@ -257,10 +262,6 @@
         setupSlider(container);
 
         const wrapper = container.closest(".hotani-slider-row");
-
-        if (section) {
-            setupViewAllLink(section, categoryId);
-        }
 
         /* NORMAL SLIDER */
 
