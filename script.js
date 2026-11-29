@@ -57,9 +57,13 @@
         "sections/video-showcase.js",
         "sections/newsletter.js",
         "sections/footer.js",
-        "sections/cart.js"
+        "sections/cart.js",
+
+        // CARD SCROLL ANIMATION
+        "sections/card-scroll-animation.js"
 
     ];
+
 
     /* ==========================================
        HOTANI - INTERACTIVE GOLDEN GRADIENT
@@ -114,7 +118,7 @@
         const safeX = Math.max(0, Math.min(100, x));
         const safeY = Math.max(0, Math.min(100, y));
 
-        // Gradient now follows the mouse direction
+        // Gradient follows mouse direction
         const gradientX = safeX;
         const gradientY = safeY;
 
