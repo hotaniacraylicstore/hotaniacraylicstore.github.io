@@ -397,10 +397,7 @@ section {
     font-size: 12px;
 }
 
-/* ==========================================
-   SHOP BY CATEGORY
-   DESKTOP: 4 CARDS + 3 CARDS
-========================================== */
+/* SHOP BY CATEGORY */
 
 #shop-by-category {
     padding: 60px 4%;
@@ -413,8 +410,6 @@ section {
     gap: 20px;
     align-items: stretch;
 }
-
-/* All seven category cards have equal height */
 
 #shop-by-category .category-card {
     display: block !important;
@@ -429,8 +424,6 @@ section {
     color: #fff;
 }
 
-/* Category image */
-
 #shop-by-category .category-card > img {
     position: absolute;
     inset: 0;
@@ -444,8 +437,6 @@ section {
 #shop-by-category .category-card:hover > img {
     transform: scale(1.05);
 }
-
-/* Empty category image placeholder */
 
 #shop-by-category .category-card .category-no-image {
     position: absolute !important;
@@ -463,8 +454,6 @@ section {
     font-weight: 600;
     text-align: center;
 }
-
-/* Category text */
 
 #shop-by-category .category-card .category-info {
     position: absolute !important;
@@ -865,9 +854,7 @@ section {
     color: #fff;
 }
 
-/* ==========================================
-   CART DRAWER
-========================================== */
+/* CART DRAWER */
 
 #cart-drawer {
     position: fixed;
@@ -1313,4 +1300,132 @@ section {
     );
     background-size: 400% 400%;
     animation: hotaniMovingGradient 7s ease infinite;
+}
+
+/* ==========================================
+   HOTANI PREMIUM ANIMATED BUTTON SYSTEM
+   CONTINUOUS GRADIENT + MOUSE CONTROL
+========================================== */
+
+.btn-primary,
+.btn-outline,
+.hero-button,
+.custom-design-button,
+.stock-button,
+.view-all-button,
+.add-to-cart-btn,
+.checkout-button,
+.newsletter-form button {
+
+    background-image: linear-gradient(
+        270deg,
+        #171717,
+        #76552f,
+        #c09a62,
+        #654725,
+        #171717
+    ) !important;
+
+    background-size: 400% 400% !important;
+    background-position: 0% 50%;
+    background-repeat: no-repeat;
+
+    animation: hotaniButtonGradient 7s ease infinite;
+
+    transition:
+        background-position .15s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+/* NORMAL MOVING GRADIENT */
+
+@keyframes hotaniButtonGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* MOUSE HOVER - PAUSE AND FOLLOW */
+
+.btn-primary:hover,
+.btn-outline:hover,
+.hero-button:hover,
+.custom-design-button:hover,
+.stock-button:hover,
+.view-all-button:hover,
+.add-to-cart-btn:hover,
+.checkout-button:hover,
+.newsletter-form button:hover {
+
+    animation-play-state: paused !important;
+
+    background-position:
+        calc(100% - var(--mouse-gradient-x, 50%))
+        calc(100% - var(--mouse-gradient-y, 50%)) !important;
+
+    box-shadow:
+        0 5px 20px rgba(179,139,89,.35),
+        0 0 15px rgba(179,139,89,.2);
+
+    border-color: #f1d19b;
+}
+
+/* BUTTON PRESS */
+
+.btn-primary:active,
+.btn-outline:active,
+.hero-button:active,
+.custom-design-button:active,
+.stock-button:active,
+.view-all-button:active,
+.add-to-cart-btn:active,
+.checkout-button:active,
+.newsletter-form button:active {
+    transform: scale(.98);
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+    .btn-primary,
+    .btn-outline,
+    .hero-button,
+    .custom-design-button,
+    .stock-button,
+    .view-all-button,
+    .add-to-cart-btn,
+    .checkout-button,
+    .newsletter-form button {
+        background-position: 0% 50%;
+        animation: hotaniButtonGradient 7s ease infinite;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-outline,
+    .hero-button,
+    .custom-design-button,
+    .stock-button,
+    .view-all-button,
+    .add-to-cart-btn,
+    .checkout-button,
+    .newsletter-form button,
+    #announcement-bar,
+    .announcement-bar,
+    .gradient-moving {
+        animation: none !important;
+        transition: none !important;
+    }
 }
