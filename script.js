@@ -1,3 +1,4 @@
+
 /* ==========================================
    HOTANI ACRYLIC STORE
    MAIN WEBSITE LOADER
@@ -30,6 +31,7 @@
 
         // MODERN WALL ART PRODUCTS
         "products/modern-wall-art/kashmiri-leaf-wall-decor/product.js",
+        "products/modern-wall-art/silver-gold-leaf-mirror-wall-decor/product.js",
 
         // PRODUCT DISPLAY
         "products/render-products.js",
