@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    ROUND KALMA TAYYIBA WALL ART
@@ -26,7 +25,8 @@
 
         images: [
             base + "main.jpg",
-            base + "image-2.jpg"
+            base + "image-2.jpg",
+            base + "image-3.jpg"
         ],
 
         sizes: [
