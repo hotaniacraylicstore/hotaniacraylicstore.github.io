@@ -77,7 +77,11 @@
         ".newsletter-form button"
     ].join(",");
 
-    // SAME GRADIENT FOLLOWS THE MOUSE
+
+    /* ==========================================
+       MOUSE MOVEMENT - GRADIENT CONTROL
+    ========================================== */
+
     document.addEventListener("pointermove", function (event) {
 
         if (event.pointerType !== "mouse") {
@@ -102,21 +106,36 @@
             return;
         }
 
+        // Mouse position inside button
         const x = ((event.clientX - rect.left) / rect.width) * 100;
         const y = ((event.clientY - rect.top) / rect.height) * 100;
 
+        // Keep values between 0 and 100
         const safeX = Math.max(0, Math.min(100, x));
         const safeY = Math.max(0, Math.min(100, y));
 
+        // CSS background-position percentages are inverted
+        // so the visible gradient follows the cursor direction
+        const gradientX = 100 - safeX;
+        const gradientY = 100 - safeY;
+
         button.style.setProperty(
-            "--mouse-gradient-position",
-            safeX + "% " + safeY + "%"
+            "--mouse-gradient-x",
+            gradientX + "%"
+        );
+
+        button.style.setProperty(
+            "--mouse-gradient-y",
+            gradientY + "%"
         );
 
     }, { passive: true });
 
 
-    // MOUSE LEAVES BUTTON - REMOVE MOUSE POSITION
+    /* ==========================================
+       MOUSE LEAVES BUTTON - RESET GRADIENT
+    ========================================== */
+
     document.addEventListener("pointerout", function (event) {
 
         if (event.pointerType !== "mouse") {
@@ -137,7 +156,8 @@
 
         const nextTarget = event.relatedTarget;
 
-        // Do not reset when moving between children of the same button
+        // Do not reset when moving between children
+        // of the same button
         if (
             nextTarget &&
             typeof nextTarget.closest === "function" &&
@@ -146,7 +166,10 @@
             return;
         }
 
-        button.style.removeProperty("--mouse-gradient-position");
+        // Remove mouse position values
+        // Normal CSS animation will resume
+        button.style.removeProperty("--mouse-gradient-x");
+        button.style.removeProperty("--mouse-gradient-y");
 
     }, { passive: true });
 
@@ -187,6 +210,11 @@
 
         document.body.appendChild(script);
     }
+
+
+    /* ==========================================
+       START WEBSITE
+    ========================================== */
 
     loadScript(0);
 
