@@ -11,11 +11,20 @@
         // PRODUCT DATA
         "data/products.js",
 
-        // ISLAMIC CALLIGRAPHY PRODUCTS
+        // ISLAMIC CALLIGRAPHY - EXISTING PRODUCTS
         "products/islamic-calligraphy/gold-acrylic-bismillah/product.js",
         "products/islamic-calligraphy/round-ayatul-kursi/product.js",
         "products/islamic-calligraphy/mashaallah-gold-acrylic/product.js",
         "products/islamic-calligraphy/mashaallah-la-quwwata/product.js",
+
+        // ISLAMIC CALLIGRAPHY - NEW PRODUCTS
+        "products/islamic-calligraphy/horizontal-kalma-tayyiba/product.js",
+        "products/islamic-calligraphy/hasbunallahu-wa-nimal-wakeel/product.js",
+        "products/islamic-calligraphy/islamic-kitchen-bismillah-alhamdulillah/product.js",
+        "products/islamic-calligraphy/islamic-3-frame-vertical-wall-art/product.js",
+        "products/islamic-calligraphy/fabi-ayyi-ala-i-rabbikuma-tukazziban/product.js",
+        "products/islamic-calligraphy/round-kalma-tayyiba/product.js",
+        "products/islamic-calligraphy/mashaallah-islamic-wall-art/product.js",
 
         // WALL CLOCK PRODUCTS
         "products/wall-clocks/luxury-gold-black-roman-numeral/product.js",
@@ -60,12 +69,14 @@
             }
 
             console.log("HOTANI STORE: All sections loaded.");
+
             return;
         }
 
         const script = document.createElement("script");
 
         script.src = scripts[index];
+
         script.onload = function () {
             loadScript(index + 1);
         };
