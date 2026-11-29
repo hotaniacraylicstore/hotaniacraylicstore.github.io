@@ -32,6 +32,7 @@
         // MODERN WALL ART PRODUCTS
         "products/modern-wall-art/kashmiri-leaf-wall-decor/product.js",
         "products/modern-wall-art/silver-gold-leaf-mirror-wall-decor/product.js",
+        "products/modern-wall-art/gold-acrylic-flower-wall-decor/product.js",
 
         // PRODUCT DISPLAY
         "products/render-products.js",
@@ -87,6 +88,7 @@
 
         script.onerror = function () {
             console.error("Script not loaded: " + scripts[index]);
+            loadScript(index + 1);
         };
 
         document.body.appendChild(script);
