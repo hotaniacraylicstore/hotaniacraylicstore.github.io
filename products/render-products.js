@@ -1,7 +1,7 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   PRODUCT SLIDER + VIEW ALL SYSTEM
+   PRODUCT SLIDER + CATEGORY PAGE LINKS
 ========================================== */
 
 (function () {
@@ -20,6 +20,18 @@
 
     const states = {};
 
+    /* CATEGORY PAGE LINKS */
+
+    const categoryLinks = {
+        "islamic-calligraphy": "pages/islamic-calligraphy.html",
+        "modern-wall-art": "pages/modern-wall-art.html",
+        "acrylic-mirrors": "pages/acrylic-mirrors.html",
+        "wall-clocks": "pages/wall-clocks.html",
+        "custom-plates": "pages/custom-plates.html",
+        "accessories": "pages/collections.html?category=accessories",
+        "wall-decor": "pages/collections.html?category=wall-decor"
+    };
+
     function formatPrice(price) {
         return "Rs. " + Number(price).toLocaleString("en-PK");
     }
@@ -37,6 +49,7 @@
     }
 
     function getProductLink(productId) {
+
         const isPagesFolder =
             window.location.pathname.includes("/pages/");
 
@@ -45,6 +58,22 @@
             : "pages/product-details.html";
 
         return pagePath + "?id=" + encodeURIComponent(productId);
+    }
+
+    function getCategoryPageLink(categoryId) {
+
+        const isPagesFolder =
+            window.location.pathname.includes("/pages/");
+
+        let link = categoryLinks[categoryId];
+
+        if (!link) return "#";
+
+        if (isPagesFolder) {
+            link = link.replace("pages/", "");
+        }
+
+        return link;
     }
 
     /* PRODUCT CARD */
@@ -67,6 +96,7 @@
 
         return `
             <div class="product-card">
+
                 ${badge}
 
                 <a href="${link}" class="product-detail-link">
@@ -85,7 +115,9 @@
 
                     <div class="product-price">
                         ${oldPrice}
-                        <span class="sale-price">${formatPrice(price)}</span>
+                        <span class="sale-price">
+                            ${formatPrice(price)}
+                        </span>
                     </div>
 
                     <button
@@ -101,14 +133,13 @@
         `;
     }
 
-    /* INITIALIZE CATEGORY STATE */
+    /* CATEGORY STATE */
 
     function getState(containerId) {
 
         if (!states[containerId]) {
             states[containerId] = {
-                page: 0,
-                expanded: false
+                page: 0
             };
         }
 
@@ -147,6 +178,33 @@
         container.classList.add("hotani-slider-viewport");
     }
 
+    /* VIEW ALL PAGE LINK */
+
+    function setupViewAllLink(section, categoryId) {
+
+        if (!section) return;
+
+        let wrapper = section.querySelector(".collection-view-all");
+
+        if (!wrapper) {
+            wrapper = document.createElement("div");
+            wrapper.className = "collection-view-all";
+            section.appendChild(wrapper);
+        }
+
+        let link = wrapper.querySelector(".view-all-button");
+
+        if (!link) {
+            link = document.createElement("a");
+            link.className = "view-all-button";
+            wrapper.appendChild(link);
+        }
+
+        link.href = getCategoryPageLink(categoryId);
+        link.textContent = "View All Products →";
+        link.removeAttribute("role");
+    }
+
     /* UPDATE ARROWS */
 
     function updateArrows(wrapper, state, products) {
@@ -157,32 +215,10 @@
         const totalPages = Math.ceil(products.length / LIMIT);
 
         previous.style.display =
-            !state.expanded && state.page > 0
-                ? "flex"
-                : "none";
+            state.page > 0 ? "flex" : "none";
 
         next.style.display =
-            !state.expanded && state.page < totalPages - 1
-                ? "flex"
-                : "none";
-    }
-
-    /* UPDATE VIEW ALL BUTTON */
-
-    function updateViewAllButton(section, state, products) {
-
-        const button = section.querySelector(
-            ".collection-view-all .view-all-button"
-        );
-
-        if (!button) return;
-
-        button.parentElement.style.display =
-            products.length > 0 ? "flex" : "none";
-
-        button.textContent = state.expanded
-            ? "Show Less ↑"
-            : "View All Products →";
+            state.page < totalPages - 1 ? "flex" : "none";
     }
 
     /* RENDER CATEGORY */
@@ -203,17 +239,17 @@
 
         const state = getState(containerId);
 
+        const section = container.closest(".section-container");
+
         if (products.length === 0) {
 
             container.innerHTML =
                 '<p class="collection-loading">New products coming soon.</p>';
 
-            const section = container.closest(".section-container");
-            const button = section
-                ? section.querySelector(".collection-view-all")
-                : null;
-
-            if (button) button.style.display = "none";
+            if (section) {
+                const oldWrapper = section.querySelector(".collection-view-all");
+                if (oldWrapper) oldWrapper.style.display = "none";
+            }
 
             return;
         }
@@ -221,27 +257,12 @@
         setupSlider(container);
 
         const wrapper = container.closest(".hotani-slider-row");
-        const section = container.closest(".section-container");
 
-        /* EXPANDED VIEW */
-
-        if (state.expanded) {
-
-            wrapper.classList.add("hotani-slider-expanded");
-
-            container.innerHTML = products
-                .map(product => createProductCard(product))
-                .join("");
-
-            updateViewAllButton(section, state, products);
-            updateArrows(wrapper, state, products);
-
-            return;
+        if (section) {
+            setupViewAllLink(section, categoryId);
         }
 
-        /* NORMAL SLIDER VIEW */
-
-        wrapper.classList.remove("hotani-slider-expanded");
+        /* NORMAL SLIDER */
 
         const totalPages = Math.ceil(products.length / LIMIT);
 
@@ -278,7 +299,6 @@
         track.style.transform =
             `translateX(-${state.page * 100}%)`;
 
-        updateViewAllButton(section, state, products);
         updateArrows(wrapper, state, products);
     }
 
@@ -296,7 +316,7 @@
         });
     }
 
-    /* LEFT / RIGHT SLIDER */
+    /* LEFT / RIGHT SLIDER BUTTONS */
 
     document.addEventListener("click", function (event) {
 
@@ -323,8 +343,6 @@
 
         const state = getState(containerId);
 
-        if (state.expanded) return;
-
         const totalPages = Math.ceil(products.length / LIMIT);
 
         if (next && state.page < totalPages - 1) {
@@ -343,40 +361,6 @@
         }
 
         updateArrows(wrapper, state, products);
-
-    });
-
-    /* VIEW ALL / SHOW LESS */
-
-    document.addEventListener("click", function (event) {
-
-        const button = event.target.closest(
-            ".collection-view-all .view-all-button"
-        );
-
-        if (!button) return;
-
-        const section = button.closest(".section-container");
-
-        if (!section) return;
-
-        const container = section.querySelector(".product-grid");
-
-        if (!container) return;
-
-        const containerId = container.id;
-        const categoryId = categories[containerId];
-
-        if (!categoryId) return;
-
-        event.preventDefault();
-
-        const state = getState(containerId);
-
-        state.expanded = !state.expanded;
-        state.page = 0;
-
-        renderCategory(categoryId, containerId);
 
     });
 
@@ -479,24 +463,6 @@
                 transform: scale(1.08);
             }
 
-            .hotani-slider-expanded .hotani-slider-viewport {
-                display: grid !important;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 14px;
-                width: 100%;
-                overflow: visible;
-                flex: 1 1 100%;
-            }
-
-            .hotani-slider-expanded .hotani-slider-arrow {
-                display: none !important;
-            }
-
-            .hotani-slider-expanded .product-card {
-                width: 100%;
-                min-width: 0;
-            }
-
             .collection-view-all {
                 display: flex;
                 justify-content: center;
@@ -529,8 +495,7 @@
                     gap: 5px;
                 }
 
-                .hotani-slider-slide,
-                .hotani-slider-expanded .hotani-slider-viewport {
+                .hotani-slider-slide {
                     grid-template-columns: repeat(2, minmax(0, 1fr));
                     gap: 9px;
                 }
