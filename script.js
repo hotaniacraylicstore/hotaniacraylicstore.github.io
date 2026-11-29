@@ -8,7 +8,10 @@
 
     const scripts = [
 
+        // ======================================
         // PRODUCT DATA
+        // ======================================
+
         "data/products.js",
 
         // ISLAMIC CALLIGRAPHY - EXISTING PRODUCTS
@@ -34,10 +37,16 @@
         "products/modern-wall-art/silver-gold-leaf-mirror-wall-decor/product.js",
         "products/modern-wall-art/gold-acrylic-flower-wall-decor/product.js",
 
-        // PRODUCT DISPLAY
+        // ======================================
+        // PRODUCT DISPLAY ENGINE
+        // ======================================
+
         "products/render-products.js",
 
+        // ======================================
         // WEBSITE SECTIONS
+        // ======================================
+
         "sections/announcement.js",
         "sections/header.js",
         "sections/navigation.js",
@@ -59,14 +68,17 @@
         "sections/footer.js",
         "sections/cart.js",
 
+        // ======================================
         // CARD SCROLL ANIMATION
+        // ======================================
+
         "sections/card-scroll-animation.js"
 
     ];
 
 
     /* ==========================================
-       HOTANI - INTERACTIVE GOLDEN GRADIENT
+       INTERACTIVE GOLDEN GRADIENT
     ========================================== */
 
     const buttonSelector = [
@@ -110,26 +122,20 @@
             return;
         }
 
-        // Mouse position inside button
         const x = ((event.clientX - rect.left) / rect.width) * 100;
         const y = ((event.clientY - rect.top) / rect.height) * 100;
 
-        // Keep values between 0 and 100
         const safeX = Math.max(0, Math.min(100, x));
         const safeY = Math.max(0, Math.min(100, y));
 
-        // Gradient follows mouse direction
-        const gradientX = safeX;
-        const gradientY = safeY;
-
         button.style.setProperty(
             "--mouse-gradient-x",
-            gradientX + "%"
+            safeX + "%"
         );
 
         button.style.setProperty(
             "--mouse-gradient-y",
-            gradientY + "%"
+            safeY + "%"
         );
 
     }, { passive: true });
@@ -159,8 +165,6 @@
 
         const nextTarget = event.relatedTarget;
 
-        // Do not reset when moving between children
-        // of the same button
         if (
             nextTarget &&
             typeof nextTarget.closest === "function" &&
@@ -169,8 +173,6 @@
             return;
         }
 
-        // Remove mouse position values
-        // Normal CSS animation will resume
         button.style.removeProperty("--mouse-gradient-x");
         button.style.removeProperty("--mouse-gradient-y");
 
@@ -178,17 +180,19 @@
 
 
     /* ==========================================
-       LOAD WEBSITE SCRIPTS
+       LOAD WEBSITE SCRIPTS SEQUENTIALLY
     ========================================== */
 
     function loadScript(index) {
 
         if (index >= scripts.length) {
 
+            // Render all products
             if (window.HOTANI_RENDER_PRODUCTS) {
                 window.HOTANI_RENDER_PRODUCTS();
             }
 
+            // Refresh categories
             if (window.HOTANI_REFRESH_CATEGORIES) {
                 window.HOTANI_REFRESH_CATEGORIES();
             }
@@ -203,11 +207,17 @@
         script.src = scripts[index];
 
         script.onload = function () {
+
+            console.log("HOTANI LOADED: " + scripts[index]);
+
             loadScript(index + 1);
         };
 
         script.onerror = function () {
+
             console.error("Script not loaded: " + scripts[index]);
+
+            // Continue loading remaining scripts
             loadScript(index + 1);
         };
 
