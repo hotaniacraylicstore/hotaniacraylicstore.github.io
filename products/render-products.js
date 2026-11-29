@@ -1,8 +1,7 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   PRODUCT SLIDER SYSTEM
-   4 PRODUCTS + LEFT RIGHT + VIEW ALL
+   SMOOTH PRODUCT SLIDER SYSTEM
 ========================================== */
 
 (function () {
@@ -48,9 +47,7 @@
         return pagePath + "?id=" + encodeURIComponent(productId);
     }
 
-    /* ======================================
-       PRODUCT CARD
-    ====================================== */
+    /* PRODUCT CARD */
 
     function createProductCard(product) {
 
@@ -70,7 +67,6 @@
 
         return `
             <div class="product-card">
-
                 ${badge}
 
                 <a href="${link}" class="product-detail-link">
@@ -89,9 +85,7 @@
 
                     <div class="product-price">
                         ${oldPrice}
-                        <span class="sale-price">
-                            ${formatPrice(price)}
-                        </span>
+                        <span class="sale-price">${formatPrice(price)}</span>
                     </div>
 
                     <button
@@ -102,14 +96,11 @@
                     </button>
 
                 </div>
-
             </div>
         `;
     }
 
-    /* ======================================
-       CREATE SLIDER WRAPPER
-    ====================================== */
+    /* SLIDER SETUP */
 
     function setupSlider(container) {
 
@@ -138,16 +129,35 @@
         wrapper.appendChild(container);
         wrapper.appendChild(next);
 
+        container.classList.add("hotani-slider-viewport");
     }
 
-    /* ======================================
-       CATEGORY RENDER
-    ====================================== */
+    /* UPDATE ARROWS */
+
+    function updateArrows(wrapper, state, products) {
+
+        const previous = wrapper.querySelector(".hotani-prev");
+        const next = wrapper.querySelector(".hotani-next");
+
+        const totalPages = Math.ceil(products.length / LIMIT);
+
+        previous.style.display =
+            !state.expanded && state.page > 0
+                ? "flex"
+                : "none";
+
+        next.style.display =
+            !state.expanded && state.page < totalPages - 1
+                ? "flex"
+                : "none";
+
+    }
+
+    /* RENDER CATEGORY */
 
     function renderCategory(categoryId, containerId) {
 
         const container = document.getElementById(containerId);
-
         if (!container) return;
 
         if (typeof window.HOTANI_GET_PRODUCTS_BY_CATEGORY !== "function") {
@@ -168,11 +178,8 @@
         const state = states[containerId];
 
         if (products.length === 0) {
-            container.innerHTML = `
-                <p class="collection-loading">
-                    New products coming soon.
-                </p>
-            `;
+            container.innerHTML =
+                '<p class="collection-loading">New products coming soon.</p>';
             return;
         }
 
@@ -180,81 +187,81 @@
 
         const wrapper = container.parentElement;
 
-        const previous = wrapper.querySelector(".hotani-prev");
-        const next = wrapper.querySelector(".hotani-next");
+        const section = container.closest(".section-container");
+        const viewAll = section
+            ? section.querySelector(".view-all-button")
+            : null;
 
-        let visibleProducts;
+        /* VIEW ALL MODE */
 
         if (state.expanded) {
 
-            visibleProducts = products;
+            wrapper.classList.add("hotani-slider-expanded");
 
-        } else {
+            container.innerHTML = products
+                .map(product => createProductCard(product))
+                .join("");
 
-            const start = state.page * LIMIT;
+            if (viewAll) {
+                viewAll.textContent = "Show Less ↑";
+                viewAll.parentElement.style.display = "flex";
+            }
 
-            visibleProducts = products.slice(start, start + LIMIT);
-
+            updateArrows(wrapper, state, products);
+            return;
         }
 
-        container.innerHTML = visibleProducts
-            .map(product => createProductCard(product))
-            .join("");
+        /* NORMAL SLIDER MODE */
 
-        /* ARROW VISIBILITY */
+        wrapper.classList.remove("hotani-slider-expanded");
 
-        const hasMultiplePages = products.length > LIMIT;
+        const totalPages = Math.ceil(products.length / LIMIT);
 
-        wrapper.classList.toggle(
-            "hotani-slider-expanded",
-            state.expanded
-        );
+        if (state.page >= totalPages) {
+            state.page = Math.max(0, totalPages - 1);
+        }
 
-        previous.style.display =
-            hasMultiplePages && !state.expanded && state.page > 0
-                ? "flex"
-                : "none";
+        let slidesHTML = "";
 
-        next.style.display =
-            hasMultiplePages && !state.expanded &&
-            (state.page + 1) * LIMIT < products.length
-                ? "flex"
-                : "none";
+        for (let i = 0; i < totalPages; i++) {
+
+            const start = i * LIMIT;
+            const pageProducts = products.slice(start, start + LIMIT);
+
+            slidesHTML += `
+                <div class="hotani-slider-slide">
+                    ${pageProducts.map(product => createProductCard(product)).join("")}
+                </div>
+            `;
+        }
+
+        container.innerHTML = `
+            <div class="hotani-slider-track">
+                ${slidesHTML}
+            </div>
+        `;
+
+        const track = container.querySelector(".hotani-slider-track");
+
+        track.style.transform =
+            `translateX(-${state.page * 100}%)`;
+
+        updateArrows(wrapper, state, products);
 
         /* VIEW ALL BUTTON */
 
-        const section = container.closest(".section-container");
+        if (viewAll) {
 
-        if (!section) return;
-
-        const viewAll = section.querySelector(".view-all-button");
-
-        if (!viewAll) return;
-
-        const buttonContainer = viewAll.parentElement;
-
-        if (products.length <= LIMIT) {
-
-            buttonContainer.style.display = "none";
-
-        } else {
-
-            buttonContainer.style.display = "flex";
-
-            viewAll.textContent = state.expanded
-                ? "Show Less ↑"
-                : "View All →";
-
-            viewAll.dataset.expanded =
-                state.expanded ? "true" : "false";
-
+            if (products.length <= LIMIT) {
+                viewAll.parentElement.style.display = "none";
+            } else {
+                viewAll.parentElement.style.display = "flex";
+                viewAll.textContent = "View All →";
+            }
         }
-
     }
 
-    /* ======================================
-       RENDER ALL CATEGORIES
-    ====================================== */
+    /* RENDER ALL CATEGORIES */
 
     function renderAllProducts() {
 
@@ -269,9 +276,7 @@
 
     }
 
-    /* ======================================
-       LEFT / RIGHT ARROWS
-    ====================================== */
+    /* LEFT / RIGHT SLIDING */
 
     document.addEventListener("click", function (event) {
 
@@ -281,15 +286,12 @@
         if (!previous && !next) return;
 
         const wrapper = event.target.closest(".hotani-slider-row");
-
         if (!wrapper) return;
 
         const container = wrapper.querySelector(".product-grid");
-
         if (!container) return;
 
         const containerId = container.id;
-
         const categoryId = categories[containerId];
 
         if (!categoryId) return;
@@ -301,7 +303,9 @@
 
         if (!state || state.expanded) return;
 
-        if (next && (state.page + 1) * LIMIT < products.length) {
+        const totalPages = Math.ceil(products.length / LIMIT);
+
+        if (next && state.page < totalPages - 1) {
             state.page++;
         }
 
@@ -309,30 +313,31 @@
             state.page--;
         }
 
-        renderCategory(categoryId, containerId);
+        const track = container.querySelector(".hotani-slider-track");
+
+        if (track) {
+            track.style.transform =
+                `translateX(-${state.page * 100}%)`;
+        }
+
+        updateArrows(wrapper, state, products);
 
     });
 
-    /* ======================================
-       VIEW ALL / SHOW LESS
-    ====================================== */
+    /* VIEW ALL / SHOW LESS */
 
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".view-all-button");
-
         if (!button) return;
 
         const section = button.closest(".section-container");
-
         if (!section) return;
 
         const container = section.querySelector(".product-grid");
-
         if (!container) return;
 
         const containerId = container.id;
-
         const categoryId = categories[containerId];
 
         if (!categoryId) return;
@@ -340,7 +345,6 @@
         event.preventDefault();
 
         const state = states[containerId];
-
         if (!state) return;
 
         state.expanded = !state.expanded;
@@ -350,14 +354,11 @@
 
     });
 
-    /* ======================================
-       ADD TO CART
-    ====================================== */
+    /* ADD TO CART */
 
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".add-to-cart-btn");
-
         if (!button) return;
 
         const productId = button.dataset.productId;
@@ -365,7 +366,6 @@
         if (typeof window.HOTANI_GET_PRODUCT !== "function") return;
 
         const product = window.HOTANI_GET_PRODUCT(productId);
-
         if (!product) return;
 
         const price = Number(product.offerPrice) > 0
@@ -386,14 +386,11 @@
 
     });
 
-    /* ======================================
-       SLIDER DESIGN
-    ====================================== */
+    /* SLIDER DESIGN + ANIMATION */
 
     if (!document.getElementById("hotani-slider-style")) {
 
         const style = document.createElement("style");
-
         style.id = "hotani-slider-style";
 
         style.textContent = `
@@ -406,18 +403,35 @@
                 position: relative;
             }
 
-            .hotani-slider-row > .product-grid {
+            .hotani-slider-viewport {
                 flex: 1;
                 min-width: 0;
+                width: 100%;
+                overflow: hidden;
+                display: block;
+            }
+
+            .hotani-slider-track {
+                display: flex;
+                width: 100%;
+                transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+                will-change: transform;
+            }
+
+            .hotani-slider-slide {
+                flex: 0 0 100%;
+                width: 100%;
+                min-width: 100%;
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
                 gap: 14px;
+                align-items: stretch;
             }
 
             .hotani-slider-arrow {
-                width: 38px;
-                height: 38px;
-                min-width: 38px;
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
                 border: none;
                 border-radius: 50%;
                 background: #171717;
@@ -427,13 +441,27 @@
                 justify-content: center;
                 font-size: 19px;
                 cursor: pointer;
-                transition: 0.25s ease;
+                transition: background 0.25s ease, transform 0.25s ease;
                 z-index: 2;
             }
 
             .hotani-slider-arrow:hover {
                 background: #555555;
                 transform: scale(1.08);
+            }
+
+            .hotani-slider-expanded .hotani-slider-viewport {
+                overflow: visible;
+            }
+
+            .hotani-slider-expanded .hotani-slider-arrow {
+                display: none !important;
+            }
+
+            .hotani-slider-expanded .hotani-slider-viewport {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px;
             }
 
             .collection-view-all {
@@ -453,7 +481,7 @@
                 text-decoration: none;
                 border-radius: 4px;
                 font-weight: 600;
-                transition: 0.25s ease;
+                transition: background 0.25s ease;
             }
 
             .view-all-button:hover {
@@ -467,7 +495,8 @@
                     gap: 5px;
                 }
 
-                .hotani-slider-row > .product-grid {
+                .hotani-slider-slide,
+                .hotani-slider-expanded .hotani-slider-viewport {
                     grid-template-columns: repeat(2, minmax(0, 1fr));
                     gap: 9px;
                 }
@@ -484,12 +513,9 @@
         `;
 
         document.head.appendChild(style);
-
     }
 
-    /* ======================================
-       START SYSTEM
-    ====================================== */
+    /* START */
 
     window.HOTANI_RENDER_PRODUCTS = renderAllProducts;
 
