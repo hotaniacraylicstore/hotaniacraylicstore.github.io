@@ -1,3 +1,4 @@
+
 (function () {
     const product = {
         id: "acrylic-big-circle-decor-mirrors-set",
@@ -19,12 +20,28 @@
 
         customPieces: {
             minimum: 10,
+            maximum: 91,
             pricePerPiece: 2700 / 26,
+
             defaultPieces: {
                 large: 2,
                 medium: 3,
                 small: 5
-            }
+            },
+
+            fivePieceBreakdown: {
+                large: 1,
+                medium: 1,
+                small: 3
+            },
+
+            package26: {
+                large: 6,
+                medium: 7,
+                small: 13
+            },
+
+            addStep: 5
         }
     };
 
