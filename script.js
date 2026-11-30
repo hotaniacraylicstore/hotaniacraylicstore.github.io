@@ -38,6 +38,13 @@
         "products/modern-wall-art/silver-gold-leaf-mirror-wall-decor/product.js",
         "products/modern-wall-art/gold-acrylic-flower-wall-decor/product.js",
 
+        // ACRYLIC MIRRORS - NEW 5 PRODUCTS
+        "products/acrylic-mirrors/acrylic-mirrors-wall-decor/product.js",
+        "products/acrylic-mirrors/silver-gold-leaf-mirror-wall-decor/product.js",
+        "products/acrylic-mirrors/zz-mirrors-wall-decor/product.js",
+        "products/acrylic-mirrors/acrylic-big-circle-decor-mirrors-set/product.js",
+        "products/acrylic-mirrors/self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror/product.js",
+
         // PRODUCT ENGINE
         "products/render-products.js",
 
