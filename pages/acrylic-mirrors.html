@@ -57,50 +57,57 @@
 
 <script src="../data/products.js"></script>
 
-<script>
-const container=document.getElementById("category-products");
+<!-- ACRYLIC MIRRORS PRODUCTS -->
+<script src="../products/acrylic-mirrors/acrylic-mirrors-wall-decor/product.js"></script>
+<script src="../products/acrylic-mirrors/silver-gold-leaf-mirror-wall-decor/product.js"></script>
+<script src="../products/acrylic-mirrors/zz-mirrors-wall-decor/product.js"></script>
+<script src="../products/acrylic-mirrors/acrylic-big-circle-decor-mirrors-set/product.js"></script>
+<script src="../products/acrylic-mirrors/self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror/product.js"></script>
 
-const products=window.HOTANI_GET_PRODUCTS_BY_CATEGORY
+<script>
+const container = document.getElementById("category-products");
+
+const products = window.HOTANI_GET_PRODUCTS_BY_CATEGORY
 ? window.HOTANI_GET_PRODUCTS_BY_CATEGORY("acrylic-mirrors")
 : [];
 
-if(!products || products.length===0){
+if (!products || products.length === 0) {
 
-container.innerHTML=`
-<p class="empty-message">New Acrylic Mirror products coming soon.</p>
-`;
+    container.innerHTML = `
+        <p class="empty-message">New Acrylic Mirror products coming soon.</p>
+    `;
 
-}else{
+} else {
 
-container.innerHTML=products.map(product=>{
+    container.innerHTML = products.map(product => {
 
-const price=Number(product.offerPrice)>0
-? product.offerPrice
-: product.price;
+        const price = Number(product.offerPrice) > 0
+            ? product.offerPrice
+            : product.price;
 
-const detailLink="product-details.html?id="+encodeURIComponent(product.id);
+        const detailLink = "product-details.html?id=" + encodeURIComponent(product.id);
 
-return `
-<div class="category-product">
+        return `
+        <div class="category-product">
 
-<a class="product-image" href="${detailLink}">
-<img src="../${product.image}" alt="${product.name}" loading="lazy">
-</a>
+            <a class="product-image" href="${detailLink}">
+                <img src="../${product.image}" alt="${product.name}" loading="lazy">
+            </a>
 
-<div class="category-product-info">
-<h3>${product.name}</h3>
+            <div class="category-product-info">
+                <h3>${product.name}</h3>
 
-<p class="category-price">
-Rs. ${Number(price).toLocaleString("en-PK")}
-</p>
+                <p class="category-price">
+                    Rs. ${Number(price).toLocaleString("en-PK")}
+                </p>
 
-<a class="view-details" href="${detailLink}">View Details</a>
-</div>
+                <a class="view-details" href="${detailLink}">View Details</a>
+            </div>
 
-</div>
-`;
+        </div>
+        `;
 
-}).join("");
+    }).join("");
 
 }
 </script>
