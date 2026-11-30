@@ -27,7 +27,6 @@
         ".hero-content",
 
         // PRODUCT AND CATEGORY CARDS
-        ".product-card",
         ".category-card",
 
         // BENEFITS
