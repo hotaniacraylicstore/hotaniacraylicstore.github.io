@@ -1,12 +1,15 @@
 
 /* ==========================================
    HOTANI ACRYLIC STORE
-   PRODUCT SLIDER + CATEGORY PAGE LINKS
+   PRODUCT SLIDER + GRAND OPENING PRICING
 ========================================== */
 
 (function () {
 
+    "use strict";
+
     const LIMIT = 4;
+    let campaignRefreshTimer = null;
 
     const categories = {
         "islamic-calligraphy-products": "islamic-calligraphy",
@@ -20,8 +23,6 @@
 
     const states = {};
 
-    /* CATEGORY PAGE LINKS */
-
     const categoryLinks = {
         "islamic-calligraphy": "pages/islamic-calligraphy.html",
         "modern-wall-art": "pages/modern-wall-art.html",
@@ -33,7 +34,7 @@
     };
 
     function formatPrice(price) {
-        return "Rs. " + Number(price).toLocaleString("en-PK");
+        return "Rs. " + Number(price || 0).toLocaleString("en-PK");
     }
 
     function escapeHTML(value) {
@@ -46,6 +47,65 @@
                 "'": "&#039;"
             }[char];
         });
+    }
+
+    /* GRAND OPENING PRICE */
+
+    function getProductPricing(product) {
+
+        if (typeof window.HOTANI_GET_OFFER === "function") {
+
+            const offer = window.HOTANI_GET_OFFER(product);
+
+            return {
+                originalPrice: Number(offer.originalPrice) || Number(product.price) || 0,
+                salePrice: Number(offer.offerPrice) || Number(product.price) || 0,
+                hasDiscount: Boolean(offer.active && offer.hasDiscount),
+                campaignActive: Boolean(offer.active)
+            };
+        }
+
+        const originalPrice = Number(product.price) || 0;
+        const oldOfferPrice = Number(product.offerPrice) || 0;
+
+        return {
+            originalPrice,
+            salePrice: oldOfferPrice > 0 ? oldOfferPrice : originalPrice,
+            hasDiscount: oldOfferPrice > 0,
+            campaignActive: false
+        };
+    }
+
+    /* REFRESH WHEN CAMPAIGN STARTS OR ENDS */
+
+    function scheduleCampaignRefresh() {
+
+        clearTimeout(campaignRefreshTimer);
+
+        const campaign = window.HOTANI_PRODUCTS_DATA?.offer;
+
+        if (!campaign) return;
+
+        const now = Date.now();
+        const start = new Date(campaign.startDate).getTime();
+        const end = new Date(campaign.endDate).getTime();
+
+        let nextChange = null;
+
+        if (now < start) {
+            nextChange = start;
+        } else if (now <= end) {
+            nextChange = end + 1000;
+        }
+
+        if (nextChange !== null) {
+
+            const delay = Math.max(1000, nextChange - now);
+
+            campaignRefreshTimer = setTimeout(function () {
+                renderAllProducts();
+            }, Math.min(delay, 2147480000));
+        }
     }
 
     function getProductLink(productId) {
@@ -80,17 +140,19 @@
 
     function createProductCard(product) {
 
-        const price = Number(product.offerPrice) > 0
-            ? Number(product.offerPrice)
-            : Number(product.price);
+        const pricing = getProductPricing(product);
 
-        const oldPrice = Number(product.offerPrice) > 0
-            ? `<span class="old-price">${formatPrice(product.price)}</span>`
+        const price = pricing.salePrice;
+
+        const oldPrice = pricing.hasDiscount
+            ? `<span class="old-price">${formatPrice(pricing.originalPrice)}</span>`
             : "";
 
-        const badge = product.badge
-            ? `<span class="sale-badge">${escapeHTML(product.badge)}</span>`
-            : "";
+        const badge = pricing.hasDiscount
+            ? `<span class="sale-badge">GRAND OPENING</span>`
+            : product.badge
+                ? `<span class="sale-badge">${escapeHTML(product.badge)}</span>`
+                : "";
 
         const link = getProductLink(product.id);
 
@@ -233,8 +295,6 @@
 
         const section = container.closest(".section-container");
 
-        /* BUTTON WILL SHOW EVEN IF NO PRODUCTS */
-
         if (section) {
             setupViewAllLink(section, categoryId);
         }
@@ -249,8 +309,6 @@
 
         const state = getState(containerId);
 
-        /* EMPTY CATEGORY */
-
         if (products.length === 0) {
 
             container.innerHTML =
@@ -262,8 +320,6 @@
         setupSlider(container);
 
         const wrapper = container.closest(".hotani-slider-row");
-
-        /* NORMAL SLIDER */
 
         const totalPages = Math.ceil(products.length / LIMIT);
 
@@ -315,6 +371,8 @@
             );
 
         });
+
+        scheduleCampaignRefresh();
     }
 
     /* LEFT / RIGHT SLIDER BUTTONS */
@@ -381,16 +439,14 @@
 
         if (!product) return;
 
-        const price = Number(product.offerPrice) > 0
-            ? Number(product.offerPrice)
-            : Number(product.price);
+        const pricing = getProductPricing(product);
 
         if (typeof window.HOTANI_ADD_TO_CART === "function") {
 
             window.HOTANI_ADD_TO_CART({
                 id: product.id,
                 name: product.name,
-                price: price,
+                price: pricing.salePrice,
                 image: product.image,
                 quantity: 1
             });
