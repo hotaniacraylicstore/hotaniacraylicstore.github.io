@@ -12,26 +12,23 @@
 
         name: "Black & White Acrylic House Name Plate – Custom Name",
 
-        // IMPORTANT: Must match data/products.js category ID
         category: "custom-plates",
 
         price: 3250,
-
         offerPrice: 2850,
-
         badge: "12% OFF",
 
+        // Main image — thumbnail list mein dobara add nahi karni
         image: "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/main.jpg",
 
+        // Sirf additional images
         images: [
-            "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/main.jpg",
             "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/image-2.jpg",
             "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/image-3.jpg"
         ]
 
     };
 
-    // Prevent duplicate product registration
     window.HOTANI_PRODUCTS_DATA =
         window.HOTANI_PRODUCTS_DATA || {};
 
@@ -44,14 +41,9 @@
         );
 
     if (existingIndex >= 0) {
-
         window.HOTANI_PRODUCTS_DATA.products[existingIndex] = product;
-
     } else {
-
         window.HOTANI_PRODUCTS_DATA.products.push(product);
-
     }
 
 })();
-
