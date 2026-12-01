@@ -11,7 +11,7 @@
         offerPrice: 2850,
         badge: "12% OFF",
 
-        stock: 100,
+        stock: Available,
 
         image: "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/main.jpg",
 
