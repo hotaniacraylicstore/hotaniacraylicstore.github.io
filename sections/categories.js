@@ -40,18 +40,6 @@
             id: "custom-plates",
             name: "Custom Name & Number Plates",
             link: "/pages/custom-plates.html"
-        },
-
-        {
-            id: "accessories",
-            name: "Acrylic Accessories",
-            link: "/pages/collections.html?category=accessories"
-        },
-
-        {
-            id: "wall-decor",
-            name: "Wall Decor",
-            link: "/pages/collections.html?category=wall-decor"
         }
 
     ];
