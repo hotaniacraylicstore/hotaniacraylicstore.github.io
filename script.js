@@ -3,6 +3,7 @@
    HOTANI ACRYLIC STORE
    COMPLETE WEBSITE LOADER
    FULL PAGE + IMAGE PRELOADER
+   GRAND OPENING CELEBRATION
 ========================================== */
 
 (function () {
@@ -38,7 +39,7 @@
         "products/modern-wall-art/silver-gold-leaf-mirror-wall-decor/product.js",
         "products/modern-wall-art/gold-acrylic-flower-wall-decor/product.js",
 
-        // ACRYLIC MIRRORS - 5 PRODUCTS
+        // ACRYLIC MIRRORS
         "products/acrylic-mirrors/acrylic-mirrors-wall-decor/product.js",
         "products/acrylic-mirrors/silver-gold-leaf-mirror-wall-decor/product.js",
         "products/acrylic-mirrors/zz-mirrors-wall-decor/product.js",
@@ -72,7 +73,10 @@
         "sections/cart.js",
 
         // SCROLL ANIMATION
-        "sections/card-scroll-animation.js"
+        "sections/card-scroll-animation.js",
+
+        // GRAND OPENING CELEBRATION
+        "sections/grand-opening-celebration.js"
 
     ];
 
@@ -285,7 +289,6 @@
             image.addEventListener("load", done, { once: true });
             image.addEventListener("error", done, { once: true });
 
-            // Already failed or complete
             if (image.complete) done();
 
         });
@@ -381,7 +384,6 @@
 
         console.log("HOTANI: Loading all website images...");
 
-        // Wait for fonts where supported
         if (document.fonts && document.fonts.ready) {
 
             await document.fonts.ready.catch(() => {});
@@ -409,7 +411,6 @@
 
         ];
 
-        // Safety limit: do not keep the page blocked indefinitely
         await Promise.race([
 
             Promise.allSettled(imageTasks),
