@@ -3,7 +3,7 @@
    HOTANI ACRYLIC STORE
    GRAND OPENING CELEBRATION
    PARTY POPPER + FIREWORKS SOUND
-   CENTER CONFETTI EXPLOSION
+   SAVED SOUND PREFERENCE
 ========================================== */
 
 (function () {
@@ -19,6 +19,9 @@
     ) {
         return;
     }
+
+    // SOUND PREFERENCE
+    const soundPreferenceKey = "hotani-celebration-sound-enabled";
 
     // ==========================================
     // CELEBRATION CSS
@@ -36,8 +39,6 @@
             overflow: hidden;
         }
 
-        /* CENTER PARTY POPPER */
-
         .hotani-center-popper {
             position: absolute;
             left: 50%;
@@ -50,33 +51,25 @@
         }
 
         @keyframes hotani-popper-center {
-
             0% {
                 opacity: 0;
                 transform: translate(-50%, -50%) scale(0) rotate(-25deg);
             }
-
             35% {
                 opacity: 1;
                 transform: translate(-50%, -50%) scale(1.35) rotate(12deg);
             }
-
             55% {
                 transform: translate(-50%, -50%) scale(1) rotate(-8deg);
             }
-
             70% {
                 transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
             }
-
             100% {
                 opacity: 0;
                 transform: translate(-50%, -50%) scale(1.5) rotate(20deg);
             }
-
         }
-
-        /* CENTER CONFETTI BURST */
 
         .hotani-burst-piece {
             position: absolute;
@@ -103,16 +96,13 @@
         }
 
         @keyframes hotani-burst-fly {
-
             0% {
                 opacity: 1;
                 transform: translate(-50%, -50%) translate(0,0) rotate(0deg) scale(.5);
             }
-
             65% {
                 opacity: 1;
             }
-
             100% {
                 opacity: 0;
                 transform:
@@ -121,10 +111,7 @@
                     rotate(var(--rotation))
                     scale(1);
             }
-
         }
-
-        /* FALLING CONFETTI */
 
         .hotani-falling-piece {
             position: absolute;
@@ -136,20 +123,15 @@
         }
 
         @keyframes hotani-fall {
-
             0% {
                 opacity: 1;
                 transform: translateY(0) rotate(0deg);
             }
-
             100% {
                 opacity: 0;
                 transform: translateY(110vh) rotate(1000deg);
             }
-
         }
-
-        /* SOUND BUTTON - LEFT SIDE */
 
         #hotani-celebrate-sound {
             position: fixed;
@@ -176,7 +158,6 @@
         }
 
         @media (max-width: 600px) {
-
             .hotani-center-popper {
                 font-size: 72px;
             }
@@ -187,18 +168,15 @@
                 padding: 10px 14px;
                 font-size: 12px;
             }
-
         }
 
         @media (prefers-reduced-motion: reduce) {
-
             .hotani-center-popper,
             .hotani-burst-piece,
             .hotani-falling-piece {
                 animation: none;
                 display: none;
             }
-
         }
 
     `;
@@ -320,17 +298,14 @@
                 );
 
                 noise.connect(filter);
-
                 filter.connect(whooshGain);
-
                 whooshGain.connect(ctx.destination);
 
                 noise.start();
-
                 noise.stop(ctx.currentTime + 1.25);
 
 
-                // MULTIPLE FIREWORK CRACKERS
+                // FIREWORK CRACKERS
 
                 const bursts = [
                     { time: 0.35, frequency: 85, volume: 0.30 },
@@ -345,7 +320,6 @@
                     const start = ctx.currentTime + burst.time;
 
                     const oscillator = ctx.createOscillator();
-
                     const gain = ctx.createGain();
 
                     oscillator.type = "sawtooth";
@@ -373,18 +347,16 @@
                     );
 
                     oscillator.connect(gain);
-
                     gain.connect(ctx.destination);
 
                     oscillator.start(start);
-
                     oscillator.stop(start + 0.4);
 
                 });
 
             }).catch(function (error) {
 
-                console.log("Browser blocked fireworks autoplay:", error);
+                console.log("Fireworks sound blocked:", error);
 
             });
 
@@ -403,17 +375,15 @@
 
     function launchCenterPopper() {
 
-        // PLAY FIREWORKS SOUND
-
+        // FIREWORKS SOUND
         playFireworksSound();
 
 
-        // PARTY POPPER EMOJI
+        // CENTER PARTY POPPER
 
         const popper = document.createElement("div");
 
         popper.className = "hotani-center-popper";
-
         popper.textContent = "🎉";
 
         layer.appendChild(popper);
@@ -421,7 +391,7 @@
         setTimeout(() => popper.remove(), 1700);
 
 
-        // CONFETTI EXPLOSION FROM CENTER
+        // CONFETTI BURST
 
         for (let i = 0; i < 180; i++) {
 
@@ -434,7 +404,6 @@
             const distance = 150 + Math.random() * 550;
 
             const x = Math.cos(angle) * distance;
-
             const y = Math.sin(angle) * distance;
 
             piece.style.background =
@@ -443,17 +412,12 @@
             const shape = Math.random();
 
             if (shape < 0.30) {
-
                 piece.classList.add("circle");
-
             } else if (shape < 0.55) {
-
                 piece.classList.add("ribbon");
-
             }
 
             piece.style.setProperty("--x", x + "px");
-
             piece.style.setProperty("--y", y + "px");
 
             piece.style.setProperty(
@@ -478,7 +442,7 @@
         }
 
 
-        // EXTRA CONFETTI FALLING FROM TOP
+        // FALLING CONFETTI
 
         for (let i = 0; i < 90; i++) {
 
@@ -508,20 +472,22 @@
 
     // ==========================================
     // CELEBRATE BUTTON
-    // REPEAT PARTY POPPER + FIREWORKS
+    // SAME BUTTON NAME
     // ==========================================
 
     soundButton.addEventListener("click", function () {
 
-        launchCenterPopper();
+        // SAVE VISITOR SOUND PREFERENCE
+        localStorage.setItem(soundPreferenceKey, "yes");
 
-        soundButton.textContent = "🎉 Celebrate Again";
+        // REPEAT POPPER AND SOUND
+        launchCenterPopper();
 
     });
 
 
     // ==========================================
-    // START AFTER WEBSITE LOADS
+    // AUTOMATIC CELEBRATION AFTER WEBSITE LOAD
     // ==========================================
 
     let celebrationStarted = false;
@@ -532,6 +498,16 @@
 
         celebrationStarted = true;
 
+        // PLAY AUTOMATIC SOUND ONLY IF VISITOR
+        // HAS PREVIOUSLY ENABLED IT
+
+        if (
+            localStorage.getItem(soundPreferenceKey) === "yes"
+        ) {
+            playFireworksSound();
+        }
+
+        // PARTY POPPER ANIMATION
         launchCenterPopper();
 
     }
@@ -542,14 +518,13 @@
         { once: true }
     );
 
-    // FALLBACK IF WEBSITE ALREADY LOADED
+
+    // FALLBACK IF WEBSITE IS ALREADY LOADED
 
     if (
         document.documentElement.classList.contains("hotani-site-loaded")
     ) {
-
         startCelebration();
-
     }
 
 })();
