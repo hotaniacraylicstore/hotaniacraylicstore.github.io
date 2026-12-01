@@ -8,6 +8,18 @@ window.HOTANI_PRODUCTS_DATA = {
 
     currency: "PKR",
 
+    /* ==========================================
+       GRAND OPENING OFFER SETTINGS
+    ========================================== */
+
+    offer: {
+        name: "GRAND OPENING OFFER",
+
+        startDate: "2026-12-01T00:00:00+05:00",
+
+        endDate: "2026-12-15T23:59:59+05:00"
+    },
+
     categories: [
 
         {
@@ -83,4 +95,47 @@ window.HOTANI_GET_FEATURED_PRODUCTS = function () {
     return window.HOTANI_PRODUCTS_DATA.products.filter(
         product => product.featured === true
     );
+};
+
+
+/* ==========================================
+   GRAND OPENING OFFER HELPER
+========================================== */
+
+window.HOTANI_GET_OFFER = function (product) {
+
+    const offer = window.HOTANI_PRODUCTS_DATA.offer;
+
+    const now = new Date().getTime();
+
+    const start = new Date(offer.startDate).getTime();
+
+    const end = new Date(offer.endDate).getTime();
+
+    const active = now >= start && now <= end;
+
+    const originalPrice = Number(product.price) || 0;
+
+    const offerPrice = Number(product.offerPrice) || 0;
+
+    return {
+
+        active: active,
+
+        name: offer.name,
+
+        startDate: start,
+
+        endDate: end,
+
+        originalPrice: originalPrice,
+
+        offerPrice: active && offerPrice > 0
+            ? offerPrice
+            : originalPrice,
+
+        hasDiscount: active && offerPrice > 0
+
+    };
+
 };
