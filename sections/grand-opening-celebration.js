@@ -2,8 +2,8 @@
 /* ==========================================
    HOTANI ACRYLIC STORE
    GRAND OPENING CELEBRATION
-   CENTER PARTY POPPER + CONFETTI BURST
-   CELEBRATION SOUND
+   PARTY POPPER + FIREWORKS SOUND
+   CENTER CONFETTI EXPLOSION
 ========================================== */
 
 (function () {
@@ -76,7 +76,7 @@
 
         }
 
-        /* CONFETTI BURST FROM CENTER */
+        /* CENTER CONFETTI BURST */
 
         .hotani-burst-piece {
             position: absolute;
@@ -248,16 +248,172 @@
 
 
     // ==========================================
+    // FIREWORKS SOUND
+    // ==========================================
+
+    let audioContext = null;
+
+    function playFireworksSound() {
+
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContext) return;
+
+        try {
+
+            audioContext = audioContext || new AudioContext();
+
+            audioContext.resume().then(function () {
+
+                const ctx = audioContext;
+
+                // FIREWORKS WHOOSH
+
+                const bufferSize = ctx.sampleRate * 1.5;
+
+                const noiseBuffer = ctx.createBuffer(
+                    1,
+                    bufferSize,
+                    ctx.sampleRate
+                );
+
+                const output = noiseBuffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = ctx.createBufferSource();
+
+                noise.buffer = noiseBuffer;
+
+                const filter = ctx.createBiquadFilter();
+
+                filter.type = "lowpass";
+
+                filter.frequency.setValueAtTime(
+                    2500,
+                    ctx.currentTime
+                );
+
+                filter.frequency.exponentialRampToValueAtTime(
+                    250,
+                    ctx.currentTime + 1.1
+                );
+
+                const whooshGain = ctx.createGain();
+
+                whooshGain.gain.setValueAtTime(
+                    0.001,
+                    ctx.currentTime
+                );
+
+                whooshGain.gain.linearRampToValueAtTime(
+                    0.22,
+                    ctx.currentTime + 0.25
+                );
+
+                whooshGain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    ctx.currentTime + 1.2
+                );
+
+                noise.connect(filter);
+
+                filter.connect(whooshGain);
+
+                whooshGain.connect(ctx.destination);
+
+                noise.start();
+
+                noise.stop(ctx.currentTime + 1.25);
+
+
+                // MULTIPLE FIREWORK CRACKERS
+
+                const bursts = [
+                    { time: 0.35, frequency: 85, volume: 0.30 },
+                    { time: 0.55, frequency: 120, volume: 0.24 },
+                    { time: 0.78, frequency: 95, volume: 0.28 },
+                    { time: 1.00, frequency: 150, volume: 0.22 },
+                    { time: 1.20, frequency: 110, volume: 0.25 }
+                ];
+
+                bursts.forEach(function (burst) {
+
+                    const start = ctx.currentTime + burst.time;
+
+                    const oscillator = ctx.createOscillator();
+
+                    const gain = ctx.createGain();
+
+                    oscillator.type = "sawtooth";
+
+                    oscillator.frequency.setValueAtTime(
+                        burst.frequency * 3,
+                        start
+                    );
+
+                    oscillator.frequency.exponentialRampToValueAtTime(
+                        burst.frequency,
+                        start + 0.12
+                    );
+
+                    gain.gain.setValueAtTime(0.001, start);
+
+                    gain.gain.linearRampToValueAtTime(
+                        burst.volume,
+                        start + 0.015
+                    );
+
+                    gain.gain.exponentialRampToValueAtTime(
+                        0.001,
+                        start + 0.35
+                    );
+
+                    oscillator.connect(gain);
+
+                    gain.connect(ctx.destination);
+
+                    oscillator.start(start);
+
+                    oscillator.stop(start + 0.4);
+
+                });
+
+            }).catch(function (error) {
+
+                console.log("Browser blocked fireworks autoplay:", error);
+
+            });
+
+        } catch (error) {
+
+            console.log("Fireworks sound unavailable:", error);
+
+        }
+
+    }
+
+
+    // ==========================================
     // CENTER PARTY POPPER
     // ==========================================
 
     function launchCenterPopper() {
+
+        // PLAY FIREWORKS SOUND
+
+        playFireworksSound();
+
 
         // PARTY POPPER EMOJI
 
         const popper = document.createElement("div");
 
         popper.className = "hotani-center-popper";
+
         popper.textContent = "🎉";
 
         layer.appendChild(popper);
@@ -265,7 +421,7 @@
         setTimeout(() => popper.remove(), 1700);
 
 
-        // CONFETTI EXPLOSION
+        // CONFETTI EXPLOSION FROM CENTER
 
         for (let i = 0; i < 180; i++) {
 
@@ -278,6 +434,7 @@
             const distance = 150 + Math.random() * 550;
 
             const x = Math.cos(angle) * distance;
+
             const y = Math.sin(angle) * distance;
 
             piece.style.background =
@@ -286,12 +443,17 @@
             const shape = Math.random();
 
             if (shape < 0.30) {
+
                 piece.classList.add("circle");
+
             } else if (shape < 0.55) {
+
                 piece.classList.add("ribbon");
+
             }
 
             piece.style.setProperty("--x", x + "px");
+
             piece.style.setProperty("--y", y + "px");
 
             piece.style.setProperty(
@@ -316,7 +478,7 @@
         }
 
 
-        // EXTRA FALLING CONFETTI FROM TOP
+        // EXTRA CONFETTI FALLING FROM TOP
 
         for (let i = 0; i < 90; i++) {
 
@@ -330,7 +492,7 @@
                 colors[Math.floor(Math.random() * colors.length)];
 
             piece.style.animationDelay =
-                (Math.random() * 1.5) + "s";
+                Math.random() * 1.5 + "s";
 
             piece.style.animationDuration =
                 (3 + Math.random() * 2) + "s";
@@ -345,87 +507,17 @@
 
 
     // ==========================================
-    // CELEBRATION SOUND
-    // ONLY AFTER USER CLICK
+    // CELEBRATE BUTTON
+    // REPEAT PARTY POPPER + FIREWORKS
     // ==========================================
 
-    let audioContext = null;
+    soundButton.addEventListener("click", function () {
 
-    function playCelebrationSound() {
+        launchCenterPopper();
 
-        const AudioContext =
-            window.AudioContext || window.webkitAudioContext;
+        soundButton.textContent = "🎉 Celebrate Again";
 
-        if (!AudioContext) {
-
-            soundButton.textContent = "Sound not supported";
-
-            return;
-        }
-
-        audioContext = audioContext || new AudioContext();
-
-        audioContext.resume().then(function () {
-
-            // PARTY POPPER STYLE MUSICAL CHIME
-
-            const notes = [
-                523.25,
-                659.25,
-                783.99,
-                1046.50,
-                1318.51,
-                1046.50,
-                1567.98
-            ];
-
-            notes.forEach(function (frequency, index) {
-
-                const oscillator = audioContext.createOscillator();
-
-                const gain = audioContext.createGain();
-
-                oscillator.type = "sine";
-
-                oscillator.frequency.value = frequency;
-
-                const start =
-                    audioContext.currentTime + index * 0.13;
-
-                gain.gain.setValueAtTime(0.0001, start);
-
-                gain.gain.exponentialRampToValueAtTime(
-                    0.18,
-                    start + 0.03
-                );
-
-                gain.gain.exponentialRampToValueAtTime(
-                    0.0001,
-                    start + 0.45
-                );
-
-                oscillator.connect(gain);
-
-                gain.connect(audioContext.destination);
-
-                oscillator.start(start);
-
-                oscillator.stop(start + 0.5);
-
-            });
-
-            soundButton.textContent = "🎉 Celebrate Again";
-
-        }).catch(function () {
-
-            soundButton.textContent = "Click to celebrate";
-
-        });
-
-    }
-
-
-    soundButton.addEventListener("click", playCelebrationSound);
+    });
 
 
     // ==========================================
@@ -442,8 +534,6 @@
 
         launchCenterPopper();
 
-        setTimeout(launchCenterPopper, 900);
-
     }
 
     window.addEventListener(
@@ -452,9 +542,11 @@
         { once: true }
     );
 
-    // Fallback if site-ready event already happened
+    // FALLBACK IF WEBSITE ALREADY LOADED
 
-    if (document.documentElement.classList.contains("hotani-site-loaded")) {
+    if (
+        document.documentElement.classList.contains("hotani-site-loaded")
+    ) {
 
         startCelebration();
 
