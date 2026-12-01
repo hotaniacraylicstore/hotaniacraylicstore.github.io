@@ -1,3 +1,4 @@
+
 /* ==========================================
    HOTANI ACRYLIC STORE
    COMPLETE WEBSITE LOADER
@@ -62,8 +63,6 @@
         "sections/acrylic-mirrors.js",
         "sections/wall-clocks.js",
         "sections/custom-plates.js",
-        "sections/accessories.js",
-        "sections/wall-decor.js",
         "sections/stock-announcement.js",
         "sections/reviews.js",
         "sections/why-choose-us.js",
