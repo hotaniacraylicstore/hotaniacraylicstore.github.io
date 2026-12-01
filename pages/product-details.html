@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,6 +182,56 @@ header {
     font-size: 11px;
     padding: 7px 10px;
     border-radius: 3px;
+}
+
+/* GRAND OPENING OFFER */
+
+.grand-opening-offer {
+    margin: 16px 0;
+    padding: 15px;
+    background: #171717;
+    color: #fff;
+    border-radius: 6px;
+}
+
+.grand-opening-title {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.grand-opening-message {
+    color: #ddd;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.grand-opening-timer {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.grand-opening-time {
+    min-width: 54px;
+    padding: 8px 6px;
+    text-align: center;
+    background: #292929;
+    border-radius: 4px;
+}
+
+.grand-opening-time strong {
+    display: block;
+    color: #f5c75e;
+    font-size: 19px;
+}
+
+.grand-opening-time small {
+    display: block;
+    color: #ddd;
+    font-size: 9px;
+    margin-top: 3px;
 }
 
 .description {
@@ -774,9 +825,48 @@ footer {
     const isBigCircle = product.id === "acrylic-big-circle-decor-mirrors-set";
     const isCustomNamePlate = product.id === "black-white-acrylic-house-name-plate";
 
-    const basePrice = Number(product.offerPrice) > 0
+    /* GRAND OPENING OFFER PRICE */
+
+    const offerInfo = window.HOTANI_GET_OFFER
+        ? window.HOTANI_GET_OFFER(product)
+        : {
+            active: false,
+            name: "GRAND OPENING OFFER",
+            endDate: 0,
+            originalPrice: Number(product.price),
+            offerPrice: Number(product.price),
+            hasDiscount: false
+        };
+
+    let campaignActive = offerInfo.active && offerInfo.hasDiscount;
+
+    let basePrice = campaignActive
         ? Number(product.offerPrice)
         : Number(product.price);
+
+    const originalPrice = Number(product.price) || 0;
+
+    function getPriceScale() {
+        return originalPrice > 0 ? basePrice / originalPrice : 1;
+    }
+
+    function getCustomPieceRate() {
+        let rate = Number(product.customPieces?.pricePerPiece);
+
+        if (!rate) {
+            rate = isAcrylicWallDecor ? 72.92 : 2700 / 26;
+        }
+
+        return rate * getPriceScale();
+    }
+
+    function getZZPieceRate() {
+        return 287.25 * getPriceScale();
+    }
+
+    function getBigCirclePieceRate() {
+        return (2700 / 26) * getPriceScale();
+    }
 
     const customBaseWidth = isCustomNamePlate ? 24 : 12;
     const customBaseHeight = 12;
@@ -922,7 +1012,10 @@ footer {
         customPieceHTML = `
             <div class="custom-box">
                 <h3>Custom Pieces Order</h3>
-                <p class="option-note">Minimum order 10 pieces. Price per piece: Rs. 72.92</p>
+                <p class="option-note">
+                    Minimum order 10 pieces. Price per piece:
+                    <strong id="acrylic-piece-rate">${money(getCustomPieceRate())}</strong>
+                </p>
 
                 <div class="piece-counter">
                     <button type="button" id="piece-minus">−</button>
@@ -938,12 +1031,12 @@ footer {
 
                     <div class="price-row">
                         <span>Price per piece</span>
-                        <strong>Rs. 72.92</strong>
+                        <strong id="pieces-rate">${money(getCustomPieceRate())}</strong>
                     </div>
 
                     <div class="price-row total-row">
                         <span>Custom Pieces Total</span>
-                        <strong id="pieces-total">Rs. 729</strong>
+                        <strong id="pieces-total">${money(getCustomPieceRate() * 10)}</strong>
                     </div>
                 </div>
             </div>
@@ -979,12 +1072,12 @@ footer {
 
                     <div class="price-row">
                         <span>Price per piece</span>
-                        <strong>${money(2700 / 26)}</strong>
+                        <strong id="pieces-rate">${money(getBigCirclePieceRate())}</strong>
                     </div>
 
                     <div class="price-row total-row">
                         <span>Custom Set Total</span>
-                        <strong id="pieces-total">${money((2700 / 26) * 10)}</strong>
+                        <strong id="pieces-total">${money(getBigCirclePieceRate() * 10)}</strong>
                     </div>
                 </div>
             </div>
@@ -1006,7 +1099,10 @@ footer {
                 <button type="button" class="piece-option" data-pieces="16">16 Pieces</button>
             </div>
 
-            <p class="option-note">Price: Rs. 287.25 per piece. Minimum order 4 pieces.</p>
+            <p class="option-note">
+                Price: <strong id="zz-piece-rate">${money(getZZPieceRate())}</strong>
+                per piece. Minimum order 4 pieces.
+            </p>
 
             <div class="price-summary">
                 <div class="price-row">
@@ -1016,7 +1112,7 @@ footer {
 
                 <div class="price-row total-row">
                     <span>Set Price</span>
-                    <strong id="zz-total">${money(1149)}</strong>
+                    <strong id="zz-total">${money(getZZPieceRate() * 4)}</strong>
                 </div>
             </div>
         `;
@@ -1078,7 +1174,7 @@ footer {
 
                     <div class="price-row">
                         <span>Base Price</span>
-                        <strong>${money(basePrice)}</strong>
+                        <strong id="calculator-base-price">${money(basePrice)}</strong>
                     </div>
 
                     <div class="price-row total-row">
@@ -1151,13 +1247,31 @@ footer {
         `;
     }
 
+    /* PART 2 YAHAN SE SHURU HOGA */\
+    
     /* PRODUCT PAGE HTML */
+
+    const offerHTML = campaignActive
+        ? `
+            <div class="grand-opening-offer" id="grand-opening-offer">
+                <div class="grand-opening-title">🎉 GRAND OPENING OFFER</div>
+                <div class="grand-opening-message">
+                    Special launch prices — offer ends soon!
+                </div>
+                <div class="grand-opening-timer" id="grand-opening-timer">
+                    <div class="grand-opening-time"><strong id="offer-days">00</strong><small>DAYS</small></div>
+                    <div class="grand-opening-time"><strong id="offer-hours">00</strong><small>HOURS</small></div>
+                    <div class="grand-opening-time"><strong id="offer-minutes">00</strong><small>MINUTES</small></div>
+                    <div class="grand-opening-time"><strong id="offer-seconds">00</strong><small>SECONDS</small></div>
+                </div>
+            </div>
+        `
+        : "";
 
     container.innerHTML = `
         <div class="product-layout">
 
             <div>
-
                 <div class="gallery-main">
                     <img
                         id="main-product-image"
@@ -1167,7 +1281,6 @@ footer {
                 </div>
 
                 <div class="thumbnails" id="thumbnails"></div>
-
             </div>
 
             <div class="product-info">
@@ -1179,24 +1292,18 @@ footer {
 
                 <h1>${product.name}</h1>
 
-                <div class="prices">
-
-                    ${Number(product.offerPrice) > 0
-                        ? `<span class="sale-price">${money(basePrice)}</span>
-                           <span class="old-price">${money(product.price)}</span>`
-                        : `<span class="sale-price">${money(basePrice)}</span>`
+                <div class="prices" id="product-prices">
+                    ${campaignActive
+                        ? `
+                            <span class="sale-price">${money(basePrice)}</span>
+                            <span class="old-price">${money(originalPrice)}</span>
+                            <span class="discount">GRAND OPENING OFFER</span>
+                        `
+                        : `<span class="sale-price">${money(originalPrice)}</span>`
                     }
-
-                    ${Number(product.offerPrice) > 0
-                        ? `<span class="discount">
-                            ${isCustomNamePlate
-                                ? "12% OFF"
-                                : "SAVE " + money(Number(product.price) - basePrice)}
-                           </span>`
-                        : ""
-                    }
-
                 </div>
+
+                ${offerHTML}
 
                 <p class="description">
                     ${isCustomNamePlate
@@ -1274,7 +1381,6 @@ footer {
         </div>
 
         <div class="section">
-
             <h2>Product Information</h2>
 
             <details class="accordion" open>
@@ -1318,11 +1424,9 @@ footer {
                     }
                 </div>
             </details>
-
         </div>
 
         <div class="section">
-
             <h2>See It Before You Buy It</h2>
 
             <p style="text-align:center;color:#888;font-size:13px">
@@ -1335,7 +1439,6 @@ footer {
                 <div class="video-card">▶</div>
                 <div class="video-card">▶</div>
             </div>
-
         </div>
 
         <h2 class="reviews-title">What Our Customers Say</h2>
@@ -1346,7 +1449,6 @@ footer {
     const thumbBox = document.getElementById("thumbnails");
 
     galleryImages.forEach(function (img, index) {
-
         const button = document.createElement("button");
 
         button.className = "thumb" + (index === 0 ? " active" : "");
@@ -1359,7 +1461,6 @@ footer {
         button.appendChild(thumbImage);
 
         button.addEventListener("click", function () {
-
             document.getElementById("main-product-image").src = "../" + img;
 
             document.querySelectorAll(".thumb").forEach(function (thumb) {
@@ -1370,13 +1471,69 @@ footer {
         });
 
         thumbBox.appendChild(button);
-
     });
+
+    /* GRAND OPENING COUNTDOWN AND EXPIRY */
+
+    function updateOfferCountdown() {
+        const offer = window.HOTANI_PRODUCTS_DATA?.offer;
+
+        if (!offer) return;
+
+        const now = Date.now();
+        const start = new Date(offer.startDate).getTime();
+        const end = new Date(offer.endDate).getTime();
+
+        const shouldBeActive =
+            now >= start &&
+            now <= end &&
+            Number(product.offerPrice) > 0;
+
+        if (!shouldBeActive) {
+            if (campaignActive) {
+                campaignActive = false;
+                basePrice = originalPrice;
+
+                const prices = document.getElementById("product-prices");
+
+                if (prices) {
+                    prices.innerHTML =
+                        `<span class="sale-price">${money(originalPrice)}</span>`;
+                }
+
+                const offerBox = document.getElementById("grand-opening-offer");
+
+                if (offerBox) {
+                    offerBox.style.display = "none";
+                }
+
+                updateAllCalculatedPrices();
+            }
+
+            return;
+        }
+
+        const remaining = Math.max(0, end - now);
+
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        const dayEl = document.getElementById("offer-days");
+        const hourEl = document.getElementById("offer-hours");
+        const minuteEl = document.getElementById("offer-minutes");
+        const secondEl = document.getElementById("offer-seconds");
+
+        if (dayEl) dayEl.textContent = String(days).padStart(2, "0");
+        if (hourEl) hourEl.textContent = String(hours).padStart(2, "0");
+        if (minuteEl) minuteEl.textContent = String(minutes).padStart(2, "0");
+        if (secondEl) secondEl.textContent = String(seconds).padStart(2, "0");
+    }
 
     /* SIZE PRICE CALCULATION */
 
     function updateSizePrice() {
-
         if (!hasCustomSize) {
             calculatedPrice = basePrice;
             return true;
@@ -1399,7 +1556,6 @@ footer {
             width < min ||
             height < min
         ) {
-
             error.style.display = "block";
 
             document.getElementById("add-cart").disabled = true;
@@ -1421,9 +1577,8 @@ footer {
             basePrice * (w * h / (customBaseWidth * customBaseHeight));
 
         document.getElementById("selected-size").textContent = sizeText();
-
-        document.getElementById("calculated-price").textContent =
-            money(calculatedPrice);
+        document.getElementById("calculated-price").textContent = money(calculatedPrice);
+        document.getElementById("calculator-base-price").textContent = money(basePrice);
 
         return true;
     }
@@ -1431,7 +1586,6 @@ footer {
     /* INCHES AND FEET */
 
     function setUnit(next) {
-
         unit = next;
 
         const wi = document.getElementById("width-input");
@@ -1474,7 +1628,6 @@ footer {
     }
 
     if (hasCustomSize) {
-
         document.getElementById("inch-unit").onclick = function () {
             setUnit("inch");
         };
@@ -1490,16 +1643,13 @@ footer {
     /* PRESET SIZE BUTTONS */
 
     document.querySelectorAll(".size-option").forEach(function (button) {
-
         button.addEventListener("click", function () {
-
             unit = "inch";
 
             width = Number(button.dataset.w);
             height = Number(button.dataset.h);
 
             if (hasCustomSize) {
-
                 document.getElementById("width-input").value = width;
                 document.getElementById("height-input").value = height;
 
@@ -1520,15 +1670,12 @@ footer {
             });
 
             button.classList.add("active");
-
         });
-
     });
 
     /* CUSTOM PIECES */
 
     function updateCustomPieces() {
-
         const input = document.getElementById("pieces-input");
 
         if (!input) return;
@@ -1550,22 +1697,23 @@ footer {
         input.value = pieces;
         selectedPieces = pieces;
 
-        let rate = Number(product.customPieces?.pricePerPiece);
-
-        if (!rate) {
-            rate = isAcrylicWallDecor ? 72.92 : 2700 / 26;
-        }
+        const rate = isBigCircle
+            ? getBigCirclePieceRate()
+            : getCustomPieceRate();
 
         calculatedPrice = rate * pieces;
         customLabel = pieces + " pieces";
 
         document.getElementById("piece-count").textContent = pieces;
+        document.getElementById("pieces-total").textContent = money(calculatedPrice);
 
-        document.getElementById("pieces-total").textContent =
-            money(calculatedPrice);
+        const rateElement = document.getElementById("pieces-rate");
+        if (rateElement) rateElement.textContent = money(rate);
+
+        const acrylicRate = document.getElementById("acrylic-piece-rate");
+        if (acrylicRate) acrylicRate.textContent = money(rate);
 
         if (isBigCircle) {
-
             let large;
             let medium;
             let small;
@@ -1587,7 +1735,6 @@ footer {
     }
 
     if (hasCustomPieces) {
-
         const input = document.getElementById("pieces-input");
 
         const min = Number(product.customPieces?.minimum || 10);
@@ -1613,29 +1760,47 @@ footer {
 
     /* ZZ MIRRORS */
 
+    function updateZZPrice() {
+        calculatedPrice = selectedPieces * getZZPieceRate();
+        customLabel = selectedPieces + " pieces";
+
+        document.getElementById("zz-count").textContent = selectedPieces;
+        document.getElementById("zz-total").textContent = money(calculatedPrice);
+
+        const rateElement = document.getElementById("zz-piece-rate");
+        if (rateElement) rateElement.textContent = money(getZZPieceRate());
+    }
+
     if (hasZZPieces) {
-
         document.querySelectorAll(".piece-option").forEach(function (button) {
-
             button.addEventListener("click", function () {
-
                 selectedPieces = Number(button.dataset.pieces);
-                calculatedPrice = selectedPieces * 287.25;
-                customLabel = selectedPieces + " pieces";
 
                 document.querySelectorAll(".piece-option").forEach(function (item) {
                     item.classList.remove("active");
                 });
 
                 button.classList.add("active");
-
-                document.getElementById("zz-count").textContent = selectedPieces;
-                document.getElementById("zz-total").textContent =
-                    money(calculatedPrice);
-
+                updateZZPrice();
             });
-
         });
+    }
+
+    /* RECALCULATE ALL PRICES WHEN OFFER EXPIRES */
+
+    function updateAllCalculatedPrices() {
+        if (hasCustomSize) {
+            updateSizePrice();
+        } else if (hasCustomPieces) {
+            updateCustomPieces();
+        } else if (hasZZPieces) {
+            updateZZPrice();
+        } else {
+            calculatedPrice = basePrice;
+        }
+
+        const baseEl = document.getElementById("calculator-base-price");
+        if (baseEl) baseEl.textContent = money(basePrice);
     }
 
     /* QUANTITY */
@@ -1653,7 +1818,6 @@ footer {
     /* PERSONALISATION DATA */
 
     function getPersonalisation() {
-
         if (!hasPersonalisation) return null;
 
         const name = document.getElementById("custom-name").value.trim();
@@ -1672,7 +1836,6 @@ footer {
         }
 
         if (file) {
-
             const allowedTypes = [
                 "image/jpeg",
                 "image/png",
@@ -1701,6 +1864,7 @@ footer {
     /* PREPARE ORDER */
 
     function prepareOrder() {
+        updateOfferCountdown();
 
         if (hasCustomSize && !updateSizePrice()) return false;
 
@@ -1709,8 +1873,7 @@ footer {
         }
 
         if (hasZZPieces) {
-            calculatedPrice = selectedPieces * 287.25;
-            customLabel = selectedPieces + " pieces";
+            updateZZPrice();
         }
 
         if (!hasCustomSize && !hasCustomPieces && !hasZZPieces) {
@@ -1724,7 +1887,6 @@ footer {
     /* SELECTED SIZE TEXT */
 
     function selectionText() {
-
         if (hasCustomSize) return "Size: " + sizeText();
 
         if (hasCustomPieces) {
@@ -1741,7 +1903,6 @@ footer {
     /* ADD TO CART */
 
     document.getElementById("add-cart").onclick = function () {
-
         if (!prepareOrder()) return;
 
         const personalisation = getPersonalisation();
@@ -1787,7 +1948,6 @@ footer {
     /* BUY NOW - WHATSAPP */
 
     document.getElementById("buy-now").onclick = function () {
-
         if (!prepareOrder()) return;
 
         const personalisation = getPersonalisation();
@@ -1805,7 +1965,6 @@ footer {
             "Total: " + money(total);
 
         if (personalisation) {
-
             message += "\n\nPERSONALISATION DETAILS:";
             message += "\nName or Short Text: " + personalisation.name;
             message += "\nYour Message: " +
@@ -1830,13 +1989,22 @@ footer {
     } else if (hasCustomPieces) {
         updateCustomPieces();
     } else if (hasZZPieces) {
-        calculatedPrice = 1149;
+        updateZZPrice();
     } else {
         calculatedPrice = basePrice;
     }
 
+    /* START COUNTDOWN */
+
+    updateOfferCountdown();
+    setInterval(updateOfferCountdown, 1000);
+
 })();
 </script>
 
+</body>
+</html>
+
+</script>
 </body>
 </html>
