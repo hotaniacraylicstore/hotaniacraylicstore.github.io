@@ -66,6 +66,103 @@ section {
     margin: auto;
 }
 
+/* ==========================================
+   HOTANI PERCENTAGE LOADING SCREEN
+========================================== */
+
+#hotani-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+
+#hotani-preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* LOADER LOGO */
+
+#hotani-preloader .loader-logo {
+    width: 130px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* LOADING TEXT */
+
+#hotani-preloader p {
+    color: #555555;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* PROGRESS BAR BACKGROUND */
+
+.hotani-progress-container {
+    width: 220px;
+    max-width: 75vw;
+    height: 5px;
+    background: #eeeeee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* PROGRESS BAR */
+
+.hotani-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #b38b59;
+    border-radius: 20px;
+    transition: width .2s ease;
+}
+
+/* PERCENTAGE */
+
+#hotani-percentage {
+    color: #b38b59;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* HIDE WEBSITE UNTIL READY */
+
+#hotani-site-content {
+    visibility: hidden;
+    opacity: 0;
+}
+
+body.hotani-site-loaded #hotani-site-content {
+    visibility: visible;
+    opacity: 1;
+    animation: hotani-page-appear .7s ease forwards;
+}
+
+@keyframes hotani-page-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 /* ANNOUNCEMENT BAR */
 
 #announcement-bar {
@@ -1413,19 +1510,11 @@ section {
 
 /* ==========================================
    HOTANI GLOBAL SCROLL REVEAL ANIMATION
-
-   CARDS + TEXT + HEADINGS + CONTENT
-
-   ROW 1: RIGHT TO LEFT
-   ROW 2: LEFT TO RIGHT
-   REPEATS ON SCROLL UP AND DOWN
 ========================================== */
 
 .hotani-scroll-card,
 .hotani-scroll-element {
     opacity: 0;
-
-    /* Default direction: Right to Left */
     translate: 100px 0;
 
     transition:
@@ -1435,7 +1524,7 @@ section {
     will-change: opacity, translate;
 }
 
-/* ALTERNATE ROW: LEFT TO RIGHT */
+/* ALTERNATE ROW */
 
 .hotani-scroll-card.hotani-from-left,
 .hotani-scroll-element.hotani-from-left {
@@ -1506,10 +1595,8 @@ section {
 
     .whatsapp-float {
         position: fixed !important;
-
         right: 12px !important;
         left: auto !important;
-
         bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
 
         width: 54px !important;
