@@ -914,8 +914,27 @@ footer {
         ? firstProductSize.height
         : 12;
 
-    const customMinimumWidth = Number(product.customMinWidth) > 0 ? Number(product.customMinWidth) : 6;
-    const customMinimumHeight = Number(product.customMinHeight) > 0 ? Number(product.customMinHeight) : 6;
+    // Automatically use the smallest available preset dimensions as the
+    // custom-size minimum, unless this product explicitly sets its own minimum.
+    const parsedProductSizes = productSizes
+        .map(parseProductSize)
+        .filter(Boolean);
+
+    const smallestPresetWidth = parsedProductSizes.length
+        ? Math.min(...parsedProductSizes.map(size => size.width))
+        : 6;
+
+    const smallestPresetHeight = parsedProductSizes.length
+        ? Math.min(...parsedProductSizes.map(size => size.height))
+        : 6;
+
+    const customMinimumWidth = Number(product.customMinWidth) > 0
+        ? Number(product.customMinWidth)
+        : smallestPresetWidth;
+
+    const customMinimumHeight = Number(product.customMinHeight) > 0
+        ? Number(product.customMinHeight)
+        : smallestPresetHeight;
 
     const hasCustomSize =
         productSizes.length > 0 ||
@@ -1766,7 +1785,7 @@ footer {
             next === "inch" ? "inches" : "feet";
 
         document.getElementById("minimum-note").textContent =
-            "Minimum size for order: 6 × 6 inches (0.5 × 0.5 feet)";
+            `Minimum size for order: ${customMinimumWidth} × ${customMinimumHeight} inches (${(customMinimumWidth / 12).toFixed(2)} × ${(customMinimumHeight / 12).toFixed(2)} feet)`;
 
         document.getElementById("inch-unit").classList.toggle("active", next === "inch");
         document.getElementById("feet-unit").classList.toggle("active", next === "feet");
