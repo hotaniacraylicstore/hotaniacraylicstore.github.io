@@ -14,7 +14,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
     <meta name="author" content="HOTANI ACRYLIC STORE">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffd66e">
 
     <link rel="canonical" href="https://hotaniacrylicstore.github.io/">
 
@@ -93,7 +93,7 @@
     <!-- FULL WEBSITE LOADING SCREEN -->
     <style>
 
-        /* PRELOADER */
+        /* PRELOADER - MOVING HOTANI THEME */
         #hotani-preloader {
             position: fixed;
             inset: 0;
@@ -103,10 +103,40 @@
             justify-content: center;
             align-items: center;
             gap: 18px;
-            background: #ffffff;
+
+            background: linear-gradient(
+                120deg,
+                #fff2c6 0%,
+                #ffd66e 20%,
+                #f5a623 40%,
+                #ffe3a0 60%,
+                #e9b85b 80%,
+                #fff0bd 100%
+            );
+
+            background-size: 400% 400%;
+            animation: hotaniLoaderBackground 18s ease infinite;
+
             opacity: 1;
             visibility: visible;
             transition: opacity .6s ease, visibility .6s ease;
+        }
+
+        /* MOVING BACKGROUND ANIMATION */
+        @keyframes hotaniLoaderBackground {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
         }
 
         #hotani-preloader.hidden {
@@ -124,7 +154,7 @@
 
         /* LOADING TEXT */
         #hotani-preloader p {
-            color: #555555;
+            color: #49300f;
             font-family: Arial, sans-serif;
             font-size: 12px;
             letter-spacing: 2px;
@@ -136,7 +166,7 @@
             width: 220px;
             max-width: 75vw;
             height: 5px;
-            background: #eeeeee;
+            background: rgba(255, 255, 255, 0.65);
             border-radius: 20px;
             overflow: hidden;
         }
@@ -145,14 +175,19 @@
         .hotani-progress-bar {
             width: 0%;
             height: 100%;
-            background: #b38b59;
+            background: linear-gradient(
+                90deg,
+                #b87916,
+                #f5a623,
+                #9b5b08
+            );
             border-radius: 20px;
             transition: width .2s ease;
         }
 
         /* PERCENTAGE */
         #hotani-percentage {
-            color: #b38b59;
+            color: #754408;
             font-family: Arial, sans-serif;
             font-size: 25px;
             font-weight: bold;
