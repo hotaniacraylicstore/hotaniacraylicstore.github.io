@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    BLACK & WHITE ACRYLIC HOUSE NAME PLATE
@@ -14,18 +13,39 @@
 
         category: "custom-plates",
 
-        price: 3250,
-        offerPrice: 2850,
-        badge: "12% OFF",
+        price: 5000,
+        offerPrice: 5000,
+        badge: "",
 
-        // Main image — thumbnail list mein dobara add nahi karni
         image: "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/main.jpg",
 
-        // Sirf additional images
         images: [
             "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/image-2.jpg",
             "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/image-3.jpg"
-        ]
+        ],
+
+        sizes: [
+            {
+                name: "1 × 1 Feet",
+                width: 1,
+                height: 1,
+                price: 2500
+            },
+            {
+                name: "1 × 2 Feet",
+                width: 1,
+                height: 2,
+                price: 5000
+            }
+        ],
+
+        customSize: {
+            enabled: true,
+            minimumWidth: 1,
+            minimumHeight: 1,
+            pricePerSquareFoot: 2500,
+            unit: "feet"
+        }
 
     };
 
@@ -41,9 +61,13 @@
         );
 
     if (existingIndex >= 0) {
+
         window.HOTANI_PRODUCTS_DATA.products[existingIndex] = product;
+
     } else {
+
         window.HOTANI_PRODUCTS_DATA.products.push(product);
+
     }
 
 })();
