@@ -9,7 +9,7 @@
         offerPrice: 1150,
         badge: "50% OFF",
 
-        stock: 100,
+        stock: OutOfStoke,
 
         image: "products/acrylic-mirrors/self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror/images/main.jpg",
 
