@@ -14,7 +14,19 @@
         images: [
             "products/islamic-calligraphy/round-ayatul-kursi/images/image-2.jpg",
             "products/islamic-calligraphy/round-ayatul-kursi/images/image-3.jpg"
-        ]
+        ],
+
+        sizes: [
+            "20 x 20 Inch",
+            "24 x 24 Inch"
+        ],
+
+        customSize: true,
+
+        customMinWidth: 20,
+        customMinHeight: 20,
+
+        stock: 10
     };
 
     window.HOTANI_PRODUCTS_DATA.products.push(product);
