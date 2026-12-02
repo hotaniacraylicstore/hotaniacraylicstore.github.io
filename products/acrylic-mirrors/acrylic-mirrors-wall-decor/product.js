@@ -19,7 +19,7 @@
 
         customPieces: {
             minimum: 10,
-            pricePerPiece: 72.92
+            pricePerPiece: 175
         }
     };
 
