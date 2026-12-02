@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -902,7 +903,8 @@ footer {
         ? firstProductSize.height
         : 12;
 
-    const customMinimumSize = 6;
+    const customMinimumWidth = Number(product.customMinWidth) > 0 ? Number(product.customMinWidth) : 6;
+    const customMinimumHeight = Number(product.customMinHeight) > 0 ? Number(product.customMinHeight) : 6;
 
     const hasCustomSize =
         productSizes.length > 0 ||
@@ -1212,22 +1214,22 @@ footer {
 
                     <div>
                         <label>Width (<span id="width-unit">inches</span>)</label>
-                        <input id="width-input" type="number" min="6" step=".5" value="${initialWidth}">
+                        <input id="width-input" type="number" min="${customMinimumWidth}" step=".5" value="${initialWidth}">
                     </div>
 
                     <div>
                         <label>Height (<span id="height-unit">inches</span>)</label>
-                        <input id="height-input" type="number" min="6" step=".5" value="${initialHeight}">
+                        <input id="height-input" type="number" min="${customMinimumHeight}" step=".5" value="${initialHeight}">
                     </div>
 
                 </div>
 
                 <div class="minimum-note" id="minimum-note">
-                    Minimum size for order: 6 × 6 inches
+                    Minimum size for order: ${customMinimumWidth} × ${customMinimumHeight} inches
                 </div>
 
                 <div class="size-error" id="size-error">
-                    Please enter a valid size. Minimum size is 6 × 6 inches.
+                    Please enter a valid size. Minimum size is ${customMinimumWidth} × ${customMinimumHeight} inches.
                 </div>
 
                 <div class="price-summary">
@@ -1614,15 +1616,16 @@ footer {
         width = Number(wi.value);
         height = Number(hi.value);
 
-        const min = unit === "inch" ? 6 : 0.5;
+        const minWidth = unit === "inch" ? customMinimumWidth : customMinimumWidth / 12;
+        const minHeight = unit === "inch" ? customMinimumHeight : customMinimumHeight / 12;
 
         if (
             !wi.value ||
             !hi.value ||
             !Number.isFinite(width) ||
             !Number.isFinite(height) ||
-            width < min ||
-            height < min
+            width < minWidth ||
+            height < minHeight
         ) {
             error.style.display = "block";
 
@@ -1670,8 +1673,8 @@ footer {
             hi.value = (currentH * 12).toFixed(1);
         }
 
-        wi.min = next === "inch" ? 6 : 0.5;
-        hi.min = next === "inch" ? 6 : 0.5;
+        wi.min = next === "inch" ? customMinimumWidth : customMinimumWidth / 12;
+        hi.min = next === "inch" ? customMinimumHeight : customMinimumHeight / 12;
 
         wi.step = next === "inch" ? 0.5 : 0.1;
         hi.step = next === "inch" ? 0.5 : 0.1;
@@ -1721,8 +1724,8 @@ footer {
                 document.getElementById("width-input").value = width;
                 document.getElementById("height-input").value = height;
 
-                document.getElementById("width-input").min = 6;
-                document.getElementById("height-input").min = 6;
+                document.getElementById("width-input").min = customMinimumWidth;
+                document.getElementById("height-input").min = customMinimumHeight;
 
                 document.getElementById("width-unit").textContent = "inches";
                 document.getElementById("height-unit").textContent = "inches";
