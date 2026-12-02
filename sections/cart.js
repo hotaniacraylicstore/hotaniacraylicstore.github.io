@@ -2,6 +2,7 @@
 /* ==========================================
    HOTANI ACRYLIC STORE
    COMPLETE SHOPPING CART SYSTEM
+   WITH PERSONALISATION SUPPORT
 ========================================== */
 
 (function () {
@@ -26,6 +27,10 @@
                 "'": "&#039;"
             }[char];
         });
+    }
+
+    function getPersonalisation(item) {
+        return item.personalisation || item.customDetails || null;
     }
 
     function getCart() {
@@ -155,6 +160,24 @@
                     const price = Number(item.price || 0);
                     const quantity = Number(item.quantity || 1);
 
+                    const personalisation = getPersonalisation(item);
+
+                    let personalisationHTML = "";
+
+                    if (personalisation) {
+                        personalisationHTML = `
+                            <div class="cart-personalisation">
+                                <strong>Personalisation:</strong>
+                                <p>Name: ${escapeHTML(personalisation.name || "Not provided")}</p>
+                                <p>Message: ${escapeHTML(personalisation.message || "Not provided")}</p>
+                            </div>
+                        `;
+                    }
+
+                    const customSizeHTML = item.customSize
+                        ? `<p class="cart-custom-size">${escapeHTML(item.customSize)}</p>`
+                        : "";
+
                     return `
                         <div class="cart-item">
 
@@ -172,6 +195,9 @@
                                     ${formatPrice(price)}
                                 </p>
 
+                                ${customSizeHTML}
+                                ${personalisationHTML}
+
                                 <div class="cart-item-actions">
 
                                     <div class="cart-quantity">
@@ -179,6 +205,7 @@
                                         <button
                                             data-cart-action="decrease"
                                             data-cart-id="${itemId}"
+                                            type="button"
                                         >−</button>
 
                                         <span>${quantity}</span>
@@ -186,6 +213,7 @@
                                         <button
                                             data-cart-action="increase"
                                             data-cart-id="${itemId}"
+                                            type="button"
                                         >+</button>
 
                                     </div>
@@ -194,6 +222,7 @@
                                         class="remove-cart-item"
                                         data-cart-action="remove"
                                         data-cart-id="${itemId}"
+                                        type="button"
                                     >
                                         Remove
                                     </button>
@@ -253,7 +282,9 @@
                 price: Number(item.price || 0),
                 image: item.image || "",
                 quantity: Number(item.quantity || 1),
-                customSize: item.customSize || ""
+                customSize: item.customSize || "",
+                personalisation: item.personalisation || item.customDetails || null,
+                customDetails: item.customDetails || item.personalisation || null
             });
 
         }
@@ -359,9 +390,26 @@
             subtotal += total;
 
             message += (index + 1) + ". " + item.name + "\n";
+
+            if (item.customSize) {
+                message += "Selected Options: " + item.customSize + "\n";
+            }
+
             message += "Quantity: " + quantity + "\n";
-            message += "Price: " + formatPrice(price) + "\n";
-            message += "Total: " + formatPrice(total) + "\n\n";
+            message += "Unit Price: " + formatPrice(price) + "\n";
+            message += "Total: " + formatPrice(total) + "\n";
+
+            const personalisation = getPersonalisation(item);
+
+            if (personalisation) {
+                message += "\nPERSONALISATION DETAILS:\n";
+                message += "Name or Short Text: " +
+                    (personalisation.name || "Not provided") + "\n";
+                message += "Your Message: " +
+                    (personalisation.message || "Not provided") + "\n";
+            }
+
+            message += "\n";
 
         });
 
