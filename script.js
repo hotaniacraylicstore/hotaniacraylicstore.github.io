@@ -3,11 +3,11 @@
    HOTANI ACRYLIC STORE
    COMPLETE WEBSITE LOADER
    FULL PAGE + IMAGE PRELOADER
+   PERCENTAGE LOADING SUPPORT
    GRAND OPENING CELEBRATION
 ========================================== */
 
 (function () {
-
     "use strict";
 
     /* ==========================================
@@ -15,7 +15,6 @@
     ========================================== */
 
     const scripts = [
-
         "data/products.js",
 
         // ISLAMIC CALLIGRAPHY
@@ -77,9 +76,37 @@
 
         // GRAND OPENING CELEBRATION
         "sections/grand-opening-celebration.js"
-
     ];
 
+    /* ==========================================
+       LOADING PROGRESS
+    ========================================== */
+
+    let loadingProgress = 0;
+    let loadingFinished = false;
+
+    function updateLoadingProgress(value) {
+        loadingProgress = Math.min(100, Math.max(0, value));
+
+        const bar = document.getElementById("hotani-progress-bar");
+        const percentage = document.getElementById("hotani-percentage");
+
+        if (bar) {
+            bar.style.width = loadingProgress + "%";
+        }
+
+        if (percentage) {
+            percentage.textContent = Math.round(loadingProgress) + "%";
+        }
+    }
+
+    function increaseProgress(value) {
+        if (loadingFinished) return;
+
+        if (value > loadingProgress) {
+            updateLoadingProgress(value);
+        }
+    }
 
     /* ==========================================
        BUTTON GRADIENT SYSTEM
@@ -97,9 +124,7 @@
         ".newsletter-form button"
     ].join(",");
 
-
     document.addEventListener("pointermove", function (event) {
-
         if (event.pointerType !== "mouse") return;
 
         const target = event.target;
@@ -126,12 +151,9 @@
             "--mouse-gradient-y",
             Math.max(0, Math.min(100, y)) + "%"
         );
-
     }, { passive: true });
 
-
     document.addEventListener("pointerout", function (event) {
-
         if (event.pointerType !== "mouse") return;
 
         const target = event.target;
@@ -154,127 +176,97 @@
 
         button.style.removeProperty("--mouse-gradient-x");
         button.style.removeProperty("--mouse-gradient-y");
-
     }, { passive: true });
-
 
     /* ==========================================
        LOAD SCRIPTS SEQUENTIALLY
     ========================================== */
 
     function loadScript(index) {
-
         if (index >= scripts.length) {
-
             finishScriptLoading();
-
             return;
-
         }
 
         const script = document.createElement("script");
 
-        script.src = scripts[index];
+        script.src = new URL(scripts[index], document.baseURI).href;
+        script.async = false;
 
         script.onload = function () {
-
             console.log("HOTANI LOADED:", scripts[index]);
 
-            loadScript(index + 1);
+            const scriptProgress = ((index + 1) / scripts.length) * 65;
+            increaseProgress(scriptProgress);
 
+            loadScript(index + 1);
         };
 
         script.onerror = function () {
-
             console.error("HOTANI SCRIPT ERROR:", scripts[index]);
 
-            // Continue if one file fails
-            loadScript(index + 1);
+            const scriptProgress = ((index + 1) / scripts.length) * 65;
+            increaseProgress(scriptProgress);
 
+            // Continue loading remaining scripts
+            loadScript(index + 1);
         };
 
         document.body.appendChild(script);
-
     }
-
 
     /* ==========================================
        REFRESH WEBSITE CONTENT
     ========================================== */
 
     function refreshWebsite() {
-
         if (typeof window.HOTANI_RENDER_PRODUCTS === "function") {
-
             window.HOTANI_RENDER_PRODUCTS();
-
             console.log("HOTANI: Products rendered.");
-
         }
 
         if (typeof window.HOTANI_REFRESH_CATEGORIES === "function") {
-
             window.HOTANI_REFRESH_CATEGORIES();
-
             console.log("HOTANI: Categories refreshed.");
-
         }
-
     }
-
 
     /* ==========================================
        SCROLL ANIMATION INITIALIZATION
     ========================================== */
 
     function initializeScrollAnimation() {
-
         if (typeof window.HOTANI_INIT_SCROLL_ANIMATION === "function") {
-
             window.HOTANI_INIT_SCROLL_ANIMATION();
-
             console.log("HOTANI: Scroll animation initialized.");
-
         }
-
     }
-
 
     /* ==========================================
        IMAGE LOAD PROMISE
     ========================================== */
 
     function waitForImage(image) {
-
         if (image.dataset.hotaniWaited === "true") {
-
             return Promise.resolve();
-
         }
 
         image.dataset.hotaniWaited = "true";
 
-        // Force eager loading for initial full-page loading
         image.loading = "eager";
-
         image.setAttribute("loading", "eager");
-
         image.setAttribute("decoding", "async");
 
         if (image.complete && image.naturalWidth > 0) {
-
             return typeof image.decode === "function"
                 ? image.decode().catch(() => {})
                 : Promise.resolve();
-
         }
 
         return new Promise(resolve => {
-
             let finished = false;
 
             const done = function () {
-
                 if (finished) return;
 
                 finished = true;
@@ -283,76 +275,58 @@
                 image.removeEventListener("error", done);
 
                 resolve();
-
             };
 
             image.addEventListener("load", done, { once: true });
             image.addEventListener("error", done, { once: true });
 
             if (image.complete) done();
-
         });
-
     }
-
 
     /* ==========================================
        FIND CSS BACKGROUND IMAGES
     ========================================== */
 
     function getBackgroundImages() {
-
         const urls = new Set();
 
         document.querySelectorAll("*").forEach(element => {
-
             const background = getComputedStyle(element).backgroundImage;
 
             if (!background || background === "none") return;
 
             const regex = /url\(["']?(.*?)["']?\)/g;
-
             let match;
 
             while ((match = regex.exec(background)) !== null) {
-
                 if (match[1]) {
-
                     try {
-
                         urls.add(new URL(match[1], document.baseURI).href);
-
                     } catch (error) {
-
-                        console.warn("HOTANI: Invalid background image", match[1]);
-
+                        console.warn(
+                            "HOTANI: Invalid background image",
+                            match[1]
+                        );
                     }
-
                 }
-
             }
-
         });
 
         return Array.from(urls);
-
     }
-
 
     /* ==========================================
        PRELOAD CSS BACKGROUND IMAGES
     ========================================== */
 
     function waitForBackgroundImage(url) {
-
         return new Promise(resolve => {
-
             const image = new Image();
 
             let finished = false;
 
             const done = function () {
-
                 if (finished) return;
 
                 finished = true;
@@ -361,7 +335,6 @@
                 image.onerror = null;
 
                 resolve();
-
             };
 
             image.onload = done;
@@ -370,25 +343,21 @@
             image.src = url;
 
             if (image.complete) done();
-
         });
-
     }
-
 
     /* ==========================================
        WAIT FOR ALL WEBSITE IMAGES
     ========================================== */
 
     async function waitForAllImages() {
-
         console.log("HOTANI: Loading all website images...");
 
         if (document.fonts && document.fonts.ready) {
-
             await document.fonts.ready.catch(() => {});
-
         }
+
+        increaseProgress(70);
 
         const htmlImages = Array.from(
             document.querySelectorAll("img")
@@ -404,25 +373,35 @@
         );
 
         const imageTasks = [
-
             ...htmlImages.map(waitForImage),
-
             ...backgroundImages.map(waitForBackgroundImage)
-
         ];
 
+        let completedImages = 0;
+        const totalImages = imageTasks.length;
+
+        const trackedTasks = imageTasks.map(task =>
+            task.then(() => {
+                completedImages++;
+
+                if (totalImages > 0) {
+                    const imageProgress =
+                        70 + (completedImages / totalImages) * 25;
+
+                    increaseProgress(imageProgress);
+                }
+            })
+        );
+
         await Promise.race([
-
-            Promise.allSettled(imageTasks),
-
+            Promise.allSettled(trackedTasks),
             new Promise(resolve => setTimeout(resolve, 30000))
-
         ]);
 
+        increaseProgress(95);
+
         console.log("HOTANI: Image loading check completed.");
-
     }
-
 
     /* ==========================================
        FINAL WEBSITE REVEAL
@@ -431,10 +410,12 @@
     let websiteRevealed = false;
 
     function revealWebsite() {
-
         if (websiteRevealed) return;
 
         websiteRevealed = true;
+        loadingFinished = true;
+
+        updateLoadingProgress(100);
 
         document.body.classList.add("hotani-site-loaded");
 
@@ -443,30 +424,27 @@
         );
 
         console.log("HOTANI STORE: FULL WEBSITE READY.");
-
     }
-
 
     /* ==========================================
        FINISH SCRIPT LOADING
     ========================================== */
 
     async function finishScriptLoading() {
-
         console.log("HOTANI: All section scripts loaded.");
+
+        increaseProgress(68);
 
         // Render products first
         refreshWebsite();
 
+        increaseProgress(70);
+
         // Initialize scroll animation
         requestAnimationFrame(() => {
-
             requestAnimationFrame(() => {
-
                 initializeScrollAnimation();
-
             });
-
         });
 
         // Wait for all images and fonts
@@ -474,13 +452,15 @@
 
         // Show entire website
         revealWebsite();
-
     }
-
 
     /* ==========================================
        START WEBSITE
     ========================================== */
+
+    updateLoadingProgress(0);
+
+    console.log("HOTANI STORE: STARTING...");
 
     loadScript(0);
 
