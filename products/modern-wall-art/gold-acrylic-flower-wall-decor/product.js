@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    GOLD ACRYLIC FLOWER WALL DECOR
@@ -27,7 +26,12 @@
 
         sizes: [
             "16 x 16 Inch"
-        ]
+        ],
+
+        customSize: true,
+        customMinWidth: 16,
+        customMinHeight: 16
+
     };
 
     window.HOTANI_PRODUCTS_DATA.products.push(product);
