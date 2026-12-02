@@ -1,4 +1,3 @@
-
 (function () {
 
     const product = {
@@ -14,7 +13,17 @@
         images: [
             "products/islamic-calligraphy/mashaallah-la-quwwata/images/image-2.jpg",
             "products/islamic-calligraphy/mashaallah-la-quwwata/images/image-3.jpg"
-        ]
+        ],
+
+        sizes: [
+            "8 x 24 Inch",
+            "9.5 x 32 Inch"
+        ],
+
+        customSize: true,
+        customMinWidth: 8,
+        customMinHeight: 24,
+        stock: 10
     };
 
     window.HOTANI_PRODUCTS_DATA.products.push(product);
