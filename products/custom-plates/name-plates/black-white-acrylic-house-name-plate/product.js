@@ -13,8 +13,9 @@
 
         category: "custom-plates",
 
-        price: 5000,
-        offerPrice: 5000,
+        // Per square foot price
+        price: 2500,
+        offerPrice: 2500,
         badge: "",
 
         image: "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/main.jpg",
@@ -24,6 +25,7 @@
             "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/images/image-3.jpg"
         ],
 
+        // Available fixed sizes
         sizes: [
             {
                 name: "1 × 1 Feet",
@@ -39,6 +41,7 @@
             }
         ],
 
+        // Custom size settings
         customSize: {
             enabled: true,
             minimumWidth: 1,
