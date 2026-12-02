@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -868,11 +867,45 @@ footer {
         return (2700 / 26) * getPriceScale();
     }
 
-    const customBaseWidth = isCustomNamePlate ? 24 : 12;
-    const customBaseHeight = 12;
+    /* AUTOMATIC PRODUCT SIZES */
+
+    const productSizes = Array.isArray(product.sizes)
+        ? product.sizes.filter(Boolean)
+        : [];
+
+    function parseProductSize(size) {
+        const match = String(size).match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i);
+
+        if (!match) return null;
+
+        let w = Number(match[1]);
+        let h = Number(match[2]);
+        const unitText = String(size).toLowerCase();
+
+        if (/feet|foot|\bft\b/.test(unitText)) {
+            w *= 12;
+            h *= 12;
+        }
+
+        return { width: w, height: h };
+    }
+
+    const firstProductSize = productSizes.length
+        ? parseProductSize(productSizes[0])
+        : null;
+
+    const customBaseWidth = firstProductSize
+        ? firstProductSize.width
+        : (isCustomNamePlate ? 24 : 12);
+
+    const customBaseHeight = firstProductSize
+        ? firstProductSize.height
+        : 12;
+
     const customMinimumSize = 6;
 
     const hasCustomSize =
+        productSizes.length > 0 ||
         isBismillah ||
         product.customSize === true ||
         isSilverGoldLeaf ||
@@ -894,8 +927,13 @@ footer {
 
     let quantity = 1;
     let unit = "inch";
-    let width = isCustomNamePlate ? 24 : 6;
-    let height = isCustomNamePlate ? 12 : 6;
+    let width = firstProductSize
+        ? firstProductSize.width
+        : (isCustomNamePlate ? 24 : 6);
+
+    let height = firstProductSize
+        ? firstProductSize.height
+        : (isCustomNamePlate ? 12 : 6);
     let calculatedPrice = basePrice;
     let selectedPieces = isZZMirrors ? 4 : 10;
     let customLabel = "";
@@ -960,11 +998,37 @@ footer {
     schemaScript.textContent = JSON.stringify(schema);
     document.head.appendChild(schemaScript);
 
-    /* AVAILABLE SIZE OPTIONS */
+    /* AUTOMATIC AVAILABLE SIZE OPTIONS */
 
     let specialOptions = "";
 
-    if (isBismillah) {
+    if (productSizes.length > 0) {
+        specialOptions = `
+            <div class="option-title">Available Sizes</div>
+
+            <div class="size-options">
+                ${productSizes.map(function (size, index) {
+                    const dimensions = parseProductSize(size);
+                    if (!dimensions) return "";
+
+                    return `
+                        <button
+                            type="button"
+                            class="size-option ${index === 0 ? "active" : ""}"
+                            data-w="${dimensions.width}"
+                            data-h="${dimensions.height}"
+                        >
+                            ${size}
+                        </button>
+                    `;
+                }).join("")}
+            </div>
+
+            <p class="option-note">
+                Choose an available size or enter your own custom size below.
+            </p>
+        `;
+    } else if (isBismillah) {
         specialOptions = `
             <div class="option-title">Choose Size</div>
             <div class="size-options">
@@ -972,9 +1036,7 @@ footer {
                 <button type="button" class="size-option" data-w="8" data-h="32">8 × 32 in</button>
             </div>
         `;
-    }
-
-    if (isSilverGoldLeaf) {
+    } else if (isSilverGoldLeaf) {
         specialOptions = `
             <div class="option-title">Available Sizes</div>
             <div class="size-options">
@@ -982,9 +1044,7 @@ footer {
                 <button type="button" class="size-option" data-w="12" data-h="42">12 × 42 Inch</button>
             </div>
         `;
-    }
-
-    if (isCustomNamePlate) {
+    } else if (isCustomNamePlate) {
         specialOptions = `
             <div class="option-title">Available Sizes</div>
 
@@ -1124,8 +1184,13 @@ footer {
 
     if (hasCustomSize) {
 
-        const initialWidth = isCustomNamePlate ? 24 : 6;
-        const initialHeight = isCustomNamePlate ? 12 : 6;
+        const initialWidth = firstProductSize
+            ? firstProductSize.width
+            : (isCustomNamePlate ? 24 : 6);
+
+        const initialHeight = firstProductSize
+            ? firstProductSize.height
+            : (isCustomNamePlate ? 12 : 6);
 
         calculatorHTML = `
             <div class="calculator">
@@ -1399,6 +1464,10 @@ footer {
                            Minimum order size: 6 × 6 inches.<br>
                            Artwork proof is shared on WhatsApp before printing.`
                         : `Category: ${product.category}<br>
+                           ${productSizes.length
+                                ? "Available sizes: " + productSizes.join(", ") + "<br>Custom size ordering is also available.<br>"
+                                : ""
+                           }
                            Store: HOTANI ACRYLIC STORE`
                     }
                 </div>
