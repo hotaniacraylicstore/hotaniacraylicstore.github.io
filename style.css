@@ -1719,3 +1719,217 @@ body {
         background-position: 50% 50%;
     }
 }
+
+/* ==========================================
+   HOTANI ANIMATED COLORFUL BOKEH BUBBLES
+   MAIN BACKGROUND + HEADER
+========================================== */
+
+/* MAIN WEBSITE BACKDROP */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #101014 !important;
+    background-image: none !important;
+}
+
+/* MOVING BOKEH LIGHTS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255, 210, 50, .75) 0%, rgba(255, 180, 20, .25) 35%, transparent 70%),
+        radial-gradient(circle, rgba(255, 90, 30, .65) 0%, rgba(255, 60, 20, .20) 40%, transparent 70%),
+        radial-gradient(circle, rgba(30, 210, 120, .55) 0%, rgba(30, 210, 120, .15) 40%, transparent 70%),
+        radial-gradient(circle, rgba(50, 150, 255, .65) 0%, rgba(50, 150, 255, .18) 40%, transparent 70%),
+        radial-gradient(circle, rgba(255, 255, 255, .65) 0%, rgba(255, 255, 255, .15) 35%, transparent 70%),
+        radial-gradient(circle, rgba(180, 70, 255, .45) 0%, rgba(180, 70, 255, .12) 40%, transparent 70%);
+
+    background-size:
+        260px 260px,
+        320px 320px,
+        230px 230px,
+        300px 300px,
+        180px 180px,
+        280px 280px;
+
+    background-position:
+        10% 20%,
+        80% 30%,
+        50% 80%,
+        90% 90%,
+        20% 70%,
+        65% 10%;
+
+    background-repeat: repeat;
+    filter: blur(12px);
+    opacity: .85;
+
+    animation: hotaniBokehMove 25s ease-in-out infinite alternate;
+}
+
+/* BUBBLES MOVEMENT */
+
+@keyframes hotaniBokehMove {
+    0% {
+        background-position:
+            10% 20%,
+            80% 30%,
+            50% 80%,
+            90% 90%,
+            20% 70%,
+            65% 10%;
+        transform: scale(1);
+    }
+
+    50% {
+        background-position:
+            70% 80%,
+            20% 60%,
+            90% 10%,
+            30% 40%,
+            80% 20%,
+            10% 90%;
+        transform: scale(1.08);
+    }
+
+    100% {
+        background-position:
+            90% 10%,
+            40% 90%,
+            10% 30%,
+            60% 10%,
+            30% 50%,
+            90% 80%;
+        transform: scale(1);
+    }
+}
+
+/* ==========================================
+   HEADER MOVING BOKEH EFFECT
+========================================== */
+
+#site-header,
+#main-navigation {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #171719 !important;
+}
+
+/* HEADER BUBBLES */
+
+#site-header::before,
+#main-navigation::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255, 200, 40, .75) 0%, transparent 65%),
+        radial-gradient(circle, rgba(255, 80, 30, .65) 0%, transparent 65%),
+        radial-gradient(circle, rgba(30, 210, 130, .55) 0%, transparent 65%),
+        radial-gradient(circle, rgba(50, 150, 255, .65) 0%, transparent 65%),
+        radial-gradient(circle, rgba(255, 255, 255, .65) 0%, transparent 65%),
+        radial-gradient(circle, rgba(180, 70, 255, .50) 0%, transparent 65%);
+
+    background-size:
+        100px 100px,
+        130px 130px,
+        90px 90px,
+        120px 120px,
+        75px 75px,
+        110px 110px;
+
+    background-position:
+        10% 20%,
+        70% 30%,
+        40% 80%,
+        90% 60%,
+        20% 70%,
+        80% 10%;
+
+    background-repeat: repeat;
+    filter: blur(8px);
+    opacity: .75;
+
+    animation: hotaniHeaderBubbles 16s ease-in-out infinite alternate;
+}
+
+@keyframes hotaniHeaderBubbles {
+    0% {
+        transform: translate(-5%, -5%) scale(1);
+    }
+
+    50% {
+        transform: translate(5%, 5%) scale(1.12);
+    }
+
+    100% {
+        transform: translate(-3%, 8%) scale(1);
+    }
+}
+
+/* HEADER CONTENT ABOVE BUBBLES */
+
+#site-header .header-container,
+#main-navigation .navigation-container,
+#main-navigation .navigation-links,
+#main-navigation .navigation-menu,
+#main-navigation .mobile-menu-btn {
+    position: relative;
+    z-index: 2;
+}
+
+/* HEADER TEXT */
+
+#site-header,
+#main-navigation {
+    color: #ffffff;
+}
+
+#site-header a,
+#main-navigation a,
+#site-header button,
+#main-navigation button {
+    color: #ffffff;
+}
+
+#site-header .header-search input {
+    color: #222222;
+    background: #ffffff;
+}
+
+/* HEADER LINKS HOVER */
+
+#site-header a:hover,
+#main-navigation a:hover {
+    color: #ffd36b;
+}
+
+/* MOBILE MENU */
+
+@media (max-width: 900px) {
+    .navigation-menu,
+    .navigation-links {
+        background: #171719 !important;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    #site-header::before,
+    #main-navigation::before {
+        animation: none !important;
+    }
+}
