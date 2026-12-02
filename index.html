@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -91,6 +92,8 @@
 
     <!-- FULL WEBSITE LOADING SCREEN -->
     <style>
+
+        /* PRELOADER */
         #hotani-preloader {
             position: fixed;
             inset: 0;
@@ -112,28 +115,51 @@
             pointer-events: none;
         }
 
+        /* LOGO */
         #hotani-preloader .loader-logo {
             width: 130px;
             height: 80px;
             object-fit: contain;
         }
 
-        #hotani-preloader .loader-spinner {
-            width: 42px;
-            height: 42px;
-            border: 3px solid #eeeeee;
-            border-top-color: #b38b59;
-            border-radius: 50%;
-            animation: hotani-spin .8s linear infinite;
-        }
-
+        /* LOADING TEXT */
         #hotani-preloader p {
             color: #555555;
             font-family: Arial, sans-serif;
-            font-size: 13px;
+            font-size: 12px;
             letter-spacing: 2px;
+            margin: 0;
         }
 
+        /* PROGRESS BAR BACKGROUND */
+        .hotani-progress-container {
+            width: 220px;
+            max-width: 75vw;
+            height: 5px;
+            background: #eeeeee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* PROGRESS BAR */
+        .hotani-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #b38b59;
+            border-radius: 20px;
+            transition: width .2s ease;
+        }
+
+        /* PERCENTAGE */
+        #hotani-percentage {
+            color: #b38b59;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* HIDE WEBSITE UNTIL READY */
         #hotani-site-content {
             visibility: hidden;
             opacity: 0;
@@ -169,12 +195,7 @@
             max-width: 850px;
         }
 
-        @keyframes hotani-spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
+        /* PAGE APPEAR ANIMATION */
         @keyframes hotani-page-appear {
             from {
                 opacity: 0;
@@ -184,21 +205,35 @@
                 opacity: 1;
             }
         }
+
     </style>
+
 </head>
 
 <body>
 
-    <!-- LOADING SCREEN -->
+    <!-- HOTANI LOADING SCREEN -->
     <div id="hotani-preloader">
+
         <img
             class="loader-logo"
             src="images/logo/Logo.jpg"
             alt="HOTANI ACRYLIC STORE Logo"
         >
-        <div class="loader-spinner"></div>
+
         <p>LOADING YOUR STORE...</p>
+
+        <div class="hotani-progress-container">
+            <div
+                class="hotani-progress-bar"
+                id="hotani-progress-bar">
+            </div>
+        </div>
+
+        <div id="hotani-percentage">0%</div>
+
     </div>
+
 
     <!-- WEBSITE CONTENT -->
     <div id="hotani-site-content">
@@ -213,6 +248,7 @@
 
         <!-- SEARCH ENGINE FRIENDLY INTRODUCTION -->
         <section class="hotani-seo-intro">
+
             <h1>HOTANI ACRYLIC STORE – Premium Acrylic Mirrors & Wall Decor</h1>
 
             <p>
@@ -222,6 +258,7 @@
                 Discover beautiful designs to enhance your living spaces
                 with elegant and modern wall decoration.
             </p>
+
         </section>
 
         <section id="shopping-benefits"></section>
@@ -258,26 +295,122 @@
 
     </div>
 
-    <!-- PRELOADER CONTROL -->
-    <script>
-        window.addEventListener("hotani:site-ready", function () {
 
-            document.body.classList.add("hotani-site-loaded");
+    <!-- HOTANI PRELOADER CONTROL -->
+    <script>
+
+        (function () {
+
+            let progress = 0;
+            let finished = false;
+
+            const bar = document.getElementById("hotani-progress-bar");
+
+            const percentage = document.getElementById("hotani-percentage");
 
             const loader = document.getElementById("hotani-preloader");
 
-            if (loader) {
-                loader.classList.add("hidden");
 
-                setTimeout(function () {
-                    loader.remove();
-                }, 700);
+            // UPDATE PROGRESS
+            function updateProgress(value) {
+
+                progress = Math.min(100, value);
+
+                if (bar) {
+                    bar.style.width = progress + "%";
+                }
+
+                if (percentage) {
+                    percentage.textContent = Math.floor(progress) + "%";
+                }
+
             }
 
-        });
+
+            // FINISH LOADING
+            function finishLoading() {
+
+                if (finished) return;
+
+                finished = true;
+
+                updateProgress(100);
+
+                document.body.classList.add("hotani-site-loaded");
+
+                setTimeout(function () {
+
+                    if (loader) {
+
+                        loader.classList.add("hidden");
+
+                        setTimeout(function () {
+                            loader.remove();
+                        }, 700);
+
+                    }
+
+                }, 250);
+
+            }
+
+
+            // CHECK PAGE LOADING
+            function checkLoading() {
+
+                if (finished) return;
+
+                if (document.readyState === "complete") {
+                    finishLoading();
+                }
+
+            }
+
+
+            // SMOOTH PROGRESS
+            const progressTimer = setInterval(function () {
+
+                if (finished) {
+
+                    clearInterval(progressTimer);
+
+                    return;
+
+                }
+
+                if (progress < 90) {
+
+                    updateProgress(
+                        progress + Math.max(1, (90 - progress) * 0.08)
+                    );
+
+                }
+
+                checkLoading();
+
+            }, 100);
+
+
+            // BROWSER PAGE LOAD EVENT
+            window.addEventListener("load", checkLoading);
+
+
+            // EXISTING WEBSITE READY EVENT
+            window.addEventListener("hotani:site-ready", finishLoading);
+
+
+            // INITIAL CHECK
+            checkLoading();
+
+
+        })();
+
     </script>
 
+
+    <!-- MAIN WEBSITE JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
