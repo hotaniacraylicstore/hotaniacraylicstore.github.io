@@ -1719,3 +1719,117 @@ body {
         background-position: 50% 50%;
     }
 }
+
+/* ==========================================
+   HOTANI SHARP MOVING HEADER & FOOTER
+   SAME WARM WEBSITE COLOR THEME
+========================================== */
+
+@keyframes hotaniSharpHeaderMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* HEADER */
+#site-header {
+    background: linear-gradient(
+        120deg,
+        #fff0bd,
+        #f5a623,
+        #ffd66e,
+        #e9b85b,
+        #fff2c6,
+        #f5a623
+    ) !important;
+
+    background-size: 400% 400% !important;
+    animation: hotaniSharpHeaderMove 12s ease infinite;
+    border-bottom: 2px solid #c58b28;
+}
+
+/* NAVIGATION */
+#main-navigation {
+    background: linear-gradient(
+        120deg,
+        #e9b85b,
+        #ffd66e,
+        #f5a623,
+        #fff0bd,
+        #e9b85b
+    ) !important;
+
+    background-size: 400% 400% !important;
+    animation: hotaniSharpHeaderMove 12s ease infinite;
+    border-bottom: 2px solid #c58b28;
+}
+
+/* MOBILE NAVIGATION */
+@media (max-width: 900px) {
+    .navigation-menu,
+    .navigation-links {
+        background: linear-gradient(
+            120deg,
+            #fff0bd,
+            #f5a623,
+            #ffd66e,
+            #e9b85b
+        ) !important;
+
+        background-size: 400% 400% !important;
+        animation: hotaniSharpHeaderMove 12s ease infinite;
+    }
+}
+
+/* FOOTER */
+#site-footer {
+    background: linear-gradient(
+        120deg,
+        #40240c,
+        #8b5e24,
+        #c58b28,
+        #653b13,
+        #b87922,
+        #40240c
+    ) !important;
+
+    background-size: 400% 400% !important;
+    animation: hotaniSharpHeaderMove 14s ease infinite;
+    color: #ffffff;
+}
+
+/* FOOTER TEXT */
+#site-footer h3,
+#site-footer p,
+#site-footer a,
+#site-footer .footer-bottom {
+    color: #ffffff;
+}
+
+/* FOOTER DIVIDER */
+#site-footer .footer-bottom {
+    border-top: 1px solid rgba(255, 230, 170, .45);
+}
+
+/* LOGO AND HEADER CONTENT REMAIN CLEAR */
+#site-header .header-container,
+#main-navigation .navigation-container {
+    background: transparent;
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    #site-header,
+    #main-navigation,
+    #site-footer,
+    .navigation-menu,
+    .navigation-links {
+        animation: none !important;
+    }
+}
