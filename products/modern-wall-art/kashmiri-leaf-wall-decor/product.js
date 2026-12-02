@@ -28,15 +28,23 @@
             "products/modern-wall-art/kashmiri-leaf-wall-decor/images/image-3.jpg"
         ],
 
+        // Pieces options
         pieces: [10, 18],
 
-        minPieces: 10,
+        customPieces: {
+            options: [10, 18],
+            minimum: 10,
+            maximum: 18,
+            pricePerPiece: 150
+        },
 
+        // Available sizes
         sizes: [
             "6 x 6 Inch",
             "8 x 8 Inch"
         ],
 
+        // Custom size calculator
         customSize: true,
 
         customMinWidth: 6,
