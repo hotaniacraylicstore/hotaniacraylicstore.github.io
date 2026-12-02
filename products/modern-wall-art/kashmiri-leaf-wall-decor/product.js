@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    KASHMIRI LEAF WALL DECOR
@@ -14,9 +13,9 @@
 
         category: "modern-wall-art",
 
-        price: 2696,
+        price: 3000,
 
-        offerPrice: 1348,
+        offerPrice: 1500,
 
         badge: "50% OFF",
 
@@ -29,12 +28,20 @@
             "products/modern-wall-art/kashmiri-leaf-wall-decor/images/image-3.jpg"
         ],
 
-        pieces: [12, 18],
+        pieces: [10, 18],
+
+        minPieces: 10,
 
         sizes: [
             "6 x 6 Inch",
             "8 x 8 Inch"
-        ]
+        ],
+
+        customSize: true,
+
+        customMinWidth: 6,
+
+        customMinHeight: 6
 
     };
 
