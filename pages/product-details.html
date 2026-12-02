@@ -823,6 +823,7 @@ footer {
 
     const isZZMirrors = product.id === "zz-mirrors-wall-decor";
     const isBigCircle = product.id === "acrylic-big-circle-decor-mirrors-set";
+    const isKashmiriLeaf = product.id === "kashmiri-leaf-wall-decor";
     const isCustomNamePlate = product.id === "black-white-acrylic-house-name-plate";
 
     /* GRAND OPENING OFFER PRICE */
@@ -855,9 +856,19 @@ footer {
 
         if (!rate) {
             rate = isAcrylicWallDecor ? 72.92 : 2700 / 26;
+            return rate * getPriceScale();
         }
 
-        return rate * getPriceScale();
+        // Explicit custom-piece rates are fixed product rates and do not
+        // inherit the normal product/Grand Opening price multiplier.
+        if (isKashmiriLeaf) {
+            const w = unit === "feet" ? Number(width) * 12 : Number(width);
+            const h = unit === "feet" ? Number(height) * 12 : Number(height);
+            const baseArea = customBaseWidth * customBaseHeight;
+            return baseArea > 0 ? rate * ((w * h) / baseArea) : rate;
+        }
+
+        return rate;
     }
 
     function getZZPieceRate() {
@@ -913,7 +924,7 @@ footer {
         isSilverGoldLeaf ||
         isCustomNamePlate;
 
-    const hasCustomPieces = isAcrylicWallDecor || isBigCircle;
+    const hasCustomPieces = isAcrylicWallDecor || isBigCircle || isKashmiriLeaf;
     const hasZZPieces = isZZMirrors;
     const hasPersonalisation = isCustomNamePlate;
 
@@ -1098,6 +1109,63 @@ footer {
 
                     <div class="price-row total-row">
                         <span>Custom Pieces Total</span>
+                        <strong id="pieces-total">${money(getCustomPieceRate() * 10)}</strong>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    if (isKashmiriLeaf) {
+        const pieceOptions = Array.isArray(product.customPieces?.options)
+            ? product.customPieces.options
+            : [10, 18];
+
+        customPieceHTML = `
+            <div class="custom-box">
+                <h3>Choose Pieces</h3>
+                <p class="option-note">
+                    Minimum order ${Number(product.customPieces?.minimum || 10)} pieces.
+                    Price for 10 pieces starts at Rs. 1,500 for 6 × 6 Inch size.
+                </p>
+
+                <div class="piece-options">
+                    ${pieceOptions.map(function (pieces, index) {
+                        return `
+                            <button
+                                type="button"
+                                class="piece-option ${index === 0 ? "active" : ""}"
+                                data-custom-pieces="${pieces}">
+                                ${pieces} Pieces
+                            </button>
+                        `;
+                    }).join("")}
+                </div>
+
+                <div class="option-title">Custom Pieces Quantity</div>
+                <div class="piece-counter">
+                    <button type="button" id="piece-minus">−</button>
+                    <input
+                        id="pieces-input"
+                        type="number"
+                        min="${Number(product.customPieces?.minimum || 10)}"
+                        max="${Number(product.customPieces?.maximum || 100)}"
+                        step="1"
+                        value="${Number(product.customPieces?.minimum || 10)}">
+                    <button type="button" id="piece-plus">+</button>
+                </div>
+
+                <div class="price-summary">
+                    <div class="price-row">
+                        <span>Selected Pieces</span>
+                        <strong id="piece-count">10</strong>
+                    </div>
+                    <div class="price-row">
+                        <span>Price per piece (selected size)</span>
+                        <strong id="pieces-rate">${money(getCustomPieceRate())}</strong>
+                    </div>
+                    <div class="price-row total-row">
+                        <span>Pieces Total</span>
                         <strong id="pieces-total">${money(getCustomPieceRate() * 10)}</strong>
                     </div>
                 </div>
@@ -1644,8 +1712,20 @@ footer {
         const w = unit === "feet" ? width * 12 : width;
         const h = unit === "feet" ? height * 12 : height;
 
-        calculatedPrice =
-            basePrice * (w * h / (customBaseWidth * customBaseHeight));
+        const sizeMultiplier = (w * h) / (customBaseWidth * customBaseHeight);
+
+        if (isKashmiriLeaf) {
+            const perPiece = Number(product.customPieces?.pricePerPiece || 150) * sizeMultiplier;
+            calculatedPrice = perPiece * selectedPieces;
+
+            const rateElement = document.getElementById("pieces-rate");
+            if (rateElement) rateElement.textContent = money(perPiece);
+
+            const totalElement = document.getElementById("pieces-total");
+            if (totalElement) totalElement.textContent = money(calculatedPrice);
+        } else {
+            calculatedPrice = basePrice * sizeMultiplier;
+        }
 
         document.getElementById("selected-size").textContent = sizeText();
         document.getElementById("calculated-price").textContent = money(calculatedPrice);
@@ -1826,6 +1906,30 @@ footer {
         input.addEventListener("change", updateCustomPieces);
         input.addEventListener("input", updateCustomPieces);
 
+        if (isKashmiriLeaf) {
+            document.querySelectorAll("[data-custom-pieces]").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    input.value = button.dataset.customPieces;
+
+                    document.querySelectorAll("[data-custom-pieces]").forEach(function (item) {
+                        item.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+                    updateCustomPieces();
+                });
+            });
+
+            input.addEventListener("input", function () {
+                document.querySelectorAll("[data-custom-pieces]").forEach(function (button) {
+                    button.classList.toggle(
+                        "active",
+                        Number(button.dataset.customPieces) === Number(input.value)
+                    );
+                });
+            });
+        }
+
         updateCustomPieces();
     }
 
@@ -1860,7 +1964,10 @@ footer {
     /* RECALCULATE ALL PRICES WHEN OFFER EXPIRES */
 
     function updateAllCalculatedPrices() {
-        if (hasCustomSize) {
+        if (isKashmiriLeaf) {
+            updateCustomPieces();
+            updateSizePrice();
+        } else if (hasCustomSize) {
             updateSizePrice();
         } else if (hasCustomPieces) {
             updateCustomPieces();
@@ -1941,6 +2048,7 @@ footer {
 
         if (hasCustomPieces) {
             updateCustomPieces();
+            if (isKashmiriLeaf && hasCustomSize) updateSizePrice();
         }
 
         if (hasZZPieces) {
@@ -1958,6 +2066,10 @@ footer {
     /* SELECTED SIZE TEXT */
 
     function selectionText() {
+        if (isKashmiriLeaf) {
+            return "Pieces: " + selectedPieces + "\nSize: " + sizeText();
+        }
+
         if (hasCustomSize) return "Size: " + sizeText();
 
         if (hasCustomPieces) {
@@ -2055,7 +2167,10 @@ footer {
 
     /* INITIAL PRICE */
 
-    if (hasCustomSize) {
+    if (isKashmiriLeaf) {
+        updateCustomPieces();
+        updateSizePrice();
+    } else if (hasCustomSize) {
         updateSizePrice();
     } else if (hasCustomPieces) {
         updateCustomPieces();
