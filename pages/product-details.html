@@ -815,7 +815,6 @@ footer {
         return;
     }
 
-    const isBismillah = product.id === "gold-acrylic-bismillah";
     const isAcrylicWallDecor = product.id === "acrylic-mirrors-wall-decor";
     const isSilverGoldLeaf =
         product.id === "silver-gold-leaf-mirror-wall-decor" &&
@@ -936,7 +935,6 @@ footer {
 
     const hasCustomSize =
         productSizes.length > 0 ||
-        isBismillah ||
         product.customSize === true ||
         isSilverGoldLeaf ||
         isCustomNamePlate;
@@ -1077,14 +1075,6 @@ footer {
             <p class="option-note">
                 Choose an available size or enter your own custom size below.
             </p>
-        `;
-    } else if (isBismillah) {
-        specialOptions = `
-            <div class="option-title">Choose Size</div>
-            <div class="size-options">
-                <button type="button" class="size-option" data-w="6" data-h="24">6 × 24 in</button>
-                <button type="button" class="size-option" data-w="8" data-h="32">8 × 32 in</button>
-            </div>
         `;
     } else if (isSilverGoldLeaf) {
         specialOptions = `
