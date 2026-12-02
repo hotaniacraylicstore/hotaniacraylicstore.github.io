@@ -13,6 +13,8 @@
 <meta property="og:title" content="HOTANI ACRYLIC STORE">
 <meta property="og:description" content="Explore premium acrylic wall art and home decor.">
 
+<link rel="stylesheet" href="../style.css">
+
 <style>
 * { box-sizing: border-box; }
 
@@ -666,6 +668,18 @@ footer {
     margin-top: 8px;
 }
 
+/* SHARED HOTANI HEADER + CART DRAWER */
+#site-header {
+    height: auto;
+    padding: 0;
+    display: block;
+    align-items: initial;
+    justify-content: initial;
+}
+#cart-drawer {
+    font-family: Arial, sans-serif;
+}
+
 /* TABLET AND MOBILE */
 
 @media(max-width: 900px) {
@@ -740,17 +754,9 @@ footer {
 
 <body>
 
-<div class="topbar">Premium Wall Art | HOTANI ACRYLIC STORE</div>
-
-<header>
-    <a href="../index.html" class="brand">HOTANI ACRYLIC STORE</a>
-
-    <div class="header-links">
-        <a href="../index.html">Home</a>
-        <a href="../index.html">Shop All</a>
-        <a href="../index.html">Continue Shopping</a>
-    </div>
-</header>
+<div id="announcement-bar"></div>
+<header id="site-header"></header>
+<nav id="main-navigation"></nav>
 
 <main class="container">
 
@@ -762,7 +768,7 @@ footer {
 
 </main>
 
-<footer>© HOTANI ACRYLIC STORE. All Rights Reserved.</footer>
+<footer>© HOTANI ACRYLIC STORE. All Rights Reserved.</footer>\n\n<div id="cart-drawer"></div>
 
 <script src="../data/products.js"></script>
 
@@ -796,6 +802,37 @@ footer {
 
 <!-- CUSTOM NAME PLATES -->
 <script src="../products/custom-plates/name-plates/black-white-acrylic-house-name-plate/product.js"></script>
+
+<!-- SHARED STORE HEADER, NAVIGATION AND CART -->
+<script src="../sections/announcement.js"></script>
+<script src="../sections/header.js"></script>
+<script src="../sections/navigation.js"></script>
+<script src="../sections/cart.js"></script>
+
+<!-- FIX SHARED COMPONENT LINKS FOR THE /pages/ FOLDER -->
+<script>
+(function () {
+    const logoLink = document.querySelector("#site-header .store-logo");
+    const logoImage = document.querySelector("#site-header .store-logo img");
+    const contactLink = document.querySelector("#site-header .header-account");
+
+    if (logoLink) logoLink.href = "../index.html";
+    if (logoImage) logoImage.src = "../images/logo/Logo.jpg";
+    if (contactLink) contactLink.href = "../pages/contact.html";
+
+    document.querySelectorAll("#main-navigation a").forEach(function (link) {
+        const href = link.getAttribute("href") || "";
+
+        if (href === "index.html") {
+            link.href = "../index.html";
+        } else if (href.startsWith("#")) {
+            link.href = "../index.html" + href;
+        } else if (href.startsWith("pages/")) {
+            link.href = "../" + href;
+        }
+    });
+})();
+</script>
 
 <script>
 (function () {
@@ -2105,7 +2142,18 @@ footer {
 
         localStorage.setItem("hotani_cart", JSON.stringify(cart));
 
-        alert("Product added to your cart!");
+        // Refresh the shared cart drawer and open it from the right side.
+        if (typeof window.HOTANI_RENDER_CART === "function") {
+            window.HOTANI_RENDER_CART();
+        }
+
+        const cartButton = document.getElementById("open-cart");
+
+        if (cartButton) {
+            cartButton.click();
+        } else {
+            alert("Product added to your cart!");
+        }
     };
 
     /* BUY NOW - WHATSAPP */
