@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -390,7 +391,6 @@ footer { margin-top: 60px; padding: 25px; background: #171717; color: white; tex
             <div class="price-row total-row"><span>Your Size Price</span><strong id="calculated-price">${money(basePrice)}</strong></div></div></div>`;
     }
 
-    /* PERSONALISATION: name and message only; artwork upload removed */
     let personalisationHTML = "";
     if (hasPersonalisation) {
         personalisationHTML = `<div class="personalisation-box">
@@ -669,20 +669,26 @@ footer { margin-top: 60px; padding: 25px; background: #171717; color: white; tex
         document.getElementById("quantity").textContent = quantity;
     };
 
-    /* PERSONALISATION DATA: no upload field or file dependency */
     function getPersonalisation() {
         if (!hasPersonalisation) return null;
-        const name = document.getElementById("custom-name").value.trim();
-        const message = document.getElementById("custom-message").value.trim();
+
+        const nameInput = document.getElementById("custom-name");
+        const messageInput = document.getElementById("custom-message");
+        const name = nameInput ? nameInput.value.trim() : "";
+        const message = messageInput ? messageInput.value.trim() : "";
+
         if (!name) {
             alert("Please enter your name or short text.");
-            document.getElementById("custom-name").focus();
+            if (nameInput) nameInput.focus();
             return false;
         }
+
         if (message.length > 60) {
             alert("Your message must not exceed 60 characters.");
+            if (messageInput) messageInput.focus();
             return false;
         }
+
         return { name: name, message: message };
     }
 
@@ -708,46 +714,81 @@ footer { margin-top: 60px; padding: 25px; background: #171717; color: white; tex
         return "Standard Product";
     }
 
+    // ADD TO CART: Save personalization in both supported property names.
     document.getElementById("add-cart").onclick = function () {
         if (!prepareOrder()) return;
+
         const personalisation = getPersonalisation();
         if (personalisation === false) return;
+
         let cart = [];
-        try { cart = JSON.parse(localStorage.getItem("hotani_cart")) || []; }
-        catch (error) { cart = []; }
+        try {
+            const savedCart = JSON.parse(localStorage.getItem("hotani_cart"));
+            cart = Array.isArray(savedCart) ? savedCart : [];
+        } catch (error) {
+            cart = [];
+        }
+
         const selection = selectionText();
         const customDetails = personalisation ? {
             name: personalisation.name,
             message: personalisation.message
         } : null;
+
         const cartId = product.id + "-" + Date.now();
-        cart.push({
-            id: cartId, productId: product.id, name: product.name,
-            price: Math.round(calculatedPrice), image: product.image,
-            quantity: quantity, customSize: selection, personalisation: customDetails
-        });
-        localStorage.setItem("hotani_cart", JSON.stringify(cart));
-        if (typeof window.HOTANI_RENDER_CART === "function") window.HOTANI_RENDER_CART();
+
+        const cartItem = {
+            id: cartId,
+            productId: product.id,
+            name: product.name,
+            price: Math.round(calculatedPrice),
+            image: product.image,
+            quantity: quantity,
+            customSize: selection,
+            personalisation: customDetails,
+            customDetails: customDetails
+        };
+
+        cart.push(cartItem);
+
+        try {
+            localStorage.setItem("hotani_cart", JSON.stringify(cart));
+        } catch (error) {
+            alert("Unable to save your cart. Please check your browser storage and try again.");
+            return;
+        }
+
+        if (typeof window.HOTANI_RENDER_CART === "function") {
+            window.HOTANI_RENDER_CART();
+        }
+
         const cartButton = document.getElementById("open-cart");
-        if (cartButton) cartButton.click();
-        else alert("Product added to your cart!");
+        if (cartButton) {
+            cartButton.click();
+        } else {
+            alert("Product added to your cart!");
+        }
     };
 
     document.getElementById("buy-now").onclick = function () {
         if (!prepareOrder()) return;
+
         const personalisation = getPersonalisation();
         if (personalisation === false) return;
+
         const total = Math.round(calculatedPrice) * quantity;
         let message = "Assalam o Alaikum! I want to order:\n\n" +
             "Product: " + product.name + "\n" + selectionText() + "\n" +
             "Quantity: " + quantity + "\n" +
             "Unit Price: " + money(calculatedPrice) + "\n" +
             "Total: " + money(total);
+
         if (personalisation) {
             message += "\n\nPERSONALISATION DETAILS:";
             message += "\nName or Short Text: " + personalisation.name;
             message += "\nYour Message: " + (personalisation.message || "Not provided");
         }
+
         window.open("https://wa.me/923336461771?text=" + encodeURIComponent(message), "_blank");
     };
 
