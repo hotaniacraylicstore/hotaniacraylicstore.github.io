@@ -27,11 +27,38 @@ html {
 }
 
 body {
-    background: var(--primary);
+    background: #fff0bd;
+    background-image: linear-gradient(
+        120deg,
+        #fff2c6 0%,
+        #ffd66e 20%,
+        #f5a623 40%,
+        #ffe3a0 60%,
+        #e9b85b 80%,
+        #fff0bd 100%
+    );
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    animation: hotaniBackgroundMove 18s ease infinite;
+
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
+}
+
+@keyframes hotaniBackgroundMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 a {
@@ -91,15 +118,11 @@ section {
     pointer-events: none;
 }
 
-/* LOADER LOGO */
-
 #hotani-preloader .loader-logo {
     width: 130px;
     height: 80px;
     object-fit: contain;
 }
-
-/* LOADING TEXT */
 
 #hotani-preloader p {
     color: #555555;
@@ -108,8 +131,6 @@ section {
     letter-spacing: 2px;
     margin: 0;
 }
-
-/* PROGRESS BAR BACKGROUND */
 
 .hotani-progress-container {
     width: 220px;
@@ -120,8 +141,6 @@ section {
     overflow: hidden;
 }
 
-/* PROGRESS BAR */
-
 .hotani-progress-bar {
     width: 0%;
     height: 100%;
@@ -130,8 +149,6 @@ section {
     transition: width .2s ease;
 }
 
-/* PERCENTAGE */
-
 #hotani-percentage {
     color: #b38b59;
     font-family: Arial, sans-serif;
@@ -139,8 +156,6 @@ section {
     font-weight: bold;
     letter-spacing: 1px;
 }
-
-/* HIDE WEBSITE UNTIL READY */
 
 #hotani-site-content {
     visibility: hidden;
@@ -423,7 +438,7 @@ body.hotani-site-loaded #hotani-site-content {
 
 #shopping-benefits {
     padding: 22px 4%;
-    background: #fff;
+    background: transparent;
     border-bottom: 1px solid var(--border);
 }
 
@@ -498,7 +513,7 @@ body.hotani-site-loaded #hotani-site-content {
 
 #shop-by-category {
     padding: 60px 4%;
-    background: #fff;
+    background: transparent;
 }
 
 #shop-by-category .category-grid {
@@ -582,12 +597,12 @@ body.hotani-site-loaded #hotani-site-content {
 #acrylic-mirrors-collection,
 #wall-clocks-collection {
     padding: 60px 4%;
-    background: #fff;
+    background: transparent;
 }
 
 #wall-art-collection,
 #wall-clocks-collection {
-    background: var(--secondary);
+    background: transparent;
 }
 
 .product-grid {
@@ -685,7 +700,7 @@ body.hotani-site-loaded #hotani-site-content {
 
 #custom-design {
     padding: 70px 5%;
-    background: var(--secondary);
+    background: transparent;
     text-align: center;
 }
 
@@ -705,7 +720,7 @@ body.hotani-site-loaded #hotani-site-content {
     align-items: center;
     gap: 40px;
     padding: 50px 7%;
-    background: var(--secondary);
+    background: transparent;
 }
 
 .custom-design-image img {
@@ -717,21 +732,21 @@ body.hotani-site-loaded #hotani-site-content {
 
 #stock-announcement {
     padding: 25px 4%;
-    background: #f3f0eb;
+    background: transparent;
     text-align: center;
 }
 
 .stock-announcement-content {
     padding: 55px 20px;
     text-align: center;
-    background: var(--secondary);
+    background: transparent;
 }
 
 /* CUSTOMER REVIEWS */
 
 #customer-reviews {
     padding: 65px 4%;
-    background: #fff;
+    background: transparent;
 }
 
 .review-grid,
@@ -756,7 +771,7 @@ body.hotani-site-loaded #hotani-site-content {
 
 #why-choose-us {
     padding: 65px 5%;
-    background: var(--secondary);
+    background: transparent;
 }
 
 .why-grid,
@@ -780,13 +795,14 @@ body.hotani-site-loaded #hotani-site-content {
     padding: 25px;
     border: 1px solid var(--border);
     text-align: center;
+    background: #fff;
 }
 
 /* VIDEO SHOWCASE */
 
 #video-showcase {
     padding: 65px 4%;
-    background: #fff;
+    background: transparent;
 }
 
 .video-grid {
@@ -803,7 +819,7 @@ body.hotani-site-loaded #hotani-site-content {
 
 .video-placeholder {
     min-height: 300px;
-    background: var(--secondary);
+    background: rgba(255,255,255,.7);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -818,7 +834,7 @@ body.hotani-site-loaded #hotani-site-content {
 
 #newsletter {
     padding: 55px 5%;
-    background: var(--secondary);
+    background: transparent;
     text-align: center;
 }
 
@@ -834,7 +850,7 @@ body.hotani-site-loaded #hotani-site-content {
 .newsletter-container {
     padding: 50px 20px;
     text-align: center;
-    background: var(--secondary);
+    background: transparent;
 }
 
 .newsletter-form {
@@ -1414,7 +1430,6 @@ body.hotani-site-loaded #hotani-site-content {
 .add-to-cart-btn,
 .checkout-button,
 .newsletter-form button {
-
     background-image: linear-gradient(
         270deg,
         #171717,
@@ -1436,8 +1451,6 @@ body.hotani-site-loaded #hotani-site-content {
         border-color .3s ease;
 }
 
-/* BUTTON GRADIENT */
-
 @keyframes hotaniButtonGradient {
     0% {
         background-position: 0% 50%;
@@ -1452,8 +1465,6 @@ body.hotani-site-loaded #hotani-site-content {
     }
 }
 
-/* MOUSE HOVER */
-
 .btn-primary:hover,
 .btn-outline:hover,
 .hero-button:hover,
@@ -1463,7 +1474,6 @@ body.hotani-site-loaded #hotani-site-content {
 .add-to-cart-btn:hover,
 .checkout-button:hover,
 .newsletter-form button:hover {
-
     animation-play-state: paused !important;
 
     background-position:
@@ -1477,8 +1487,6 @@ body.hotani-site-loaded #hotani-site-content {
     border-color: #f1d19b;
 }
 
-/* BUTTON PRESS */
-
 .btn-primary:active,
 .btn-outline:active,
 .hero-button:active,
@@ -1490,8 +1498,6 @@ body.hotani-site-loaded #hotani-site-content {
 .newsletter-form button:active {
     transform: scale(.98);
 }
-
-/* TOUCH DEVICES */
 
 @media (hover: none) {
     .btn-primary,
@@ -1524,14 +1530,10 @@ body.hotani-site-loaded #hotani-site-content {
     will-change: opacity, translate;
 }
 
-/* ALTERNATE ROW */
-
 .hotani-scroll-card.hotani-from-left,
 .hotani-scroll-element.hotani-from-left {
     translate: -100px 0;
 }
-
-/* VISIBLE STATE */
 
 .hotani-scroll-card.hotani-card-visible,
 .hotani-scroll-element.hotani-card-visible {
@@ -1542,7 +1544,6 @@ body.hotani-site-loaded #hotani-site-content {
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
     .hotani-scroll-card,
     .hotani-scroll-element {
         opacity: 1;
@@ -1573,7 +1574,6 @@ body.hotani-site-loaded #hotani-site-content {
 ========================================== */
 
 @media (max-width: 768px) {
-
     html,
     body {
         width: 100%;
@@ -1626,12 +1626,96 @@ body.hotani-site-loaded #hotani-site-content {
 }
 
 @media (max-width: 480px) {
-
     .whatsapp-float {
         right: 10px !important;
         bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
         width: 52px !important;
         height: 52px !important;
     }
+}
 
+/* ==========================================
+   HOTANI GLOBAL WARM MOVING BACKGROUND
+   BACKGROUND ONLY — PRESERVE COMPONENTS
+========================================== */
+
+/* Keep site content transparent so body gradient shows through */
+
+#hotani-site-content {
+    background: transparent;
+}
+
+#shopping-benefits,
+#shop-by-category,
+#islamic-art-collection,
+#wall-art-collection,
+#acrylic-mirrors-collection,
+#wall-clocks-collection,
+#custom-design,
+#stock-announcement,
+#customer-reviews,
+#why-choose-us,
+#video-showcase,
+#newsletter {
+    background: transparent !important;
+}
+
+/* Transparent inner section backgrounds */
+
+.custom-design-container,
+.stock-announcement-content,
+.newsletter-container {
+    background: transparent !important;
+}
+
+/* Preserve white cards and controls */
+
+.product-card,
+.review-card,
+.why-choose-card,
+#site-header,
+#main-navigation,
+.header-search,
+.header-search input,
+.navigation-menu,
+.navigation-links {
+    background-color: #ffffff;
+}
+
+/* Preserve dark footer */
+
+#site-footer {
+    background: #222222;
+}
+
+/* Preserve hero image */
+
+#hero-banner {
+    background-color: transparent;
+}
+
+/* Smooth background animation on the whole page */
+
+body {
+    background-color: #fff0bd;
+    background-image: linear-gradient(
+        120deg,
+        #fff2c6 0%,
+        #ffd66e 20%,
+        #f5a623 40%,
+        #ffe3a0 60%,
+        #e9b85b 80%,
+        #fff0bd 100%
+    );
+    background-size: 400% 400%;
+    background-position: 0% 50%;
+    background-attachment: fixed;
+    animation: hotaniBackgroundMove 18s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+        background-position: 50% 50%;
+    }
 }
