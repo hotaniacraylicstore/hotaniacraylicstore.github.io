@@ -920,8 +920,25 @@ footer {
         : [];
 
     function parseProductSize(size) {
-        const match = String(size).match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i);
+        // Supports both text sizes and structured sizes from product.js.
+        if (size && typeof size === "object") {
+            let w = Number(size.width);
+            let h = Number(size.height);
+            const unitText = String(size.unit || size.name || "").toLowerCase();
 
+            if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
+                return null;
+            }
+
+            if (/feet|foot|\bft\b/.test(unitText)) {
+                w *= 12;
+                h *= 12;
+            }
+
+            return { width: w, height: h };
+        }
+
+        const match = String(size).match(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)/i);
         if (!match) return null;
 
         let w = Number(match[1]);
@@ -936,13 +953,25 @@ footer {
         return { width: w, height: h };
     }
 
+    function productSizeLabel(size) {
+        if (size && typeof size === "object") {
+            return size.name || `${size.width} × ${size.height} ${size.unit || "inches"}`;
+        }
+        return String(size);
+    }
+
     const firstProductSize = productSizes.length
         ? parseProductSize(productSizes[0])
         : null;
 
+    const firstProductSizePrice = Number(productSizes[0]?.price);
+    if (firstProductSizePrice > 0 && !campaignActive) {
+        basePrice = firstProductSizePrice;
+    }
+
     const customBaseWidth = firstProductSize
         ? firstProductSize.width
-        : (isCustomNamePlate ? 24 : 12);
+        : 12;
 
     const customBaseHeight = firstProductSize
         ? firstProductSize.height
@@ -956,25 +985,33 @@ footer {
 
     const smallestPresetWidth = parsedProductSizes.length
         ? Math.min(...parsedProductSizes.map(size => size.width))
-        : 6;
+        : 1;
 
     const smallestPresetHeight = parsedProductSizes.length
         ? Math.min(...parsedProductSizes.map(size => size.height))
-        : 6;
+        : 1;
+
+    const customSizeSettings = product.customSize && typeof product.customSize === "object"
+        ? product.customSize
+        : {};
 
     const customMinimumWidth = Number(product.customMinWidth) > 0
         ? Number(product.customMinWidth)
-        : smallestPresetWidth;
+        : (Number(customSizeSettings.minimumWidth) > 0
+            ? Number(customSizeSettings.minimumWidth) * (/feet|foot|ft/i.test(customSizeSettings.unit || "") ? 12 : 1)
+            : smallestPresetWidth);
 
     const customMinimumHeight = Number(product.customMinHeight) > 0
         ? Number(product.customMinHeight)
-        : smallestPresetHeight;
+        : (Number(customSizeSettings.minimumHeight) > 0
+            ? Number(customSizeSettings.minimumHeight) * (/feet|foot|ft/i.test(customSizeSettings.unit || "") ? 12 : 1)
+            : smallestPresetHeight);
 
     const hasCustomSize =
         productSizes.length > 0 ||
         product.customSize === true ||
-        isSilverGoldLeaf ||
-        isCustomNamePlate;
+        (customSizeSettings.enabled === true) ||
+        isSilverGoldLeaf;
 
     const hasCustomPieces = isAcrylicWallDecor || isBigCircle || isKashmiriLeaf;
     const hasZZPieces = isZZMirrors;
@@ -994,11 +1031,11 @@ footer {
     let unit = "inch";
     let width = firstProductSize
         ? firstProductSize.width
-        : (isCustomNamePlate ? 24 : 6);
+        : 1;
 
     let height = firstProductSize
         ? firstProductSize.height
-        : (isCustomNamePlate ? 12 : 6);
+        : 1;
     let calculatedPrice = basePrice;
     let selectedPieces = isZZMirrors ? 4 : 10;
     let customLabel = "";
@@ -1103,7 +1140,7 @@ footer {
                             data-w="${dimensions.width}"
                             data-h="${dimensions.height}"
                         >
-                            ${size}
+                            ${productSizeLabel(size)}
                         </button>
                     `;
                 }).join("")}
@@ -1120,24 +1157,6 @@ footer {
                 <button type="button" class="size-option" data-w="9" data-h="36">9 × 36 Inch</button>
                 <button type="button" class="size-option" data-w="12" data-h="42">12 × 42 Inch</button>
             </div>
-        `;
-    } else if (isCustomNamePlate) {
-        specialOptions = `
-            <div class="option-title">Available Sizes</div>
-
-            <div class="size-options">
-                <button type="button" class="size-option" data-w="12" data-h="12">
-                    1 × 1 Feet
-                </button>
-
-                <button type="button" class="size-option active" data-w="24" data-h="12">
-                    1 × 2 Feet
-                </button>
-            </div>
-
-            <p class="option-note">
-                Choose your preferred size or enter a custom size below.
-            </p>
         `;
     }
 
@@ -1267,11 +1286,11 @@ footer {
 
         const initialWidth = firstProductSize
             ? firstProductSize.width
-            : (isCustomNamePlate ? 24 : 6);
+            : 1;
 
         const initialHeight = firstProductSize
             ? firstProductSize.height
-            : (isCustomNamePlate ? 12 : 6);
+            : 1;
 
         calculatorHTML = `
             <div class="calculator">
@@ -1540,13 +1559,13 @@ footer {
                            Personalize with your name or short text.<br>
                            Add an optional personal message up to 60 characters.<br>
                            Attach your own image or artwork.<br>
-                           Available sizes: 1 × 1 feet and 1 × 2 feet.<br>
+                           Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>
                            Custom size ordering is also available.<br>
-                           Minimum order size: 6 × 6 inches.<br>
+                           Minimum custom size: ${customMinimumWidth} × ${customMinimumHeight} inches.<br>
                            Artwork proof is shared on WhatsApp before printing.`
                         : `Category: ${product.category}<br>
                            ${productSizes.length
-                                ? "Available sizes: " + productSizes.join(", ") + "<br>Custom size ordering is also available.<br>"
+                                ? "Available sizes: " + productSizes.map(productSizeLabel).join(", ") + "<br>Custom size ordering is also available.<br>"
                                 : ""
                            }
                            Store: HOTANI ACRYLIC STORE`
