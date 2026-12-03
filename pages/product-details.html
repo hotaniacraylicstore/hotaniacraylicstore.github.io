@@ -1016,8 +1016,13 @@ main.container {
         return Number(product.pricePerPiece) || 287.25;
     }
 
+    /* BIG CIRCLE MIRRORS:
+       The 10-piece package costs Rs. 2,700.
+       Keep the per-piece rate fixed at Rs. 270.
+       Do not apply the campaign discount or divide by 26 again. */
     function getBigCirclePieceRate() {
-        return (2700 / 26) * getPriceScale();
+        const rate = Number(product.customPieces?.pricePerPiece);
+        return rate > 0 ? rate : 270;
     }
 
     /* AUTOMATIC PRODUCT SIZES */
