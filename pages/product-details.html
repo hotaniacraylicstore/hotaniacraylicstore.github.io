@@ -2282,6 +2282,9 @@ main.container {
             name: product.name,
             price: Math.round(calculatedPrice),
             image: product.image,
+            productUrl: window.location.origin +
+                "/pages/product-details.html?id=" +
+                encodeURIComponent(product.id),
             quantity: quantity,
             customSize: selection,
             personalisation: customDetails
