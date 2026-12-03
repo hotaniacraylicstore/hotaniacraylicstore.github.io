@@ -4,8 +4,8 @@
         name: "Silver & Gold Leaf Mirror Wall Décor",
         category: "acrylic-mirrors",
 
-        price: 2000,
-        offerPrice: 1000,
+        price: 3000,
+        offerPrice: 1500,
         badge: "50% OFF",
 
         stock: 7,
