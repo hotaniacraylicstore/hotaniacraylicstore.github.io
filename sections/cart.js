@@ -2,7 +2,7 @@
 /* ==========================================
    HOTANI ACRYLIC STORE
    COMPLETE SHOPPING CART SYSTEM
-   WITH PERSONALISATION SUPPORT
+   WITH PERSONALISATION + PRODUCT LINKS
 ========================================== */
 
 (function () {
@@ -31,6 +31,38 @@
                 "'": "&#039;"
             }[char];
         });
+    }
+
+    /* GET PRODUCT LINK */
+
+    function getProductLink(item) {
+
+        const suppliedLink =
+            item.productUrl ||
+            item.productLink ||
+            item.url ||
+            item.link ||
+            item.href ||
+            "";
+
+        let link = suppliedLink || window.location.href;
+
+        try {
+
+            const parsedURL = new URL(link, window.location.href);
+
+            if (
+                parsedURL.protocol === "http:" ||
+                parsedURL.protocol === "https:"
+            ) {
+                return parsedURL.href;
+            }
+
+        } catch (error) {
+            console.warn("Invalid product link:", error);
+        }
+
+        return window.location.href;
     }
 
     /* GET PERSONALISATION */
@@ -160,9 +192,7 @@
         if (!countElement) return;
 
         const count = getCart().reduce(function (total, item) {
-
             return total + Number(item.quantity || 1);
-
         }, 0);
 
         countElement.textContent = count;
@@ -324,12 +354,11 @@
         if (!itemId) return;
 
         const existingItem = cart.find(function (product) {
-
             return String(product.id) === itemId;
-
         });
 
         const personalisation = getPersonalisation(item);
+        const productLink = getProductLink(item);
 
         if (existingItem) {
 
@@ -341,11 +370,12 @@
 
             existingItem.image = item.image || existingItem.image || "";
 
+            existingItem.productUrl =
+                productLink || existingItem.productUrl || "";
+
             if (item.customSize) {
                 existingItem.customSize = item.customSize;
             }
-
-            // UPDATE PERSONALISATION DETAILS
 
             if (personalisation) {
 
@@ -377,6 +407,8 @@
                 quantity: Number(item.quantity || 1),
 
                 customSize: item.customSize || "",
+
+                productUrl: productLink,
 
                 personalisation: personalisation,
 
@@ -440,9 +472,7 @@
         const cart = getCart();
 
         const index = cart.findIndex(function (item) {
-
             return String(item.id) === itemId;
-
         });
 
         if (index === -1) return;
@@ -496,14 +526,25 @@
         cart.forEach(function (item, index) {
 
             const price = Number(item.price || 0);
-
             const quantity = Number(item.quantity || 1);
-
             const total = price * quantity;
 
             subtotal += total;
 
             message += (index + 1) + ". " + item.name + "\n";
+
+            /* PRODUCT WEBSITE LINK */
+
+            const productLink =
+                item.productUrl ||
+                item.productLink ||
+                item.url ||
+                item.link ||
+                "";
+
+            if (productLink) {
+                message += "Product Link: " + productLink + "\n";
+            }
 
             if (item.customSize) {
 
@@ -519,7 +560,7 @@
 
             message += "Total: " + formatPrice(total) + "\n";
 
-            // PERSONALISATION DETAILS IN WHATSAPP
+            /* PERSONALISATION DETAILS */
 
             const personalisation = getPersonalisation(item);
 
