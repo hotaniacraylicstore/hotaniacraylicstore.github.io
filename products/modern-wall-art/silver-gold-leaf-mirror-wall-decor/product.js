@@ -13,9 +13,9 @@
 
         category: "modern-wall-art",
 
-        price: 2000,
+        price: 3000,
 
-        offerPrice: 1000,
+        offerPrice: 1500,
 
         badge: "50% OFF",
 
