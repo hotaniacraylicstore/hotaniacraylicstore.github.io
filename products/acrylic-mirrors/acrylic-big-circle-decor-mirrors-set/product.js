@@ -1,4 +1,3 @@
-
 (function () {
     const product = {
         id: "acrylic-big-circle-decor-mirrors-set",
@@ -8,6 +7,9 @@
         price: 5400,
         offerPrice: 2700,
         badge: "50% OFF",
+
+        // Per piece price
+        piecePrice: 270,
 
         stock: 91,
 
@@ -21,7 +23,9 @@
         customPieces: {
             minimum: 10,
             maximum: 91,
-            pricePerPiece: 2700 / 26,
+
+            // Rs. 270 per piece
+            pricePerPiece: 270,
 
             defaultPieces: {
                 large: 2,
