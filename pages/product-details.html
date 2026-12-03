@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,7 +83,6 @@ header {
 }
 
 /* PRODUCT LAYOUT */
-
 .product-layout {
     display: grid;
     grid-template-columns: 50% 46%;
@@ -93,7 +91,6 @@ header {
 }
 
 /* MAIN PRODUCT IMAGE */
-
 .gallery-main {
     width: 100%;
     max-width: 560px;
@@ -112,7 +109,6 @@ header {
 }
 
 /* THUMBNAILS */
-
 .thumbnails {
     display: flex;
     gap: 10px;
@@ -187,7 +183,6 @@ header {
 }
 
 /* GRAND OPENING OFFER */
-
 .grand-opening-offer {
     margin: 16px 0;
     padding: 15px;
@@ -532,7 +527,6 @@ header {
 }
 
 .accordion { border-top: 1px solid #ddd; }
-
 .accordion:last-child { border-bottom: 1px solid #ddd; }
 
 .accordion summary {
@@ -587,7 +581,6 @@ footer {
 }
 
 /* PERSONALISATION */
-
 .personalisation-box {
     border: 1px solid #e5e5e5;
     border-radius: 7px;
@@ -681,13 +674,11 @@ footer {
 }
 
 /* TABLET AND MOBILE */
-
 @media(max-width: 900px) {
     .product-layout {
         grid-template-columns: 48% 48%;
         gap: 4%;
     }
-
     .gallery-main { height: 390px; }
 }
 
@@ -696,57 +687,43 @@ footer {
         height: 60px;
         padding: 0 16px;
     }
-
     .brand { font-size: 16px; }
-
     .header-links {
         gap: 10px;
         font-size: 11px;
     }
-
     .container {
         padding: 0 15px;
         margin-top: 20px;
     }
-
     .product-layout {
         grid-template-columns: 1fr;
         gap: 28px;
     }
-
     .gallery-main {
         max-width: 100%;
         height: 350px;
     }
-
     .thumb {
         width: 65px;
         height: 65px;
     }
-
     .product-info h1 { font-size: 24px; }
-
     .benefits { gap: 5px; }
-
     .benefit { font-size: 10px; }
-
     .benefit strong { font-size: 11px; }
-
     .video-placeholder {
         grid-template-columns: repeat(2, 1fr);
     }
-
     .timeline-step { font-size: 11px; }
 }
 
 @media(max-width: 400px) {
     .gallery-main { height: 300px; }
-
     .header-links {
         gap: 7px;
         font-size: 10px;
     }
-
     .brand { font-size: 14px; }
 }
 
@@ -882,7 +859,6 @@ main.container {
         animation: none !important;
     }
 }
-
 </style>
 </head>
 
@@ -893,17 +869,13 @@ main.container {
 <nav id="main-navigation"></nav>
 
 <main class="container">
-
     <div class="breadcrumb">
         <a href="../index.html">Home</a> / Product Details
     </div>
-
     <div id="product-details">Loading product...</div>
-
 </main>
 
 <footer>© HOTANI ACRYLIC STORE. All Rights Reserved.</footer>
-
 <div id="cart-drawer"></div>
 
 <script src="../data/products.js"></script>
@@ -958,7 +930,6 @@ main.container {
 
     document.querySelectorAll("#main-navigation a").forEach(function (link) {
         const href = link.getAttribute("href") || "";
-
         if (href === "index.html") {
             link.href = "../index.html";
         } else if (href.startsWith("#")) {
@@ -972,7 +943,6 @@ main.container {
 
 <script>
 (function () {
-
     const params = new URLSearchParams(location.search);
     const productId = params.get("id");
     const product = window.HOTANI_GET_PRODUCT(productId);
@@ -999,7 +969,6 @@ main.container {
     const isCustomNamePlate = product.id === "black-white-acrylic-house-name-plate";
 
     /* GRAND OPENING OFFER PRICE */
-
     const offerInfo = window.HOTANI_GET_OFFER
         ? window.HOTANI_GET_OFFER(product)
         : {
@@ -1041,8 +1010,10 @@ main.container {
         return rate;
     }
 
+    /* ZZ MIRRORS: USE THE PRODUCT'S FIXED PER-PIECE PRICE.
+       Do not apply the campaign discount a second time. */
     function getZZPieceRate() {
-        return 287.25 * getPriceScale();
+        return Number(product.pricePerPiece) || 287.25;
     }
 
     function getBigCirclePieceRate() {
@@ -1050,7 +1021,6 @@ main.container {
     }
 
     /* AUTOMATIC PRODUCT SIZES */
-
     const productSizes = Array.isArray(product.sizes)
         ? product.sizes.filter(Boolean)
         : [];
@@ -1065,12 +1035,10 @@ main.container {
             if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
                 return null;
             }
-
             if (/feet|foot|\bft\b/.test(unitText)) {
                 w *= 12;
                 h *= 12;
             }
-
             return { width: w, height: h };
         }
 
@@ -1080,12 +1048,10 @@ main.container {
         let w = Number(match[1]);
         let h = Number(match[2]);
         const unitText = String(size).toLowerCase();
-
         if (/feet|foot|\bft\b/.test(unitText)) {
             w *= 12;
             h *= 12;
         }
-
         return { width: w, height: h };
     }
 
@@ -1165,19 +1131,22 @@ main.container {
 
     let quantity = 1;
     let unit = "inch";
-    let width = firstProductSize
-        ? firstProductSize.width
-        : 1;
-
-    let height = firstProductSize
-        ? firstProductSize.height
-        : 1;
+    let width = firstProductSize ? firstProductSize.width : 1;
+    let height = firstProductSize ? firstProductSize.height : 1;
     let calculatedPrice = basePrice;
     let selectedPieces = isZZMirrors ? 4 : 10;
     let customLabel = "";
 
     function money(n) {
         return "Rs. " + Math.round(n).toLocaleString("en-PK");
+    }
+
+    // Exact two-decimal display for ZZ Mirrors' per-piece rate.
+    function moneyExact(n) {
+        return "Rs. " + Number(n).toLocaleString("en-PK", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
     }
 
     function sizeText() {
@@ -1190,7 +1159,6 @@ main.container {
        Main image plus all additional images.
        Keep image-2.jpg and image-3.jpg; remove only duplicate paths.
     */
-
     let galleryImages = [
         product.image,
         ...(Array.isArray(product.images) ? product.images : [])
@@ -1229,7 +1197,6 @@ main.container {
     document.head.appendChild(schemaScript);
 
     /* AUTOMATIC AVAILABLE SIZE OPTIONS */
-
     let specialOptions = "";
 
     if (productSizes.length > 0) {
@@ -1255,12 +1222,10 @@ main.container {
         specialOptions = `
             ${kashmiriPiecesHTML}
             <div class="option-title">Available Sizes</div>
-
             <div class="size-options">
                 ${productSizes.map(function (size, index) {
                     const dimensions = parseProductSize(size);
                     if (!dimensions) return "";
-
                     return `
                         <button
                             type="button"
@@ -1273,7 +1238,6 @@ main.container {
                     `;
                 }).join("")}
             </div>
-
             <p class="option-note">
                 Choose an available size or enter your own custom size below.
             </p>
@@ -1289,7 +1253,6 @@ main.container {
     }
 
     /* CUSTOM PIECES */
-
     let customPieceHTML = "";
 
     if (isAcrylicWallDecor) {
@@ -1300,28 +1263,15 @@ main.container {
                     Minimum order 10 pieces. Price per piece:
                     <strong id="acrylic-piece-rate">${money(getCustomPieceRate())}</strong>
                 </p>
-
                 <div class="piece-counter">
                     <button type="button" id="piece-minus">−</button>
                     <input id="pieces-input" type="number" min="10" max="100" step="1" value="10">
                     <button type="button" id="piece-plus">+</button>
                 </div>
-
                 <div class="price-summary">
-                    <div class="price-row">
-                        <span>Pieces</span>
-                        <strong id="piece-count">10</strong>
-                    </div>
-
-                    <div class="price-row">
-                        <span>Price per piece</span>
-                        <strong id="pieces-rate">${money(getCustomPieceRate())}</strong>
-                    </div>
-
-                    <div class="price-row total-row">
-                        <span>Custom Pieces Total</span>
-                        <strong id="pieces-total">${money(getCustomPieceRate() * 10)}</strong>
-                    </div>
+                    <div class="price-row"><span>Pieces</span><strong id="piece-count">10</strong></div>
+                    <div class="price-row"><span>Price per piece</span><strong id="pieces-rate">${money(getCustomPieceRate())}</strong></div>
+                    <div class="price-row total-row"><span>Custom Pieces Total</span><strong id="pieces-total">${money(getCustomPieceRate() * 10)}</strong></div>
                 </div>
             </div>
         `;
@@ -1339,217 +1289,133 @@ main.container {
                     Minimum 10 pieces. Use + or − to add/remove 5 pieces.
                     Price is calculated per piece.
                 </p>
-
                 <div class="piece-counter">
                     <button type="button" id="piece-minus">−</button>
                     <input id="pieces-input" type="number" min="10" max="91" step="5" value="10">
                     <button type="button" id="piece-plus">+</button>
                 </div>
-
                 <div class="breakdown">
                     <div class="breakdown-item">Large<strong id="large-count">2</strong></div>
                     <div class="breakdown-item">Medium<strong id="medium-count">3</strong></div>
                     <div class="breakdown-item">Small<strong id="small-count">5</strong></div>
                 </div>
-
                 <div class="price-summary">
-                    <div class="price-row">
-                        <span>Total Pieces</span>
-                        <strong id="piece-count">10</strong>
-                    </div>
-
-                    <div class="price-row">
-                        <span>Price per piece</span>
-                        <strong id="pieces-rate">${money(getBigCirclePieceRate())}</strong>
-                    </div>
-
-                    <div class="price-row total-row">
-                        <span>Custom Set Total</span>
-                        <strong id="pieces-total">${money(getBigCirclePieceRate() * 10)}</strong>
-                    </div>
+                    <div class="price-row"><span>Total Pieces</span><strong id="piece-count">10</strong></div>
+                    <div class="price-row"><span>Price per piece</span><strong id="pieces-rate">${money(getBigCirclePieceRate())}</strong></div>
+                    <div class="price-row total-row"><span>Custom Set Total</span><strong id="pieces-total">${money(getBigCirclePieceRate() * 10)}</strong></div>
                 </div>
             </div>
         `;
     }
 
     /* ZZ MIRRORS */
-
     let zzHTML = "";
 
     if (hasZZPieces) {
         zzHTML = `
             <div class="option-title">Choose Pieces</div>
-
             <div class="piece-options">
                 <button type="button" class="piece-option active" data-pieces="4">4 Pieces</button>
                 <button type="button" class="piece-option" data-pieces="8">8 Pieces</button>
                 <button type="button" class="piece-option" data-pieces="12">12 Pieces</button>
                 <button type="button" class="piece-option" data-pieces="16">16 Pieces</button>
             </div>
-
             <p class="option-note">
-                Price: <strong id="zz-piece-rate">${money(getZZPieceRate())}</strong>
+                Price: <strong id="zz-piece-rate">${moneyExact(getZZPieceRate())}</strong>
                 per piece. Minimum order 4 pieces.
             </p>
-
             <div class="price-summary">
-                <div class="price-row">
-                    <span>Selected Pieces</span>
-                    <strong id="zz-count">4</strong>
-                </div>
-
-                <div class="price-row total-row">
-                    <span>Set Price</span>
-                    <strong id="zz-total">${money(getZZPieceRate() * 4)}</strong>
-                </div>
+                <div class="price-row"><span>Selected Pieces</span><strong id="zz-count">4</strong></div>
+                <div class="price-row total-row"><span>Set Price</span><strong id="zz-total">${money(getZZPieceRate() * 4)}</strong></div>
             </div>
         `;
     }
 
     /* CUSTOM SIZE CALCULATOR */
-
     let calculatorHTML = "";
 
     if (hasCustomSize) {
-
-        const initialWidth = firstProductSize
-            ? firstProductSize.width
-            : 1;
-
-        const initialHeight = firstProductSize
-            ? firstProductSize.height
-            : 1;
+        const initialWidth = firstProductSize ? firstProductSize.width : 1;
+        const initialHeight = firstProductSize ? firstProductSize.height : 1;
 
         calculatorHTML = `
             <div class="calculator">
-
                 <h3>Custom Size Calculator</h3>
-
                 <div class="calculator-note">
                     Price is calculated according to the selected area.
                     Base price: ${money(basePrice)} for
                     ${customBaseWidth} × ${customBaseHeight} inches.
                 </div>
-
                 <div class="unit-options">
                     <button type="button" id="inch-unit" class="active">Inches</button>
                     <button type="button" id="feet-unit">Feet</button>
                 </div>
-
                 <div class="size-fields">
-
                     <div>
                         <label>Width (<span id="width-unit">inches</span>)</label>
                         <input id="width-input" type="number" min="${customMinimumWidth}" step=".5" value="${initialWidth}">
                     </div>
-
                     <div>
                         <label>Height (<span id="height-unit">inches</span>)</label>
                         <input id="height-input" type="number" min="${customMinimumHeight}" step=".5" value="${initialHeight}">
                     </div>
-
                 </div>
-
                 <div class="minimum-note" id="minimum-note">
                     Minimum size for order: ${customMinimumWidth} × ${customMinimumHeight} inches
                 </div>
-
                 <div class="size-error" id="size-error">
                     Please enter a valid size. Minimum size is ${customMinimumWidth} × ${customMinimumHeight} inches.
                 </div>
-
                 <div class="price-summary">
-
-                    <div class="price-row">
-                        <span>Selected Size</span>
-                        <strong id="selected-size">${initialWidth} × ${initialHeight} inches</strong>
-                    </div>
-
-                    <div class="price-row">
-                        <span>Base Price</span>
-                        <strong id="calculator-base-price">${money(basePrice)}</strong>
-                    </div>
-
-                    <div class="price-row total-row">
-                        <span>Your Size Price</span>
-                        <strong id="calculated-price">${money(basePrice)}</strong>
-                    </div>
-
+                    <div class="price-row"><span>Selected Size</span><strong id="selected-size">${initialWidth} × ${initialHeight} inches</strong></div>
+                    <div class="price-row"><span>Base Price</span><strong id="calculator-base-price">${money(basePrice)}</strong></div>
+                    <div class="price-row total-row"><span>Your Size Price</span><strong id="calculated-price">${money(basePrice)}</strong></div>
                 </div>
             </div>
         `;
     }
 
     /* PERSONALISATION FORM */
-
     let personalisationHTML = "";
 
     if (hasPersonalisation) {
         personalisationHTML = `
             <div class="personalisation-box">
-
                 <div class="personalisation-heading">
                     <span>PERSONALISATION</span>
                     <span class="free-personalisation">Free</span>
                 </div>
-
                 <p class="personalisation-note">
                     Personalize your house name plate with your own name,
                     message and artwork.
                 </p>
-
                 <div class="personalisation-field">
                     <label for="custom-name">Name or short text</label>
-                    <input
-                        type="text"
-                        id="custom-name"
-                        placeholder="e.g. Ayesha"
-                        maxlength="60"
-                    >
+                    <input type="text" id="custom-name" placeholder="e.g. Ayesha" maxlength="60">
                 </div>
-
                 <div class="personalisation-field">
                     <label for="custom-message">Your Message</label>
-                    <input
-                        type="text"
-                        id="custom-message"
-                        placeholder="Optional — up to 60 characters"
-                        maxlength="60"
-                    >
+                    <input type="text" id="custom-message" placeholder="Optional — up to 60 characters" maxlength="60">
                 </div>
-
                 <div class="personalisation-field">
                     <label for="custom-artwork">Attached Picture/Image/Artwork</label>
-
-                    <input
-                        type="file"
-                        id="custom-artwork"
-                        accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                    >
-
+                    <input type="file" id="custom-artwork" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
                     <p class="upload-help">
                         Min 1000×1000px. We proof your artwork on WhatsApp before printing.
-                        <br>
-                        Accepted formats: JPG, JPEG, PNG and PDF.
+                        <br>Accepted formats: JPG, JPEG, PNG and PDF.
                     </p>
-
                     <div class="file-error" id="file-error"></div>
                 </div>
-
             </div>
         `;
     }
 
-    
     /* PRODUCT PAGE HTML */
-
     const offerHTML = campaignActive
         ? `
             <div class="grand-opening-offer" id="grand-opening-offer">
                 <div class="grand-opening-title">🎉 GRAND OPENING OFFER</div>
-                <div class="grand-opening-message">
-                    Special launch prices — offer ends soon!
-                </div>
+                <div class="grand-opening-message">Special launch prices — offer ends soon!</div>
                 <div class="grand-opening-timer" id="grand-opening-timer">
                     <div class="grand-opening-time"><strong id="offer-days">00</strong><small>DAYS</small></div>
                     <div class="grand-opening-time"><strong id="offer-hours">00</strong><small>HOURS</small></div>
@@ -1562,28 +1428,18 @@ main.container {
 
     container.innerHTML = `
         <div class="product-layout">
-
             <div>
                 <div class="gallery-main">
-                    <img
-                        id="main-product-image"
-                        src="../${product.image}"
-                        alt="${product.name}"
-                    >
+                    <img id="main-product-image" src="../${product.image}" alt="${product.name}">
                 </div>
-
                 <div class="thumbnails" id="thumbnails"></div>
             </div>
-
             <div class="product-info">
-
                 <div class="rating">
                     <span class="stars">★★★★★</span>
                     &nbsp; Rated 4.8/5 By Happy Customers
                 </div>
-
                 <h1>${product.name}</h1>
-
                 <div class="prices" id="product-prices">
                     ${campaignActive
                         ? `
@@ -1594,94 +1450,54 @@ main.container {
                         : `<span class="sale-price">${money(originalPrice)}</span>`
                     }
                 </div>
-
                 ${offerHTML}
-
                 <p class="description">
                     ${isCustomNamePlate
                         ? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Customize it with your family name, house number, personal message or your own artwork. A stylish and durable sign for your home."
                         : seoDescription
                     }
                 </p>
-
                 <div class="stock">
                     <span class="stock-dot"></span>
                     <strong>${product.stock ?? "Available"}</strong> in stock
                 </div>
-
                 ${specialOptions}
                 ${zzHTML}
                 ${!isKashmiriLeaf ? customPieceHTML : ""}
                 ${calculatorHTML}
                 ${personalisationHTML}
-
                 <label class="quantity-label">Quantity</label>
-
                 <div class="quantity-control">
                     <button id="minus" type="button">−</button>
                     <span id="quantity">1</span>
                     <button id="plus" type="button">+</button>
                 </div>
-
-                <button class="action-button add-button" id="add-cart">
-                    ADD TO CART
-                </button>
-
-                <button class="action-button buy-button" id="buy-now">
-                    BUY IT NOW — ORDER ON WHATSAPP
-                </button>
-
+                <button class="action-button add-button" id="add-cart">ADD TO CART</button>
+                <button class="action-button buy-button" id="buy-now">BUY IT NOW — ORDER ON WHATSAPP</button>
             </div>
         </div>
 
         <div class="benefits">
-            <div class="benefit">
-                <strong>Cash on Delivery</strong>
-                Pay Only When You Receive
-            </div>
-
-            <div class="benefit">
-                <strong>Easy Returns</strong>
-                Contact us for return assistance
-            </div>
-
-            <div class="benefit">
-                <strong>Customer Support</strong>
-                We're Here to Help
-            </div>
+            <div class="benefit"><strong>Cash on Delivery</strong>Pay Only When You Receive</div>
+            <div class="benefit"><strong>Easy Returns</strong>Contact us for return assistance</div>
+            <div class="benefit"><strong>Customer Support</strong>We're Here to Help</div>
         </div>
 
         <div class="section">
             <h2>Order Tracking</h2>
-
             <div class="timeline">
-                <div class="timeline-step">
-                    <span>📦</span>
-                    <strong>Order Placed</strong>
-                </div>
-
-                <div class="timeline-step">
-                    <span>🚚</span>
-                    <strong>Dispatched</strong>
-                </div>
-
-                <div class="timeline-step">
-                    <span>🏠</span>
-                    <strong>Delivered</strong>
-                </div>
+                <div class="timeline-step"><span>📦</span><strong>Order Placed</strong></div>
+                <div class="timeline-step"><span>🚚</span><strong>Dispatched</strong></div>
+                <div class="timeline-step"><span>🏠</span><strong>Delivered</strong></div>
             </div>
         </div>
 
         <div class="section">
             <h2>Product Information</h2>
-
             <details class="accordion" open>
                 <summary>Product Details</summary>
-
                 <div class="accordion-content">
-                    <strong>${product.name}</strong>
-                    <br><br>
-
+                    <strong>${product.name}</strong><br><br>
                     ${isCustomNamePlate
                         ? `Premium black and white acrylic house name plate.<br>
                            Personalize with your name or short text.<br>
@@ -1700,19 +1516,15 @@ main.container {
                     }
                 </div>
             </details>
-
             <details class="accordion">
                 <summary>Shipping & Returns</summary>
-
                 <div class="accordion-content">
                     For shipping, delivery and return information,
                     please contact HOTANI ACRYLIC STORE on WhatsApp.
                 </div>
             </details>
-
             <details class="accordion">
                 <summary>Customization & Artwork</summary>
-
                 <div class="accordion-content">
                     ${isCustomNamePlate
                         ? "Provide your name, optional message and artwork. Our team will share the artwork proof on WhatsApp. Printing will begin after your approval."
@@ -1724,11 +1536,9 @@ main.container {
 
         <div class="section">
             <h2>See It Before You Buy It</h2>
-
             <p style="text-align:center;color:#888;font-size:13px">
                 Explore our acrylic wall art and see how it can enhance your space.
             </p>
-
             <div class="video-placeholder">
                 <div class="video-card">▶</div>
                 <div class="video-card">▶</div>
@@ -1736,81 +1546,56 @@ main.container {
                 <div class="video-card">▶</div>
             </div>
         </div>
-
         <h2 class="reviews-title">What Our Customers Say</h2>
     `;
 
     /* GALLERY THUMBNAILS */
-
     const thumbBox = document.getElementById("thumbnails");
 
     galleryImages.forEach(function (img, index) {
         const button = document.createElement("button");
-
         button.className = "thumb" + (index === 0 ? " active" : "");
         button.type = "button";
 
         const thumbImage = document.createElement("img");
         thumbImage.src = "../" + img;
         thumbImage.alt = product.name + " image " + (index + 1);
-
         button.appendChild(thumbImage);
 
         button.addEventListener("click", function () {
             document.getElementById("main-product-image").src = "../" + img;
-
             document.querySelectorAll(".thumb").forEach(function (thumb) {
                 thumb.classList.remove("active");
             });
-
             button.classList.add("active");
         });
-
         thumbBox.appendChild(button);
     });
 
     /* GRAND OPENING COUNTDOWN AND EXPIRY */
-
     function updateOfferCountdown() {
         const offer = window.HOTANI_PRODUCTS_DATA?.offer;
-
         if (!offer) return;
 
         const now = Date.now();
         const start = new Date(offer.startDate).getTime();
         const end = new Date(offer.endDate).getTime();
-
-        const shouldBeActive =
-            now >= start &&
-            now <= end &&
-            Number(product.offerPrice) > 0;
+        const shouldBeActive = now >= start && now <= end && Number(product.offerPrice) > 0;
 
         if (!shouldBeActive) {
             if (campaignActive) {
                 campaignActive = false;
                 basePrice = originalPrice;
-
                 const prices = document.getElementById("product-prices");
-
-                if (prices) {
-                    prices.innerHTML =
-                        `<span class="sale-price">${money(originalPrice)}</span>`;
-                }
-
+                if (prices) prices.innerHTML = `<span class="sale-price">${money(originalPrice)}</span>`;
                 const offerBox = document.getElementById("grand-opening-offer");
-
-                if (offerBox) {
-                    offerBox.style.display = "none";
-                }
-
+                if (offerBox) offerBox.style.display = "none";
                 updateAllCalculatedPrices();
             }
-
             return;
         }
 
         const remaining = Math.max(0, end - now);
-
         const days = Math.floor(remaining / 86400000);
         const hours = Math.floor((remaining % 86400000) / 3600000);
         const minutes = Math.floor((remaining % 3600000) / 60000);
@@ -1820,7 +1605,6 @@ main.container {
         const hourEl = document.getElementById("offer-hours");
         const minuteEl = document.getElementById("offer-minutes");
         const secondEl = document.getElementById("offer-seconds");
-
         if (dayEl) dayEl.textContent = String(days).padStart(2, "0");
         if (hourEl) hourEl.textContent = String(hours).padStart(2, "0");
         if (minuteEl) minuteEl.textContent = String(minutes).padStart(2, "0");
@@ -1828,7 +1612,6 @@ main.container {
     }
 
     /* SIZE PRICE CALCULATION */
-
     function updateSizePrice() {
         if (!hasCustomSize) {
             calculatedPrice = basePrice;
@@ -1838,38 +1621,26 @@ main.container {
         const wi = document.getElementById("width-input");
         const hi = document.getElementById("height-input");
         const error = document.getElementById("size-error");
-
         width = Number(wi.value);
         height = Number(hi.value);
 
         const minWidth = unit === "inch" ? customMinimumWidth : customMinimumWidth / 12;
         const minHeight = unit === "inch" ? customMinimumHeight : customMinimumHeight / 12;
 
-        if (
-            !wi.value ||
-            !hi.value ||
-            !Number.isFinite(width) ||
-            !Number.isFinite(height) ||
-            width < minWidth ||
-            height < minHeight
-        ) {
+        if (!wi.value || !hi.value || !Number.isFinite(width) || !Number.isFinite(height) || width < minWidth || height < minHeight) {
             error.style.display = "block";
-
             document.getElementById("add-cart").disabled = true;
             document.getElementById("buy-now").disabled = true;
             document.getElementById("calculated-price").textContent = "Invalid Size";
-
             return false;
         }
 
         error.style.display = "none";
-
         document.getElementById("add-cart").disabled = false;
         document.getElementById("buy-now").disabled = false;
 
         const w = unit === "feet" ? width * 12 : width;
         const h = unit === "feet" ? height * 12 : height;
-
         const sizeMultiplier = (w * h) / (customBaseWidth * customBaseHeight);
 
         if (isKashmiriLeaf) {
@@ -1881,18 +1652,14 @@ main.container {
         document.getElementById("selected-size").textContent = sizeText();
         document.getElementById("calculated-price").textContent = money(calculatedPrice);
         document.getElementById("calculator-base-price").textContent = money(basePrice);
-
         return true;
     }
 
     /* INCHES AND FEET */
-
     function setUnit(next) {
         unit = next;
-
         const wi = document.getElementById("width-input");
         const hi = document.getElementById("height-input");
-
         const currentW = Number(wi.value);
         const currentH = Number(hi.value);
 
@@ -1906,89 +1673,64 @@ main.container {
 
         wi.min = next === "inch" ? customMinimumWidth : customMinimumWidth / 12;
         hi.min = next === "inch" ? customMinimumHeight : customMinimumHeight / 12;
-
         wi.step = next === "inch" ? 0.5 : 0.1;
         hi.step = next === "inch" ? 0.5 : 0.1;
 
-        document.getElementById("width-unit").textContent =
-            next === "inch" ? "inches" : "feet";
-
-        document.getElementById("height-unit").textContent =
-            next === "inch" ? "inches" : "feet";
-
+        document.getElementById("width-unit").textContent = next === "inch" ? "inches" : "feet";
+        document.getElementById("height-unit").textContent = next === "inch" ? "inches" : "feet";
         document.getElementById("minimum-note").textContent =
             `Minimum size for order: ${customMinimumWidth} × ${customMinimumHeight} inches (${(customMinimumWidth / 12).toFixed(2)} × ${(customMinimumHeight / 12).toFixed(2)} feet)`;
 
         document.getElementById("inch-unit").classList.toggle("active", next === "inch");
         document.getElementById("feet-unit").classList.toggle("active", next === "feet");
-
         document.querySelectorAll(".size-option").forEach(function (button) {
             button.classList.remove("active");
         });
-
         updateSizePrice();
     }
 
     if (hasCustomSize) {
-        document.getElementById("inch-unit").onclick = function () {
-            setUnit("inch");
-        };
-
-        document.getElementById("feet-unit").onclick = function () {
-            setUnit("feet");
-        };
-
+        document.getElementById("inch-unit").onclick = function () { setUnit("inch"); };
+        document.getElementById("feet-unit").onclick = function () { setUnit("feet"); };
         document.getElementById("width-input").oninput = updateSizePrice;
         document.getElementById("height-input").oninput = updateSizePrice;
     }
 
     /* PRESET SIZE BUTTONS */
-
     document.querySelectorAll(".size-option").forEach(function (button) {
         button.addEventListener("click", function () {
             unit = "inch";
-
             width = Number(button.dataset.w);
             height = Number(button.dataset.h);
 
             if (hasCustomSize) {
                 document.getElementById("width-input").value = width;
                 document.getElementById("height-input").value = height;
-
                 document.getElementById("width-input").min = customMinimumWidth;
                 document.getElementById("height-input").min = customMinimumHeight;
-
                 document.getElementById("width-unit").textContent = "inches";
                 document.getElementById("height-unit").textContent = "inches";
-
                 document.getElementById("inch-unit").classList.add("active");
                 document.getElementById("feet-unit").classList.remove("active");
-
                 updateSizePrice();
             }
 
             document.querySelectorAll(".size-option").forEach(function (item) {
                 item.classList.remove("active");
             });
-
             button.classList.add("active");
         });
     });
 
     /* CUSTOM PIECES */
-
     function updateCustomPieces() {
         const input = document.getElementById("pieces-input");
-
         if (!input) return;
 
         let pieces = Number(input.value);
-
         const min = Number(product.customPieces?.minimum || 10);
         const max = Number(product.customPieces?.maximum || 100);
-
         if (!Number.isFinite(pieces)) pieces = min;
-
         pieces = Math.max(min, Math.min(max, pieces));
 
         if (isBigCircle) {
@@ -1998,20 +1740,14 @@ main.container {
 
         input.value = pieces;
         selectedPieces = pieces;
-
-        const rate = isBigCircle
-            ? getBigCirclePieceRate()
-            : getCustomPieceRate();
-
+        const rate = isBigCircle ? getBigCirclePieceRate() : getCustomPieceRate();
         calculatedPrice = rate * pieces;
         customLabel = pieces + " pieces";
 
         document.getElementById("piece-count").textContent = pieces;
         document.getElementById("pieces-total").textContent = money(calculatedPrice);
-
         const rateElement = document.getElementById("pieces-rate");
         if (rateElement) rateElement.textContent = money(rate);
-
         const acrylicRate = document.getElementById("acrylic-piece-rate");
         if (acrylicRate) acrylicRate.textContent = money(rate);
 
@@ -2019,7 +1755,6 @@ main.container {
             let large;
             let medium;
             let small;
-
             if (pieces === 5) {
                 large = 1;
                 medium = 1;
@@ -2029,7 +1764,6 @@ main.container {
                 medium = Math.round(pieces * 7 / 26);
                 small = pieces - large - medium;
             }
-
             document.getElementById("large-count").textContent = large;
             document.getElementById("medium-count").textContent = medium;
             document.getElementById("small-count").textContent = small;
@@ -2038,7 +1772,6 @@ main.container {
 
     if (hasCustomPieces && !isKashmiriLeaf) {
         const input = document.getElementById("pieces-input");
-
         const min = Number(product.customPieces?.minimum || 10);
         const max = Number(product.customPieces?.maximum || 100);
 
@@ -2047,13 +1780,11 @@ main.container {
             input.value = Math.max(min, Number(input.value) - step);
             updateCustomPieces();
         };
-
         document.getElementById("piece-plus").onclick = function () {
             const step = isBigCircle ? 5 : 1;
             input.value = Math.min(max, Number(input.value) + step);
             updateCustomPieces();
         };
-
         input.addEventListener("change", updateCustomPieces);
         input.addEventListener("input", updateCustomPieces);
 
@@ -2061,26 +1792,19 @@ main.container {
             document.querySelectorAll("[data-custom-pieces]").forEach(function (button) {
                 button.addEventListener("click", function () {
                     input.value = button.dataset.customPieces;
-
                     document.querySelectorAll("[data-custom-pieces]").forEach(function (item) {
                         item.classList.remove("active");
                     });
-
                     button.classList.add("active");
                     updateCustomPieces();
                 });
             });
-
             input.addEventListener("input", function () {
                 document.querySelectorAll("[data-custom-pieces]").forEach(function (button) {
-                    button.classList.toggle(
-                        "active",
-                        Number(button.dataset.customPieces) === Number(input.value)
-                    );
+                    button.classList.toggle("active", Number(button.dataset.customPieces) === Number(input.value));
                 });
             });
         }
-
         updateCustomPieces();
     }
 
@@ -2088,38 +1812,31 @@ main.container {
         document.querySelectorAll("[data-custom-pieces]").forEach(function (button) {
             button.addEventListener("click", function () {
                 selectedPieces = Number(button.dataset.customPieces);
-
                 document.querySelectorAll("[data-custom-pieces]").forEach(function (item) {
                     item.classList.toggle("active", item === button);
                 });
-
                 updateSizePrice();
             });
         });
     }
 
     /* ZZ MIRRORS */
-
     function updateZZPrice() {
         calculatedPrice = selectedPieces * getZZPieceRate();
         customLabel = selectedPieces + " pieces";
-
         document.getElementById("zz-count").textContent = selectedPieces;
         document.getElementById("zz-total").textContent = money(calculatedPrice);
-
         const rateElement = document.getElementById("zz-piece-rate");
-        if (rateElement) rateElement.textContent = money(getZZPieceRate());
+        if (rateElement) rateElement.textContent = moneyExact(getZZPieceRate());
     }
 
     if (hasZZPieces) {
         document.querySelectorAll(".piece-option").forEach(function (button) {
             button.addEventListener("click", function () {
                 selectedPieces = Number(button.dataset.pieces);
-
                 document.querySelectorAll(".piece-option").forEach(function (item) {
                     item.classList.remove("active");
                 });
-
                 button.classList.add("active");
                 updateZZPrice();
             });
@@ -2127,7 +1844,6 @@ main.container {
     }
 
     /* RECALCULATE ALL PRICES WHEN OFFER EXPIRES */
-
     function updateAllCalculatedPrices() {
         if (isKashmiriLeaf) {
             updateSizePrice();
@@ -2140,28 +1856,23 @@ main.container {
         } else {
             calculatedPrice = basePrice;
         }
-
         const baseEl = document.getElementById("calculator-base-price");
         if (baseEl) baseEl.textContent = money(basePrice);
     }
 
     /* QUANTITY */
-
     document.getElementById("minus").onclick = function () {
         if (quantity > 1) quantity--;
         document.getElementById("quantity").textContent = quantity;
     };
-
     document.getElementById("plus").onclick = function () {
         quantity++;
         document.getElementById("quantity").textContent = quantity;
     };
 
     /* PERSONALISATION DATA */
-
     function getPersonalisation() {
         if (!hasPersonalisation) return null;
-
         const name = document.getElementById("custom-name").value.trim();
         const message = document.getElementById("custom-message").value.trim();
         const file = document.getElementById("custom-artwork").files[0] || null;
@@ -2171,30 +1882,21 @@ main.container {
             document.getElementById("custom-name").focus();
             return false;
         }
-
         if (message.length > 60) {
             alert("Your message must not exceed 60 characters.");
             return false;
         }
-
         if (file) {
-            const allowedTypes = [
-                "image/jpeg",
-                "image/png",
-                "application/pdf"
-            ];
-
+            const allowedTypes = ["image/jpeg", "image/png", "application/pdf"];
             if (!allowedTypes.includes(file.type)) {
                 alert("Please upload JPG, PNG or PDF artwork.");
                 return false;
             }
-
             if (file.size > 10 * 1024 * 1024) {
                 alert("Artwork file must be smaller than 10MB.");
                 return false;
             }
         }
-
         return {
             name: name,
             message: message,
@@ -2204,60 +1906,39 @@ main.container {
     }
 
     /* PREPARE ORDER */
-
     function prepareOrder() {
         updateOfferCountdown();
-
         if (hasCustomSize && !updateSizePrice()) return false;
-
         if (hasCustomPieces) {
             updateCustomPieces();
             if (isKashmiriLeaf && hasCustomSize) updateSizePrice();
         }
-
-        if (hasZZPieces) {
-            updateZZPrice();
-        }
-
+        if (hasZZPieces) updateZZPrice();
         if (!hasCustomSize && !hasCustomPieces && !hasZZPieces) {
             calculatedPrice = basePrice;
             customLabel = "";
         }
-
         return true;
     }
 
     /* SELECTED SIZE TEXT */
-
     function selectionText() {
         if (isKashmiriLeaf) {
             return "Pieces: " + selectedPieces + "\nSize: " + sizeText();
         }
-
         if (hasCustomSize) return "Size: " + sizeText();
-
-        if (hasCustomPieces) {
-            return "Custom Pieces: " + selectedPieces + " pieces";
-        }
-
-        if (hasZZPieces) {
-            return "Pieces: " + selectedPieces;
-        }
-
+        if (hasCustomPieces) return "Custom Pieces: " + selectedPieces + " pieces";
+        if (hasZZPieces) return "Pieces: " + selectedPieces;
         return "Standard Product";
     }
 
     /* ADD TO CART */
-
     document.getElementById("add-cart").onclick = function () {
         if (!prepareOrder()) return;
-
         const personalisation = getPersonalisation();
-
         if (personalisation === false) return;
 
         let cart = [];
-
         try {
             cart = JSON.parse(localStorage.getItem("hotani_cart")) || [];
         } catch (error) {
@@ -2265,7 +1946,6 @@ main.container {
         }
 
         const selection = selectionText();
-
         const customDetails = personalisation
             ? {
                 name: personalisation.name,
@@ -2273,7 +1953,6 @@ main.container {
                 artworkName: personalisation.artworkName
             }
             : null;
-
         const cartId = product.id + "-" + Date.now();
 
         cart.push({
@@ -2291,14 +1970,11 @@ main.container {
         });
 
         localStorage.setItem("hotani_cart", JSON.stringify(cart));
-
         // Refresh the shared cart drawer and open it from the right side.
         if (typeof window.HOTANI_RENDER_CART === "function") {
             window.HOTANI_RENDER_CART();
         }
-
         const cartButton = document.getElementById("open-cart");
-
         if (cartButton) {
             cartButton.click();
         } else {
@@ -2307,16 +1983,12 @@ main.container {
     };
 
     /* BUY NOW - WHATSAPP */
-
     document.getElementById("buy-now").onclick = function () {
         if (!prepareOrder()) return;
-
         const personalisation = getPersonalisation();
-
         if (personalisation === false) return;
 
         const total = Math.round(calculatedPrice) * quantity;
-
         let message =
             "Assalam o Alaikum! I want to order:\n\n" +
             "Product: " + product.name + "\n" +
@@ -2328,16 +2000,11 @@ main.container {
         if (personalisation) {
             message += "\n\nPERSONALISATION DETAILS:";
             message += "\nName or Short Text: " + personalisation.name;
-            message += "\nYour Message: " +
-                (personalisation.message || "Not provided");
-
-            message += "\nArtwork File: " +
-                (personalisation.artworkName || "Not provided");
-
+            message += "\nYour Message: " + (personalisation.message || "Not provided");
+            message += "\nArtwork File: " + (personalisation.artworkName || "Not provided");
             if (personalisation.artworkName) {
                 message += "\nPlease attach the selected artwork file in this WhatsApp chat.";
             }
-
             message += "\nPlease share artwork proof for approval before printing.";
         }
 
@@ -2348,7 +2015,6 @@ main.container {
     };
 
     /* INITIAL PRICE */
-
     if (isKashmiriLeaf) {
         updateSizePrice();
     } else if (hasCustomSize) {
@@ -2362,10 +2028,8 @@ main.container {
     }
 
     /* START COUNTDOWN */
-
     updateOfferCountdown();
     setInterval(updateOfferCountdown, 1000);
-
 })();
 </script>
 
