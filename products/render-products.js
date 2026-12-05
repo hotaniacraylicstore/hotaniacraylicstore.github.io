@@ -17,6 +17,7 @@
         "acrylic-mirror-products": "acrylic-mirrors",
         "wall-clock-products": "wall-clocks",
         "custom-plates-products": "custom-plates",
+        "custom-led-frames-products": "custom-led-frames",
         "accessories-products": "accessories",
         "wall-decor-products": "wall-decor"
     };
@@ -29,6 +30,7 @@
         "acrylic-mirrors": "pages/acrylic-mirrors.html",
         "wall-clocks": "pages/wall-clocks.html",
         "custom-plates": "pages/custom-plates.html",
+        "custom-led-frames": "pages/collections.html?category=custom-led-frames",
         "accessories": "pages/collections.html?category=accessories",
         "wall-decor": "pages/collections.html?category=wall-decor"
     };
