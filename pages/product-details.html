@@ -241,7 +241,10 @@ if (/feet|foot|\bft\b/i.test(String(size))) { w *= 12; h *= 12; }
 return { width: w, height: h };
 }
 function productSizeLabel(size) {
-if (size && typeof size === "object") return size.name || `${size.width} × ${size.height} ${size.unit || "inches"}`;
+if (size && typeof size === "object") {
+const dimensions = `${size.width} × ${size.height} ${size.unit || "inches"}`;
+return isCustomLEDFrame && size.name ? `${size.name} (${dimensions})` : (size.name || dimensions);
+}
 return String(size);
 }
 const firstProductSize = productSizes.length ? parseProductSize(productSizes[0]) : null;
@@ -259,8 +262,8 @@ let basePrice = isCustomLEDFrame
 if (!isCustomLEDFrame && Number(productSizes[0]?.price) > 0 && !campaignActive) basePrice = Number(productSizes[0].price);
 
 function getPriceScale() { return originalPrice > 0 ? basePrice / originalPrice : 1; }
-const customBaseWidth = firstProductSize ? firstProductSize.width : 12;
-const customBaseHeight = firstProductSize ? firstProductSize.height : 12;
+let customBaseWidth = firstProductSize ? firstProductSize.width : 12;
+let customBaseHeight = firstProductSize ? firstProductSize.height : 12;
 function getCustomPieceRate() {
 let rate = Number(product.customPieces?.pricePerPiece);
 if (isKashmiriLeaf && rate > 0) {
@@ -286,7 +289,7 @@ const customMinimumWidth = Number(product.customMinWidth) > 0 ? Number(product.c
 const customMinimumHeight = Number(product.customMinHeight) > 0 ? Number(product.customMinHeight) :
 (Number(customSizeSettings.minimumHeight) > 0 ? Number(customSizeSettings.minimumHeight) * (/feet|foot|ft/i.test(customSizeSettings.unit || "") ? 12 : 1) : smallestPresetHeight);
 
-const hasCustomSize = !isCustomLEDFrame && (
+const hasCustomSize = (
 productSizes.length > 0 || product.customSize === true || customSizeSettings.enabled === true || isSilverGoldLeaf
 );
 const hasCustomPieces = isAcrylicWallDecor || isBigCircle || isKashmiriLeaf;
@@ -346,7 +349,7 @@ if (!dimensions) return "";
 return `<button type="button" class="size-option ${index===0?"active":""}"
 data-size-index="${index}" data-w="${dimensions.width}" data-h="${dimensions.height}"
 ${isCustomLEDFrame ? `data-price="${Number(size.price)||0}" data-offer-price="${Number(size.offerPrice)||0}"` : ""}>
-${productSizeLabel(size)}${isCustomLEDFrame ? ` — ${money(campaignActive ? Number(size.offerPrice)||Number(size.price) : Number(size.price))}` : ""}
+${isCustomLEDFrame ? `${size.name || "Size"} (${size.width} × ${size.height} ${size.unit || "Inch"})` : productSizeLabel(size)}${isCustomLEDFrame ? ` — ${money(campaignActive ? Number(size.offerPrice)||Number(size.price) : Number(size.price))}` : ""}
 </button>`;
 }).join("")}
 </div>
@@ -388,7 +391,7 @@ zzHTML = `<div class="option-title">Choose Pieces</div><div class="piece-options
 <div class="price-summary"><div class="price-row"><span>Selected Pieces</span><strong id="zz-count">4</strong></div><div class="price-row total-row"><span>Set Price</span><strong id="zz-total">${money(getZZPieceRate()*4)}</strong></div></div>`;
 }
 
-/* CUSTOM SIZE CALCULATOR — EXCLUDED FOR LED FRAME */
+/* CUSTOM SIZE CALCULATOR */
 let calculatorHTML = "";
 if (hasCustomSize) {
 const initialWidth = firstProductSize ? firstProductSize.width : 1;
@@ -529,7 +532,6 @@ Object.entries(vals).forEach(([id,val])=>{const el=document.getElementById(id);i
 }
 
 function updateSizePrice() {
-if (isCustomLEDFrame) { calculatedPrice = getLEDPrice(selectedLEDSize); return true; }
 if (!hasCustomSize) { calculatedPrice = basePrice; return true; }
 const wi=document.getElementById("width-input"), hi=document.getElementById("height-input"), error=document.getElementById("size-error");
 width=Number(wi.value); height=Number(hi.value);
@@ -580,9 +582,26 @@ button.classList.add("active");
 if(isCustomLEDFrame) {
 selectedLEDSize = productSizes[Number(button.dataset.sizeIndex)];
 basePrice = getLEDPrice(selectedLEDSize);
-calculatedPrice = basePrice;
+customBaseWidth = Number(selectedLEDSize.width) || customBaseWidth;
+customBaseHeight = Number(selectedLEDSize.height) || customBaseHeight;
+unit = "inch";
+width = customBaseWidth;
+height = customBaseHeight;
+const widthInput = document.getElementById("width-input");
+const heightInput = document.getElementById("height-input");
+if (widthInput && heightInput) {
+widthInput.value = width;
+heightInput.value = height;
+widthInput.min = customMinimumWidth;
+heightInput.min = customMinimumHeight;
+document.getElementById("width-unit").textContent = "inches";
+document.getElementById("height-unit").textContent = "inches";
+document.getElementById("inch-unit").classList.add("active");
+document.getElementById("feet-unit").classList.remove("active");
+}
 document.getElementById("product-prices").innerHTML = priceMarkup();
 schema.offers.price = String(basePrice);
+updateSizePrice();
 return;
 }
 unit="inch"; width=Number(button.dataset.w); height=Number(button.dataset.h);
@@ -684,8 +703,11 @@ if(!isCustomLEDFrame&&!hasCustomSize&&!hasCustomPieces&&!hasZZPieces){calculated
 return true;
 }
 function selectionText(){
+if(isCustomLEDFrame && hasCustomSize) {
+return `Custom Size: ${sizeText()} (Base: ${productSizeLabel(selectedLEDSize)})`;
+}
 if(isCustomLEDFrame && selectedLEDSize) {
-return `Size: ${productSizeLabel(selectedLEDSize)} (${selectedLEDSize.width} × ${selectedLEDSize.height} ${selectedLEDSize.unit || "Inch"})`;
+return `Size: ${productSizeLabel(selectedLEDSize)}`;
 }
 if(isKashmiriLeaf)return "Pieces: "+selectedPieces+"\nSize: "+sizeText();
 if(hasCustomSize)return "Size: "+sizeText();
