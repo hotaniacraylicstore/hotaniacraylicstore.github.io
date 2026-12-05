@@ -5,6 +5,7 @@
    FULL PAGE + IMAGE PRELOADER
    PERCENTAGE LOADING SUPPORT
    GRAND OPENING CELEBRATION
+   CUSTOM LED FRAMES INTEGRATION
 ========================================== */
 
 (function () {
@@ -48,6 +49,9 @@
         // CUSTOM NAME PLATES
         "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/product.js",
 
+        // CUSTOM LED FRAMES
+        "products/custom-led-frames/custom-led-wall-frame/product.js",
+
         // PRODUCT ENGINE
         "products/render-products.js",
 
@@ -62,6 +66,10 @@
         "sections/modern-wall-art.js",
         "sections/acrylic-mirrors.js",
         "sections/wall-clocks.js",
+
+        // CUSTOM LED FRAMES SECTION
+        "sections/custom-led-frames.js",
+
         "sections/custom-plates.js",
         "sections/stock-announcement.js",
         "sections/reviews.js",
