@@ -113,6 +113,7 @@ window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER = {
     "acrylic-big-circle-decor-mirrors-set": ["zz-mirrors-wall-decor", "acrylic-mirrors-wall-decor", "self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror"],
     "self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror": ["acrylic-big-circle-decor-mirrors-set", "acrylic-mirrors-wall-decor", "zz-mirrors-wall-decor"],
     "black-white-acrylic-house-name-plate": ["custom-led-wall-frame", "luxury-gold-black-roman-numeral", "gold-acrylic-flower-wall-decor"],
+    "3d-custom-acrylic-house-name-plate-black-yellow-premium-design": ["black-white-acrylic-house-name-plate", "custom-led-wall-frame", "luxury-gold-black-roman-numeral"],
     "custom-led-wall-frame": ["black-white-acrylic-house-name-plate", "gold-acrylic-bismillah", "luxury-gold-black-roman-numeral"]
 };
 
