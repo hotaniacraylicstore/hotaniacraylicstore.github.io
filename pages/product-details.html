@@ -97,6 +97,25 @@ header { height: 68px; padding: 0 5%; display: flex; align-items: center; justif
 .video-placeholder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .video-card { aspect-ratio: 4/5; background: #f2f2f2; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #777; font-size: 30px; }
 .reviews-title { text-align: center; font-size: 24px; margin: 55px 0; }
+.fbt-section { border:1px solid #e8e0d2; border-radius:10px; padding:24px; background:#fffdf8; margin:42px 0; }
+.fbt-section h2 { text-align:left; margin:0 0 8px; font-size:23px; }
+.fbt-subtitle { color:#777; font-size:13px; margin:0 0 20px; }
+.fbt-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; align-items:stretch; }
+.fbt-item { position:relative; background:#fff; border:1px solid #e8e8e8; border-radius:8px; padding:12px; min-width:0; }
+.fbt-item.current { border-color:#c99a3a; }
+.fbt-item img { width:100%; height:145px; object-fit:contain; background:#fafafa; border-radius:5px; display:block; }
+.fbt-item h3 { font-size:13px; line-height:1.45; min-height:38px; margin:10px 0 6px; }
+.fbt-item .fbt-price { font-size:14px; font-weight:700; color:#222; }
+.fbt-item .fbt-current-label { font-size:10px; color:#9b741f; font-weight:700; letter-spacing:.6px; margin-bottom:7px; }
+.fbt-check { display:flex; gap:8px; align-items:flex-start; margin-top:10px; font-size:12px; color:#555; }
+.fbt-check input { margin:2px 0 0; accent-color:#a97920; }
+.fbt-footer { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; border-top:1px solid #eee; margin-top:20px; padding-top:17px; }
+.fbt-total-label { font-size:12px; color:#777; }
+.fbt-total { font-size:22px; font-weight:800; color:#222; margin-top:3px; }
+.fbt-add { background:#171717; color:#fff; border:0; border-radius:4px; padding:14px 20px; font-weight:700; cursor:pointer; }
+.fbt-add:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:520px){.fbt-section{padding:16px}.fbt-list{grid-template-columns:repeat(2,minmax(0,1fr))}.fbt-item img{height:115px}.fbt-section h2{font-size:20px}}
+
 footer { margin-top: 60px; padding: 25px; background: #171717; color: white; text-align: center; font-size: 12px; }
 .error { text-align: center; padding: 70px 20px; }
 .personalisation-box { border: 1px solid #e5e5e5; border-radius: 7px; padding: 18px; margin: 23px 0; background: #fafafa; }
@@ -496,7 +515,135 @@ ${isCustomNamePlate
 : "Contact us on WhatsApp for product customization information."}</div></details></div>
 <div class="section"><h2>See It Before You Buy It</h2><p style="text-align:center;color:#888;font-size:13px">Explore our acrylic wall art and see how it can enhance your space.</p>
 <div class="video-placeholder"><div class="video-card">▶</div><div class="video-card">▶</div><div class="video-card">▶</div><div class="video-card">▶</div></div></div>
+<section class="fbt-section" id="frequently-bought-together" style="display:none;"></section>
 <h2 class="reviews-title">What Our Customers Say</h2>`;
+
+/* FREQUENTLY BOUGHT TOGETHER */
+(function renderFrequentlyBoughtTogether(){
+    const section = document.getElementById("frequently-bought-together");
+    const recommendationMap = window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER || {};
+    const recommendationIds = recommendationMap[product.id] || [];
+    const recommendedProducts = recommendationIds
+        .map(id => window.HOTANI_GET_PRODUCT(id))
+        .filter(item => item && item.id !== product.id && item.image)
+        .slice(0, 3);
+
+    if (!section || !recommendedProducts.length) return;
+
+    function bundlePrice(item) {
+        const firstSize = Array.isArray(item.sizes) ? item.sizes[0] : null;
+        const regular = firstSize && typeof firstSize === "object" && Number(firstSize.price) > 0
+            ? Number(firstSize.price)
+            : Number(item.price) || 0;
+        const discounted = firstSize && typeof firstSize === "object" && Number(firstSize.offerPrice) > 0
+            ? Number(firstSize.offerPrice)
+            : Number(item.offerPrice) || regular;
+        const offer = window.HOTANI_GET_OFFER ? window.HOTANI_GET_OFFER(item) : null;
+        return offer && offer.active && discounted < regular ? discounted : regular;
+    }
+
+    const bundleItems = [product, ...recommendedProducts];
+    section.style.display = "block";
+    section.innerHTML = `
+        <h2>Frequently Bought Together</h2>
+        <p class="fbt-subtitle">Complete your look with these carefully paired products.</p>
+        <div class="fbt-list">
+            ${bundleItems.map((item, index) => {
+                const price = index === 0 ? calculatedPrice : bundlePrice(item);
+                const image = "../" + item.image;
+                return `
+                    <article class="fbt-item ${index === 0 ? "current" : ""}">
+                        ${index === 0 ? '<div class="fbt-current-label">CURRENT PRODUCT</div>' : ""}
+                        <img src="${image}" alt="${item.name}" loading="lazy">
+                        <h3>${item.name}</h3>
+                        <div class="fbt-price">${money(price)}</div>
+                        ${index === 0
+                            ? '<div class="fbt-check"><span>Included in this bundle</span></div>'
+                            : `<label class="fbt-check"><input type="checkbox" class="fbt-select" data-product-id="${item.id}" checked><span>Add this product</span></label>`}
+                    </article>
+                `;
+            }).join("")}
+        </div>
+        <div class="fbt-footer">
+            <div><div class="fbt-total-label">Bundle total</div><div class="fbt-total" id="fbt-total">${money(calculatedPrice + recommendedProducts.reduce((sum,item)=>sum+bundlePrice(item),0))}</div></div>
+            <button type="button" class="fbt-add" id="fbt-add-selected">ADD SELECTED TO CART</button>
+        </div>
+    `;
+
+    function selectedBundleTotal() {
+        return calculatedPrice + Array.from(section.querySelectorAll(".fbt-select:checked"))
+            .reduce((sum, checkbox) => {
+                const item = recommendedProducts.find(p => p.id === checkbox.dataset.productId);
+                return sum + (item ? bundlePrice(item) : 0);
+            }, 0);
+    }
+
+    function refreshBundleTotal() {
+        const total = section.querySelector("#fbt-total");
+        if (total) total.textContent = money(selectedBundleTotal());
+    }
+
+    section.querySelectorAll(".fbt-select").forEach(input => {
+        input.addEventListener("change", refreshBundleTotal);
+    });
+
+    const addButton = section.querySelector("#fbt-add-selected");
+    addButton.addEventListener("click", function() {
+        if (!prepareOrder()) return;
+        let cart = [];
+        try { cart = JSON.parse(localStorage.getItem("hotani_cart")) || []; } catch (error) { cart = []; }
+
+        const currentPersonalisation = getPersonalisation();
+        if (currentPersonalisation === false) return;
+        let currentDetails = currentPersonalisation ? {
+            name: currentPersonalisation.name,
+            message: currentPersonalisation.message,
+            artworkName: currentPersonalisation.artworkName
+        } : null;
+        if (isCustomLEDFrame) currentDetails = {
+            pictureNote: "Customer will send picture in this WhatsApp chat.",
+            instruction: "Please confirm the picture and design before production."
+        };
+        cart.push({
+            id: product.id + "-bundle-" + Date.now(),
+            productId: product.id,
+            name: product.name,
+            price: Math.round(calculatedPrice),
+            image: product.image,
+            productUrl: window.location.origin + "/pages/product-details.html?id=" + encodeURIComponent(product.id),
+            quantity: quantity,
+            customSize: selectionText(),
+            personalisation: currentDetails
+        });
+
+        const selectedIds = Array.from(section.querySelectorAll(".fbt-select:checked")).map(input => input.dataset.productId);
+        selectedIds.forEach(id => {
+            const item = recommendedProducts.find(p => p.id === id);
+            if (!item) return;
+            const firstSize = Array.isArray(item.sizes) && item.sizes.length ? item.sizes[0] : null;
+            const sizeLabel = firstSize
+                ? (typeof firstSize === "object" ? (firstSize.name || (firstSize.width + " × " + firstSize.height + " " + (firstSize.unit || "inches"))) : String(firstSize))
+                : "Standard Product";
+            cart.push({
+                id: item.id + "-bundle-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),
+                productId: item.id,
+                name: item.name,
+                price: Math.round(bundlePrice(item)),
+                image: item.image,
+                productUrl: window.location.origin + "/pages/product-details.html?id=" + encodeURIComponent(item.id),
+                quantity: 1,
+                customSize: sizeLabel,
+                personalisation: null
+            });
+        });
+
+        localStorage.setItem("hotani_cart", JSON.stringify(cart));
+        if (typeof window.HOTANI_RENDER_CART === "function") window.HOTANI_RENDER_CART();
+        const cartButton = document.getElementById("open-cart");
+        if (cartButton) cartButton.click();
+        else alert("Selected products added to your cart!");
+    });
+})();
 
 const thumbBox = document.getElementById("thumbnails");
 galleryImages.forEach(function(img,index) {
