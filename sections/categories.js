@@ -40,6 +40,12 @@
             id: "custom-plates",
             name: "Custom Name & Number Plates",
             link: "/pages/custom-plates.html"
+        },
+
+        {
+            id: "custom-led-frames",
+            name: "Custom LED Frames",
+            link: "/pages/collections.html?category=custom-led-frames"
         }
 
     ];
