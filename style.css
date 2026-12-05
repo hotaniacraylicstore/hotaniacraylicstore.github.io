@@ -2064,8 +2064,8 @@ body {
 @media (prefers-reduced-motion: reduce) { #sticky-site-header { transition: none; } }
 
 
-/* MOBILE: keep logo, menu, search and actions visible while scrolling */
-@media (max-width: 700px) {
+/* MOBILE/TABLET: keep logo, menu, search and actions visible while scrolling */
+@media (max-width: 900px) {
     #sticky-site-header,
     #sticky-site-header.is-hidden {
         position: sticky !important;
@@ -2116,4 +2116,27 @@ body {
     #main-navigation.mobile-nav-open {
         display: block !important;
     }
+}
+
+
+/* HARD FIX: keep the complete store header sticky on narrow screens */
+@media screen and (max-width: 900px) {
+  html body #sticky-site-header,
+  html body #sticky-site-header.is-hidden {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    z-index: 99990 !important;
+  }
+  html body #sticky-site-header #site-header,
+  html body #sticky-site-header #site-header .header-container,
+  html body #sticky-site-header #site-header .header-search {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
 }
