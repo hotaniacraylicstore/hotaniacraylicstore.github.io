@@ -1973,3 +1973,92 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .hero-slide-image, .product-card, .hero-button, .view-all-button, .custom-design-button, .stock-button, .feedback-button { transition: none !important; }
 }
+
+
+/* ==========================================
+   SMART STICKY HEADER + LIVE SEARCH
+========================================== */
+#sticky-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: rgba(255,253,248,.98);
+    box-shadow: 0 5px 18px rgba(49,31,13,.08);
+    transform: translateY(0);
+    transition: transform .28s ease, box-shadow .28s ease;
+    will-change: transform;
+}
+#sticky-site-header.is-hidden { transform: translateY(-105%); box-shadow: none; }
+#site-header { background: #fffdf8; border-bottom: 1px solid #eee5d8; }
+#site-header .header-container { min-height: 78px; gap: 22px; }
+#site-header .header-search {
+    position: relative;
+    max-width: 570px;
+    height: 46px;
+    border: 1px solid #d8c7aa;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(55,35,12,.045);
+    overflow: visible;
+}
+#site-header .header-search input { border-radius: 7px 0 0 7px; color: #302012; background: #fff; font-size: 14px; }
+#site-header .header-search input::placeholder { color: #887966; opacity: 1; }
+#site-header .header-search button { width: 54px; border-radius: 0 6px 6px 0; background: #6d4825; color: #fff8eb; font-size: 25px; }
+#site-header .header-search button:hover { background: #986a31; }
+#site-header .header-account, #site-header .header-cart { color: #3c2a18; font-weight: 600; }
+#site-header .header-cart b { background: #a8732d; color: #fff; }
+#main-navigation { min-height: 46px; background: #f8f3e9; border-bottom: 1px solid #e9ddc9; }
+#main-navigation .navigation-menu { gap: clamp(14px,2vw,28px); padding: 11px 0; }
+#main-navigation .navigation-menu a { color: #49331d; font-size: 13px; font-weight: 600; letter-spacing: .12px; white-space: nowrap; }
+#main-navigation .navigation-menu a:hover { color: #a36d28; }
+.search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 10020;
+    max-height: min(440px,65vh);
+    overflow-y: auto;
+    padding: 7px;
+    background: #fffdf8;
+    border: 1px solid #e4d7c3;
+    border-radius: 9px;
+    box-shadow: 0 14px 32px rgba(40,25,10,.18);
+}
+.search-results[hidden] { display: none !important; }
+.search-result-item { display: flex; align-items: center; gap: 11px; padding: 9px; border-radius: 6px; color: #302012; text-decoration: none; }
+.search-result-item + .search-result-item { border-top: 1px solid #f0e8dc; }
+.search-result-item:hover { background: #f7efdf; }
+.search-result-item img { width: 48px; height: 48px; flex: 0 0 48px; object-fit: cover; border-radius: 5px; background: #f1eadf; }
+.search-result-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.search-result-copy strong { font-size: 13px; line-height: 1.35; }
+.search-result-copy small { color: #8a765d; font-size: 11px; text-transform: capitalize; }
+.search-result-item > b { color: #80531f; font-size: 12px; white-space: nowrap; }
+.search-empty { padding: 18px 12px; color: #776754; font-size: 13px; text-align: center; }
+
+/* Remove the duplicate background behind the active hero slide. */
+#hero-banner { background: none !important; min-height: 0; padding: 0 !important; }
+#hero-banner .hero-slider { min-height: clamp(390px, 38vw, 520px); background: #e8dfd1; border-radius: 16px; }
+#hero-banner .hero-slide-image { z-index: 0; background-position: center center; background-size: cover; background-color: #e8dfd1; }
+#hero-banner .hero-overlay { min-height: clamp(390px, 38vw, 520px); border-radius: 16px; }
+
+@media (max-width: 900px) {
+    #site-header .header-container { gap: 12px; padding: 10px 16px; }
+    #main-navigation .navigation-menu { gap: 14px; }
+    #main-navigation .navigation-menu a { font-size: 12px; }
+}
+@media (max-width: 700px) {
+    #site-header .header-container { min-height: 68px; flex-wrap: wrap; gap: 9px; }
+    #site-header .store-logo { order: 1; }
+    #site-header .mobile-menu-btn { order: 0; color: #49331d; }
+    #site-header .header-actions { order: 2; margin-left: auto; gap: 10px; }
+    #site-header .header-search { order: 3; flex: 1 0 100%; max-width: none; height: 42px; }
+    #main-navigation { display: none; min-height: 0; }
+    #main-navigation.mobile-nav-open { display: block; }
+    #main-navigation .navigation-menu { flex-direction: column; align-items: stretch; gap: 0; padding: 6px 18px 12px; }
+    #main-navigation .navigation-menu li { border-bottom: 1px solid #eadfce; }
+    #main-navigation .navigation-menu a { padding: 11px 4px; font-size: 14px; }
+    #hero-banner .hero-slider, #hero-banner .hero-overlay { min-height: 360px; }
+    .search-results { max-height: 55vh; }
+}
+@media (prefers-reduced-motion: reduce) { #sticky-site-header { transition: none; } }
