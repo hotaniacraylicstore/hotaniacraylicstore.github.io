@@ -54,6 +54,43 @@
             }
         ],
 
+        /* CUSTOM LED FRAME OPTIONS */
+
+        isCustomLEDFrame: true,
+
+        personalization: {
+            enabled: true,
+
+            fields: [
+                {
+                    id: "lampName",
+                    label: "Name to Print on Lamp",
+                    placeholder: "Enter name to print on lamp",
+                    type: "text",
+                    required: true
+                },
+                {
+                    id: "additionalDetails",
+                    label: "Additional Message / Details",
+                    placeholder: "Enter any additional details",
+                    type: "textarea",
+                    required: false
+                }
+            ],
+
+            photoInstructions:
+                "Please send your picture on WhatsApp after placing your order."
+        },
+
+        /* CUSTOM SIZE OPTION */
+
+        customSize: {
+            enabled: true,
+            units: ["Inches", "Feet"],
+            width: true,
+            height: true
+        },
+
         stock: 100
     };
 
