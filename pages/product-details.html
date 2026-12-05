@@ -294,11 +294,11 @@ productSizes.length > 0 || product.customSize === true || customSizeSettings.ena
 );
 const hasCustomPieces = isAcrylicWallDecor || isBigCircle || isKashmiriLeaf;
 const hasZZPieces = isZZMirrors;
-const hasPersonalisation = isCustomNamePlate;
+const hasPersonalisation = false; // Name plate uses WhatsApp picture personalisation, not form upload.
 
 document.title = `${product.name} | HOTANI ACRYLIC STORE`;
 const seoDescription = isCustomNamePlate
-? "Customize your Black & White Acrylic House Name Plate. Add your name, personal message and artwork. Premium custom acrylic house sign in Pakistan."
+? "Personalized black and white acrylic house name plate. Send your picture on WhatsApp after placing your order; our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Choose your size and send your picture on WhatsApp after placing your order."
 : `Buy ${product.name} from HOTANI ACRYLIC STORE. Premium quality acrylic wall decor. Order online in Pakistan.`;
@@ -419,6 +419,13 @@ personalisationHTML = `<div class="personalisation-box">
 <div class="personalisation-field"><label for="custom-artwork">Attached Picture/Image/Artwork</label><input type="file" id="custom-artwork" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
 <p class="upload-help">Min 1000×1000px. We proof your artwork on WhatsApp before printing.<br>Accepted formats: JPG, JPEG, PNG and PDF.</p><div class="file-error" id="file-error"></div></div></div>`;
 }
+if (isCustomNamePlate) {
+personalisationHTML = `<div class="personalisation-box">
+<div class="personalisation-heading"><span>PICTURE PERSONALISATION</span><span class="free-personalisation">Included</span></div>
+<p class="personalisation-note">Please send your picture on WhatsApp after placing your order. Our team will confirm the picture and design with you before production.</p>
+<strong style="font-size:13px;color:#26733b;">No artwork upload is needed on this page.</strong>
+</div>`;
+}
 if (isCustomLEDFrame) {
 personalisationHTML = `<div class="personalisation-box">
 <div class="personalisation-heading"><span>PICTURE PERSONALISATION</span><span class="free-personalisation">Included</span></div>
@@ -462,7 +469,7 @@ container.innerHTML = `<div class="product-layout"><div>
 <div class="product-info"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
 <h1>${product.name}</h1><div class="prices" id="product-prices">${priceMarkup()}</div>${offerHTML}
 <p class="description">${isCustomNamePlate
-? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Customize it with your family name, house number, personal message or your own artwork. A stylish and durable sign for your home."
+? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Send your picture on WhatsApp after placing your order. Our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Select your preferred size and send your picture on WhatsApp after placing your order."
 : seoDescription}</p>
@@ -476,14 +483,14 @@ ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorH
 <div class="section"><h2>Product Information</h2>
 <details class="accordion" open><summary>Product Details</summary><div class="accordion-content"><strong>${product.name}</strong><br><br>
 ${isCustomNamePlate
-? `Premium black and white acrylic house name plate.<br>Personalize with your name or short text.<br>Add an optional personal message up to 60 characters.<br>Attach your own image or artwork.<br>Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>Custom size ordering is also available.<br>Minimum custom size: ${customMinimumWidth} × ${customMinimumHeight} inches.<br>Artwork proof is shared on WhatsApp before printing.`
+? `Premium black and white acrylic house name plate.<br>Picture personalisation is included.<br>Please send your picture on WhatsApp after placing your order. Our team will confirm the picture and design with you before production.<br>Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>Custom size ordering is also available.<br>Minimum custom size: ${customMinimumWidth} × ${customMinimumHeight} inches.`
 : isCustomLEDFrame
 ? `Personalized golden portrait wall frame with warm LED light.<br>Available sizes and prices:<br>${productSizes.map(s => `${productSizeLabel(s)} — ${money(campaignActive ? Number(s.offerPrice)||Number(s.price) : Number(s.price))}`).join("<br>")}<br>Send your picture on WhatsApp after placing your order.<br>Our team will confirm the picture and design before production.`
 : `Category: ${product.category}<br>${productSizes.length ? "Available sizes: " + productSizes.map(productSizeLabel).join(", ") + "<br>Custom size ordering is also available.<br>" : ""}Store: HOTANI ACRYLIC STORE`}
 </div></details>
 <details class="accordion"><summary>Shipping & Returns</summary><div class="accordion-content">For shipping, delivery and return information, please contact HOTANI ACRYLIC STORE on WhatsApp.</div></details>
 <details class="accordion"><summary>Customization & Artwork</summary><div class="accordion-content">${isCustomNamePlate
-? "Provide your name, optional message and artwork. Our team will share the artwork proof on WhatsApp. Printing will begin after your approval."
+? "Please send your picture on WhatsApp after placing your order. Our team will confirm the picture and design with you before production. No artwork upload is needed on this page."
 : isCustomLEDFrame
 ? "After placing your order, send your picture in the WhatsApp chat. Our team will confirm the picture and design with you before production."
 : "Contact us on WhatsApp for product customization information."}</div></details></div>
@@ -763,6 +770,12 @@ message+="\nYour Message: "+(personalisation.message||"Not provided");
 message+="\nArtwork File: "+(personalisation.artworkName||"Not provided");
 if(personalisation.artworkName)message+="\nPlease attach the selected artwork file in this WhatsApp chat.";
 message+="\nPlease share artwork proof for approval before printing.";
+}
+if(isCustomNamePlate){
+message+="\n\nPICTURE PERSONALISATION:";
+message+="\nPlease send your picture in this WhatsApp chat after placing your order.";
+message+="\nOur team will confirm the picture and design with you before production.";
+message+="\nNo artwork upload is needed on this page.";
 }
 if(isCustomLEDFrame){
 message+="\n\nPICTURE PERSONALISATION:";
