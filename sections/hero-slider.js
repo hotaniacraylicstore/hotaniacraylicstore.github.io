@@ -86,7 +86,9 @@
 
     showSlide(0);
 
-    setInterval(() => {
-        showSlide(currentSlide + 1);
-    }, 3000);
+    let autoAdvance = setInterval(() => showSlide(currentSlide + 1), 5500);
+    hero.addEventListener("mouseenter", () => clearInterval(autoAdvance));
+    hero.addEventListener("mouseleave", () => { clearInterval(autoAdvance); autoAdvance = setInterval(() => showSlide(currentSlide + 1), 5500); });
+    hero.addEventListener("focusin", () => clearInterval(autoAdvance));
+    hero.addEventListener("focusout", () => { clearInterval(autoAdvance); autoAdvance = setInterval(() => showSlide(currentSlide + 1), 5500); });
 })();
