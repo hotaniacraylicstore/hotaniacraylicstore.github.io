@@ -437,15 +437,23 @@ const offerHTML = campaignActive ? `<div class="grand-opening-offer" id="grand-o
 
 function priceMarkup() {
 if (isCustomLEDFrame) {
-const regular = Number(selectedLEDSize?.price) || originalPrice;
-const current = getLEDPrice(selectedLEDSize);
+const regularBase = Number(selectedLEDSize?.price) || originalPrice;
+const currentBase = getLEDPrice(selectedLEDSize);
+const current = hasCustomSize ? calculatedPrice : currentBase;
+const regular = hasCustomSize && currentBase > 0
+? regularBase * (current / currentBase)
+: regularBase;
 return campaignActive
 ? `<span class="sale-price">${money(current)}</span><span class="old-price">${money(regular)}</span><span class="discount">GRAND OPENING OFFER</span>`
-: `<span class="sale-price">${money(regular)}</span>`;
+: `<span class="sale-price">${money(current)}</span>`;
 }
+const current = hasCustomSize ? calculatedPrice : basePrice;
+const regular = hasCustomSize && basePrice > 0
+? originalPrice * (current / basePrice)
+: originalPrice;
 return campaignActive
-? `<span class="sale-price">${money(basePrice)}</span><span class="old-price">${money(originalPrice)}</span><span class="discount">GRAND OPENING OFFER</span>`
-: `<span class="sale-price">${money(originalPrice)}</span>`;
+? `<span class="sale-price">${money(current)}</span><span class="old-price">${money(regular)}</span><span class="discount">GRAND OPENING OFFER</span>`
+: `<span class="sale-price">${money(current)}</span>`;
 }
 
 container.innerHTML = `<div class="product-layout"><div>
@@ -539,7 +547,9 @@ const minWidth=unit==="inch"?customMinimumWidth:customMinimumWidth/12;
 const minHeight=unit==="inch"?customMinimumHeight:customMinimumHeight/12;
 if(!wi.value||!hi.value||!Number.isFinite(width)||!Number.isFinite(height)||width<minWidth||height<minHeight) {
 error.style.display="block"; document.getElementById("add-cart").disabled=true; document.getElementById("buy-now").disabled=true;
-document.getElementById("calculated-price").textContent="Invalid Size"; return false;
+document.getElementById("calculated-price").textContent="Invalid Size";
+const topPrice=document.getElementById("product-prices");if(topPrice)topPrice.innerHTML=`<span class="sale-price">Invalid Size</span>`;
+return false;
 }
 error.style.display="none"; document.getElementById("add-cart").disabled=false; document.getElementById("buy-now").disabled=false;
 const w=unit==="feet"?width*12:width, h=unit==="feet"?height*12:height;
@@ -548,6 +558,8 @@ calculatedPrice=isKashmiriLeaf?getCustomPieceRate()*selectedPieces:basePrice*siz
 document.getElementById("selected-size").textContent=sizeText();
 document.getElementById("calculated-price").textContent=money(calculatedPrice);
 document.getElementById("calculator-base-price").textContent=money(basePrice);
+const topPrice=document.getElementById("product-prices");if(topPrice)topPrice.innerHTML=priceMarkup();
+schema.offers.price=String(calculatedPrice);
 return true;
 }
 function setUnit(next) {
