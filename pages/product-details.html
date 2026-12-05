@@ -118,6 +118,10 @@ header { height: 68px; padding: 0 5%; display: flex; align-items: center; justif
 @media(max-width:520px){.fbt-section{margin:24px 0}.fbt-section h2{font-size:18px}.fbt-item{grid-template-columns:76px minmax(0,1fr);gap:11px}.fbt-item img{width:76px;height:76px}.fbt-footer{align-items:flex-start}.fbt-add{width:100%}}
 
 footer { margin-top: 60px; padding: 25px; background: #171717; color: white; text-align: center; font-size: 12px; }
+.product-page-footer { line-height:1.9; }
+.product-footer-contact, .product-footer-social { margin-top:7px; }
+.product-page-footer a { color:#fff3d8 !important; text-decoration:none; margin:0 9px; }
+.product-page-footer a:hover { color:#ffd166 !important; }
 .error { text-align: center; padding: 70px 20px; }
 .personalisation-box { border: 1px solid #e5e5e5; border-radius: 7px; padding: 18px; margin: 23px 0; background: #fafafa; }
 .personalisation-box h3 { font-size: 18px; margin: 0 0 8px; }
@@ -164,7 +168,15 @@ main.container { background: transparent !important; }
 <div class="breadcrumb"><a href="../index.html">Home</a> / Product Details</div>
 <div id="product-details">Loading product...</div>
 </main>
-<footer>© HOTANI ACRYLIC STORE. All Rights Reserved.</footer>
+<footer class="product-page-footer">
+    <div>© ${new Date().getFullYear()} HOTANI ACRYLIC STORE. All Rights Reserved.</div>
+    <div class="product-footer-contact"><a href="mailto:hotaniacrylic@gmail.com">hotaniacrylic@gmail.com</a></div>
+    <div class="product-footer-social">
+        <a href="https://www.instagram.com/hotani.acrylic.store/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@hotaniacrylicstore" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61597167480489" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+</footer>
 <div id="cart-drawer"></div>
 
 <script src="../data/products.js"></script>
