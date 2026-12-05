@@ -2,6 +2,7 @@
 /* ==========================================
    HOTANI ACRYLIC STORE
    PRODUCT MANAGEMENT DATA
+   CUSTOM LED FRAMES INTEGRATED
 ========================================== */
 
 window.HOTANI_PRODUCTS_DATA = {
@@ -19,6 +20,10 @@ window.HOTANI_PRODUCTS_DATA = {
 
         endDate: "2026-12-15T23:59:59+05:00"
     },
+
+    /* ==========================================
+       PRODUCT CATEGORIES
+    ========================================== */
 
     categories: [
 
@@ -52,6 +57,13 @@ window.HOTANI_PRODUCTS_DATA = {
             slug: "custom-plates"
         },
 
+        // CUSTOM LED FRAMES
+        {
+            id: "custom-led-frames",
+            name: "Custom LED Frames",
+            slug: "custom-led-frames"
+        },
+
         {
             id: "accessories",
             name: "Acrylic Accessories",
@@ -66,6 +78,10 @@ window.HOTANI_PRODUCTS_DATA = {
 
     ],
 
+    /* ==========================================
+       ALL PRODUCTS
+    ========================================== */
+
     products: []
 
 };
@@ -79,17 +95,20 @@ window.HOTANI_GET_PRODUCTS = function () {
     return window.HOTANI_PRODUCTS_DATA.products;
 };
 
+
 window.HOTANI_GET_PRODUCT = function (productId) {
     return window.HOTANI_PRODUCTS_DATA.products.find(
         product => product.id === productId
     );
 };
 
+
 window.HOTANI_GET_PRODUCTS_BY_CATEGORY = function (categoryId) {
     return window.HOTANI_PRODUCTS_DATA.products.filter(
         product => product.category === categoryId
     );
 };
+
 
 window.HOTANI_GET_FEATURED_PRODUCTS = function () {
     return window.HOTANI_PRODUCTS_DATA.products.filter(
