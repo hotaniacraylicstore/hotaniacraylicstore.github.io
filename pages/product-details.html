@@ -206,6 +206,7 @@ main.container { background: transparent !important; }
 <script src="../products/acrylic-mirrors/self-adhesive-unbreakable-oval-shape-acrylic-mirror/product.js"></script>
 <!-- CUSTOM NAME PLATES -->
 <script src="../products/custom-plates/name-plates/black-white-acrylic-house-name-plate/product.js"></script>
+<script src="../products/custom-plates/name-plates/3D Custom Acrylic House Name Plate – Black & Yellow Premium Design/product.js"></script>
 <!-- CUSTOM LED FRAMES -->
 <script src="../products/custom-led-frames/custom-led-wall-frame/product.js"></script>
 <!-- SHARED STORE HEADER, NAVIGATION AND CART -->
@@ -249,6 +250,7 @@ const isZZMirrors = product.id === "zz-mirrors-wall-decor";
 const isBigCircle = product.id === "acrylic-big-circle-decor-mirrors-set";
 const isKashmiriLeaf = product.id === "kashmiri-leaf-wall-decor";
 const isCustomNamePlate = product.id === "black-white-acrylic-house-name-plate";
+const is3DNamePlate = product.id === "3d-custom-acrylic-house-name-plate-black-yellow-premium-design";
 const isCustomLEDFrame = product.id === "custom-led-wall-frame";
 
 const offerInfo = window.HOTANI_GET_OFFER ? window.HOTANI_GET_OFFER(product) : {
@@ -282,6 +284,7 @@ return String(size);
 const firstProductSize = productSizes.length ? parseProductSize(productSizes[0]) : null;
 const originalPrice = Number(product.price) || 0;
 let selectedLEDSize = isCustomLEDFrame ? (productSizes[0] || null) : null;
+let selected3DSizeIndex = 0;
 function getLEDPrice(size) {
 if (!size) return Number(product.price) || 0;
 const regular = Number(size.price) || Number(product.price) || 0;
@@ -321,15 +324,17 @@ const customMinimumWidth = Number(product.customMinWidth) > 0 ? Number(product.c
 const customMinimumHeight = Number(product.customMinHeight) > 0 ? Number(product.customMinHeight) :
 (Number(customSizeSettings.minimumHeight) > 0 ? Number(customSizeSettings.minimumHeight) * (/feet|foot|ft/i.test(customSizeSettings.unit || "") ? 12 : 1) : smallestPresetHeight);
 
-const hasCustomSize = (
+const hasCustomSize = !is3DNamePlate && (
 productSizes.length > 0 || product.customSize === true || customSizeSettings.enabled === true || isSilverGoldLeaf
 );
 const hasCustomPieces = isAcrylicWallDecor || isBigCircle || isKashmiriLeaf;
 const hasZZPieces = isZZMirrors;
-const hasPersonalisation = false; // Name plate uses WhatsApp picture personalisation, not form upload.
+const hasPersonalisation = false; // Existing products keep their original personalisation behaviour.
 
 document.title = `${product.name} | HOTANI ACRYLIC STORE`;
-const seoDescription = isCustomNamePlate
+const seoDescription = is3DNamePlate
+? product.description
+: isCustomNamePlate
 ? "Personalized black and white acrylic house name plate. Send your picture on WhatsApp after placing your order; our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Choose your size and send your picture on WhatsApp after placing your order."
@@ -380,12 +385,12 @@ const dimensions = parseProductSize(size);
 if (!dimensions) return "";
 return `<button type="button" class="size-option ${index===0?"active":""}"
 data-size-index="${index}" data-w="${dimensions.width}" data-h="${dimensions.height}"
-${isCustomLEDFrame ? `data-price="${Number(size.price)||0}" data-offer-price="${Number(size.offerPrice)||0}"` : ""}>
-${isCustomLEDFrame ? `${size.name || "Size"} (${size.width} × ${size.height} ${size.unit || "Inch"})` : productSizeLabel(size)}${isCustomLEDFrame ? ` — ${money(campaignActive ? Number(size.offerPrice)||Number(size.price) : Number(size.price))}` : ""}
+${(isCustomLEDFrame || is3DNamePlate) ? `data-price="${Number(size.price)||0}" data-offer-price="${Number(size.offerPrice)||0}"` : ""}>
+${(isCustomLEDFrame || is3DNamePlate) ? `${size.name || "Size"} — ${money(Number(size.offerPrice)||Number(size.price))}` : productSizeLabel(size)}
 </button>`;
 }).join("")}
 </div>
-<p class="option-note">${isCustomLEDFrame ? "Select your preferred frame size. The price will update automatically." : "Choose an available size or enter your own custom size below."}</p>`;
+<p class="option-note">${is3DNamePlate ? "Select your preferred size. Original price, sale price and discount update automatically." : (isCustomLEDFrame ? "Select your preferred frame size. The price will update automatically." : "Choose an available size or enter your own custom size below.")}</p>`;
 } else if (isSilverGoldLeaf) {
 specialOptions = `<div class="option-title">Available Sizes</div><div class="size-options">
 <button type="button" class="size-option" data-w="9" data-h="36">9 × 36 Inch</button>
@@ -451,6 +456,14 @@ personalisationHTML = `<div class="personalisation-box">
 <div class="personalisation-field"><label for="custom-artwork">Attached Picture/Image/Artwork</label><input type="file" id="custom-artwork" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
 <p class="upload-help">Min 1000×1000px. We proof your artwork on WhatsApp before printing.<br>Accepted formats: JPG, JPEG, PNG and PDF.</p><div class="file-error" id="file-error"></div></div></div>`;
 }
+if (is3DNamePlate) {
+personalisationHTML = `<div class="personalisation-box">
+<div class="personalisation-heading"><span>HOUSE NAME PERSONALISATION</span><span class="free-personalisation">Included</span></div>
+<p class="personalisation-note">Enter the house name and house number exactly as you want them on your name plate.</p>
+<div class="personalisation-field"><label for="custom-name">House Name</label><input type="text" id="custom-name" placeholder="e.g. Al Noor Villa" maxlength="60" required></div>
+<div class="personalisation-field"><label for="custom-message">House Number</label><input type="text" id="custom-message" placeholder="e.g. House 125" maxlength="20" required></div>
+</div>`;
+}
 if (isCustomNamePlate) {
 personalisationHTML = `<div class="personalisation-box">
 <div class="personalisation-heading"><span>PICTURE PERSONALISATION</span><span class="free-personalisation">Included</span></div>
@@ -475,6 +488,10 @@ const offerHTML = campaignActive ? `<div class="grand-opening-offer" id="grand-o
 <div class="grand-opening-time"><strong id="offer-seconds">00</strong><small>SECONDS</small></div></div></div>` : "";
 
 function priceMarkup() {
+if (is3DNamePlate) {
+const size = productSizes[selected3DSizeIndex] || productSizes[0];
+return `<span class="sale-price">${money(size.offerPrice)}</span><span class="old-price">${money(size.price)}</span><span class="discount">50% OFF</span>`;
+}
 if (isCustomLEDFrame) {
 const regularBase = Number(selectedLEDSize?.price) || originalPrice;
 const currentBase = getLEDPrice(selectedLEDSize);
@@ -500,7 +517,9 @@ container.innerHTML = `<div class="product-layout"><div>
 <div class="thumbnails" id="thumbnails"></div></div>
 <div class="product-info"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
 <h1>${product.name}</h1><div class="prices" id="product-prices">${priceMarkup()}</div>${offerHTML}
-<p class="description">${isCustomNamePlate
+<p class="description">${is3DNamePlate
+? product.description + "<br><br>" + product.features.map(feature => "• " + feature).join("<br>")
+: isCustomNamePlate
 ? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Send your picture on WhatsApp after placing your order. Our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Select your preferred size and send your picture on WhatsApp after placing your order."
@@ -515,7 +534,9 @@ ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorH
 <div class="section"><h2>Order Tracking</h2><div class="timeline"><div class="timeline-step"><span>📦</span><strong>Order Placed</strong></div><div class="timeline-step"><span>🚚</span><strong>Dispatched</strong></div><div class="timeline-step"><span>🏠</span><strong>Delivered</strong></div></div></div>
 <div class="section"><h2>Product Information</h2>
 <details class="accordion" open><summary>Product Details</summary><div class="accordion-content"><strong>${product.name}</strong><br><br>
-${isCustomNamePlate
+${is3DNamePlate
+? `Product Code: ${product.code}<br>${product.features.join("<br>")}<br>Personalization: Add your preferred house name and house number.<br>Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>Discount: 50% OFF.`
+: isCustomNamePlate
 ? `Premium black and white acrylic house name plate.<br>Picture personalisation is included.<br>Please send your picture on WhatsApp after placing your order. Our team will confirm the picture and design with you before production.<br>Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>Custom size ordering is also available.<br>Minimum custom size: ${customMinimumWidth} × ${customMinimumHeight} inches.`
 : isCustomLEDFrame
 ? `Personalized golden portrait wall frame with warm LED light.<br>Available sizes and prices:<br>${productSizes.map(s => `${productSizeLabel(s)} — ${money(campaignActive ? Number(s.offerPrice)||Number(s.price) : Number(s.price))}`).join("<br>")}<br>Send your picture on WhatsApp after placing your order.<br>Our team will confirm the picture and design before production.`
@@ -762,6 +783,15 @@ document.querySelectorAll(".size-option").forEach(function(button) {
 button.addEventListener("click",function() {
 document.querySelectorAll(".size-option").forEach(item=>item.classList.remove("active"));
 button.classList.add("active");
+if(is3DNamePlate) {
+selected3DSizeIndex = Number(button.dataset.sizeIndex);
+const selected = productSizes[selected3DSizeIndex] || productSizes[0];
+basePrice = Number(selected.offerPrice) || Number(selected.price);
+calculatedPrice = basePrice;
+document.getElementById("product-prices").innerHTML = priceMarkup();
+schema.offers.price = String(basePrice);
+return;
+}
 if(isCustomLEDFrame) {
 selectedLEDSize = productSizes[Number(button.dataset.sizeIndex)];
 basePrice = getLEDPrice(selectedLEDSize);
@@ -864,6 +894,7 @@ document.getElementById("minus").onclick=function(){if(quantity>1)quantity--;doc
 document.getElementById("plus").onclick=function(){quantity++;document.getElementById("quantity").textContent=quantity;};
 
 function getPersonalisation(){
+if(is3DNamePlate){const name=document.getElementById("custom-name").value.trim();const number=document.getElementById("custom-message").value.trim();if(!name){alert("Please enter the house name.");document.getElementById("custom-name").focus();return false;}if(!number){alert("Please enter the house number.");document.getElementById("custom-message").focus();return false;}return {name:name,message:number,artworkName:""};}
 if(!hasPersonalisation)return null;
 const name=document.getElementById("custom-name").value.trim();
 const message=document.getElementById("custom-message").value.trim();
@@ -880,6 +911,7 @@ return {name:name,message:message,artworkName:file?file.name:"",artworkFile:file
 
 function prepareOrder(){
 updateOfferCountdown();
+if(is3DNamePlate){const selected=productSizes[selected3DSizeIndex]||productSizes[0];calculatedPrice=Number(selected.offerPrice)||Number(selected.price);return true;}
 if(hasCustomSize&&!updateSizePrice())return false;
 if(isCustomLEDFrame&&!hasCustomSize){calculatedPrice=getLEDPrice(selectedLEDSize);}
 if(hasCustomPieces){updateCustomPieces();if(isKashmiriLeaf&&hasCustomSize)updateSizePrice();}
@@ -888,6 +920,7 @@ if(!isCustomLEDFrame&&!hasCustomSize&&!hasCustomPieces&&!hasZZPieces){calculated
 return true;
 }
 function selectionText(){
+if(is3DNamePlate){const selected=productSizes[selected3DSizeIndex]||productSizes[0];return "Size: "+productSizeLabel(selected);}
 if(isCustomLEDFrame && hasCustomSize) {
 return `Custom Size: ${sizeText()} (Base: ${productSizeLabel(selectedLEDSize)})`;
 }
@@ -931,7 +964,8 @@ let message="Assalam o Alaikum! I want to order:\n\n"+
 "Quantity: "+quantity+"\nUnit Price: "+money(calculatedPrice)+"\nTotal: "+money(total);
 if(personalisation){
 message+="\n\nPERSONALISATION DETAILS:";
-message+="\nName or Short Text: "+personalisation.name;
+message+=(is3DNamePlate?"\nHouse Name: ":"\nName or Short Text: ")+personalisation.name;
+if(is3DNamePlate)message+="\nHouse Number: "+personalisation.message;
 message+="\nYour Message: "+(personalisation.message||"Not provided");
 message+="\nArtwork File: "+(personalisation.artworkName||"Not provided");
 if(personalisation.artworkName)message+="\nPlease attach the selected artwork file in this WhatsApp chat.";
@@ -951,7 +985,8 @@ message+="\nPlease confirm the picture and design with me before production.";
 window.open("https://wa.me/923336461771?text="+encodeURIComponent(message),"_blank");
 };
 
-if(isCustomLEDFrame){if(hasCustomSize){updateSizePrice();}else{calculatedPrice=getLEDPrice(selectedLEDSize);}}
+if(is3DNamePlate){calculatedPrice=Number(productSizes[0]?.offerPrice)||Number(productSizes[0]?.price)||basePrice;}
+else if(isCustomLEDFrame){if(hasCustomSize){updateSizePrice();}else{calculatedPrice=getLEDPrice(selectedLEDSize);}}
 else if(isKashmiriLeaf){updateSizePrice();}
 else if(hasCustomSize){updateSizePrice();}
 else if(hasCustomPieces){updateCustomPieces();}
