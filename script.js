@@ -66,6 +66,11 @@
         revealed = true;
         setProgress(100);
         document.body.classList.add("hotani-site-loaded");
+        const loader = document.getElementById("hotani-preloader");
+        if (loader) {
+            loader.classList.add("hidden");
+            window.setTimeout(() => loader.remove(), 650);
+        }
         window.dispatchEvent(new Event("hotani:site-ready"));
     }
 
