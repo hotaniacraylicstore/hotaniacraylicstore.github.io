@@ -25,6 +25,7 @@
         "products/acrylic-mirrors/acrylic-big-circle-decor-mirrors-set/product.js",
         "products/acrylic-mirrors/self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror/product.js",
         "products/custom-plates/name-plates/black-white-acrylic-house-name-plate/product.js",
+        "products/custom-plates/name-plates/3D Custom Acrylic House Name Plate – Black & Yellow Premium Design/product.js",
         "products/custom-led-frames/custom-led-wall-frame/product.js",
         "products/render-products.js",
         "sections/announcement.js",
