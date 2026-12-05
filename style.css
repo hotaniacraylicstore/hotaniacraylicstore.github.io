@@ -1578,7 +1578,7 @@ body.hotani-site-loaded #hotani-site-content {
     body {
         width: 100%;
         max-width: 100%;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 
     #hotani-site-content {
@@ -2165,4 +2165,27 @@ body {
     height: 0;
     pointer-events: none;
   }
+}
+
+
+/* FINAL MOBILE STICKY HEADER FIX */
+@media screen and (max-width: 900px) {
+  html, body { overflow-x: clip !important; }
+  #sticky-site-header,
+  #sticky-site-header.is-hidden,
+  #sticky-site-header.hotani-mobile-fixed {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 999999 !important;
+  }
+  #hotani-mobile-header-spacer { display: none !important; }
 }
