@@ -1804,12 +1804,36 @@ body {
     color: #ffffff;
 }
 
-/* FOOTER TEXT */
+/* FOOTER TEXT — WARM IVORY AND GOLD FOR CLEAR CONTRAST */
 #site-footer h3,
+#site-footer .footer-container h3 {
+    color: #ffe3a0 !important;
+    letter-spacing: .35px;
+}
+
 #site-footer p,
-#site-footer a,
+#site-footer .footer-about p,
+#site-footer .footer-links p,
 #site-footer .footer-bottom {
-    color: #ffffff;
+    color: #fff3d8 !important;
+}
+
+#site-footer a,
+#site-footer .footer-links a {
+    color: #fff8e8 !important;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+#site-footer a:hover,
+#site-footer .footer-links a:hover {
+    color: #ffd166 !important;
+}
+
+#site-footer .footer-social-title {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #ffffff !important;
 }
 
 /* FOOTER DIVIDER */
