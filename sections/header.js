@@ -96,7 +96,7 @@
             window.requestAnimationFrame(() => {
                 const y = window.scrollY || 0;
                 const searchFocused = header.contains(document.activeElement);
-                const isMobile = window.matchMedia("(max-width: 700px)").matches;
+                const isMobile = window.matchMedia("(max-width: 900px)").matches;
 
                 // Keep the full header and search visible on phones.
                 // Desktop retains the hide-on-scroll-down behaviour.
