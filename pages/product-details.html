@@ -497,6 +497,7 @@ ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorH
 <label class="quantity-label">Quantity</label><div class="quantity-control"><button id="minus" type="button">−</button><span id="quantity">1</span><button id="plus" type="button">+</button></div>
 <button class="action-button add-button" id="add-cart">ADD TO CART</button>
 <button class="action-button buy-button" id="buy-now">BUY IT NOW — ORDER ON WHATSAPP</button></div></div>
+<section class="fbt-section" id="frequently-bought-together" style="display:none;"></section>
 <div class="benefits"><div class="benefit"><strong>Order Support</strong>Contact us for assistance</div><div class="benefit"><strong>Quality Products</strong>Made with care</div><div class="benefit"><strong>Customer Support</strong>We're Here to Help</div></div>
 <div class="section"><h2>Order Tracking</h2><div class="timeline"><div class="timeline-step"><span>📦</span><strong>Order Placed</strong></div><div class="timeline-step"><span>🚚</span><strong>Dispatched</strong></div><div class="timeline-step"><span>🏠</span><strong>Delivered</strong></div></div></div>
 <div class="section"><h2>Product Information</h2>
@@ -515,7 +516,6 @@ ${isCustomNamePlate
 : "Contact us on WhatsApp for product customization information."}</div></details></div>
 <div class="section"><h2>See It Before You Buy It</h2><p style="text-align:center;color:#888;font-size:13px">Explore our acrylic wall art and see how it can enhance your space.</p>
 <div class="video-placeholder"><div class="video-card">▶</div><div class="video-card">▶</div><div class="video-card">▶</div><div class="video-card">▶</div></div></div>
-<section class="fbt-section" id="frequently-bought-together" style="display:none;"></section>
 <h2 class="reviews-title">What Our Customers Say</h2>`;
 
 /* FREQUENTLY BOUGHT TOGETHER */
@@ -580,12 +580,17 @@ ${isCustomNamePlate
 
     function refreshBundleTotal() {
         const total = section.querySelector("#fbt-total");
-        if (total) total.textContent = money(selectedBundleTotal());
+        const sizeError = document.getElementById("size-error");
+        if (total) total.textContent = sizeError && sizeError.style.display === "block"
+            ? "Invalid Size"
+            : money(selectedBundleTotal());
     }
 
+    window.HOTANI_UPDATE_FBT_TOTAL = refreshBundleTotal;
     section.querySelectorAll(".fbt-select").forEach(input => {
         input.addEventListener("change", refreshBundleTotal);
     });
+    refreshBundleTotal();
 
     const addButton = section.querySelector("#fbt-add-selected");
     addButton.addEventListener("click", function() {
@@ -714,6 +719,7 @@ document.getElementById("calculated-price").textContent=money(calculatedPrice);
 document.getElementById("calculator-base-price").textContent=money(basePrice);
 const topPrice=document.getElementById("product-prices");if(topPrice)topPrice.innerHTML=priceMarkup();
 schema.offers.price=String(calculatedPrice);
+if(window.HOTANI_UPDATE_FBT_TOTAL)window.HOTANI_UPDATE_FBT_TOTAL();
 return true;
 }
 function setUnit(next) {
@@ -790,6 +796,7 @@ if(isBigCircle){pieces=min+Math.round((pieces-min)/5)*5;pieces=Math.min(max,piec
 input.value=pieces; selectedPieces=pieces;
 const rate=isBigCircle?getBigCirclePieceRate():getCustomPieceRate();
 calculatedPrice=rate*pieces;customLabel=pieces+" pieces";
+if(window.HOTANI_UPDATE_FBT_TOTAL)window.HOTANI_UPDATE_FBT_TOTAL();
 document.getElementById("piece-count").textContent=pieces;
 document.getElementById("pieces-total").textContent=money(calculatedPrice);
 const rateElement=document.getElementById("pieces-rate");if(rateElement)rateElement.textContent=money(rate);
@@ -819,6 +826,7 @@ updateSizePrice();
 
 function updateZZPrice(){
 calculatedPrice=selectedPieces*getZZPieceRate();customLabel=selectedPieces+" pieces";
+if(window.HOTANI_UPDATE_FBT_TOTAL)window.HOTANI_UPDATE_FBT_TOTAL();
 document.getElementById("zz-count").textContent=selectedPieces;
 document.getElementById("zz-total").textContent=money(calculatedPrice);
 const rateElement=document.getElementById("zz-piece-rate");if(rateElement)rateElement.textContent=moneyExact(getZZPieceRate());
