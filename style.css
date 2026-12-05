@@ -1857,3 +1857,119 @@ body {
         animation: none !important;
     }
 }
+
+
+/* ==========================================
+   HOTANI PREMIUM POLISH — HOME PAGE
+   Keep the established warm gold / brown identity
+========================================== */
+:root {
+    --hotani-ink: #302012;
+    --hotani-brown: #573719;
+    --hotani-gold: #b87922;
+    --hotani-gold-light: #f5d995;
+    --hotani-cream: #fffaf0;
+    --hotani-muted: #74685b;
+}
+
+#hero-banner { padding: 18px 3.5% 0; }
+.hero-slider { min-height: 500px; border-radius: 16px; isolation: isolate; box-shadow: 0 14px 36px rgba(64,36,12,.14); }
+.hero-overlay { min-height: 500px; border-radius: 16px; padding: 60px 9%; background: linear-gradient(90deg, rgba(28,18,10,.78) 0%, rgba(28,18,10,.42) 48%, rgba(28,18,10,.04) 100%); }
+.hero-content { max-width: 590px; }
+.hero-content h1 { line-height: 1.12; letter-spacing: -.7px; text-shadow: 0 2px 16px rgba(0,0,0,.18); }
+.hero-content p { max-width: 490px; color: #fff8e9; font-size: 16px; }
+.hero-button, .view-all-button, .custom-design-button, .stock-button, .feedback-button { border-radius: 4px; background: linear-gradient(135deg,#c18a36,#8e5b1e); color: #fff !important; font-weight: 700; letter-spacing: .2px; box-shadow: 0 5px 14px rgba(60,35,10,.16); transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+.hero-button:hover, .view-all-button:hover, .custom-design-button:hover, .stock-button:hover, .feedback-button:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 8px 18px rgba(60,35,10,.2); }
+.hero-arrow { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border-radius: 50%; color: var(--hotani-ink); background: rgba(255,250,240,.94); box-shadow: 0 3px 12px rgba(0,0,0,.12); }
+.hero-dot { width: 9px; height: 9px; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.55); }
+.hero-dot.active { width: 24px; border-radius: 10px; background: #f2c46b; }
+
+.section-heading { margin-bottom: 36px; }
+.section-heading h2 { color: var(--hotani-ink); font-size: clamp(24px,3vw,32px); letter-spacing: -.35px; }
+.section-heading p { color: var(--hotani-muted); line-height: 1.75; }
+.section-subtitle, .stock-label { color: #95621f; font-weight: 700; letter-spacing: 1.7px; }
+#shop-by-category, #islamic-art-collection, #wall-art-collection, #acrylic-mirrors-collection, #wall-clocks-collection, #custom-led-frames-collection { padding-top: 54px; padding-bottom: 54px; }
+#shop-by-category .category-grid { gap: 18px; }
+#shop-by-category .category-card { border-radius: 12px; box-shadow: 0 8px 22px rgba(54,35,15,.10); }
+#shop-by-category .category-card .category-info { padding: 24px 14px !important; }
+#shop-by-category .category-info h3 { font-size: 17px; font-weight: 700; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+
+.product-grid { gap: 20px; }
+.product-card { border: 1px solid rgba(126,91,48,.16); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(54,35,15,.045); }
+.product-card:hover { box-shadow: 0 12px 28px rgba(54,35,15,.12); transform: translateY(-4px); }
+.product-card img { background: #fbf8f1; }
+.product-card-content { padding: 15px; }
+.product-card h3 { color: #302012; line-height: 1.5; font-weight: 600; }
+.product-price { color: #4a2e12; }
+.sale-price { color: #a33a2a; }
+.add-to-cart-btn { border-radius: 4px; background: #3a2614; border-color: #3a2614; }
+.add-to-cart-btn:hover { background: #a66d25; border-color: #a66d25; }
+
+#shopping-benefits { padding-top: 18px; padding-bottom: 18px; border-top: 1px solid rgba(126,91,48,.12); border-bottom: 1px solid rgba(126,91,48,.12); }
+.benefits-container { gap: 14px; }
+.benefit-item { border-radius: 9px; padding: 14px 12px; background: rgba(255,250,240,.72); }
+.benefit-text h3 { color: #3b2815; font-weight: 700; }
+.benefit-text p { color: #756655; }
+
+.feedback-invitation { max-width: 760px; margin: 0 auto; padding: 34px 24px; text-align: center; background: rgba(255,250,240,.88); border: 1px solid rgba(126,91,48,.18); border-radius: 12px; box-shadow: 0 8px 24px rgba(54,35,15,.06); }
+.feedback-mark { display: block; color: #c18a36; font-family: Georgia,serif; font-size: 54px; line-height: .8; }
+.feedback-invitation h3 { margin: 12px 0 7px; color: #302012; font-size: 20px; }
+.feedback-invitation p { color: #74685b; }
+.feedback-button { display: inline-block; margin-top: 12px; padding: 12px 20px; }
+
+#newsletter .newsletter-container { max-width: 920px; margin: 0 auto; padding: 42px 24px; background: rgba(255,250,240,.84); border: 1px solid rgba(126,91,48,.16); border-radius: 12px; }
+#newsletter h2 { color: #302012; }
+#newsletter p { color: #74685b; }
+.newsletter-form input { border-radius: 4px 0 0 4px; border-color: rgba(126,91,48,.25); background: #fff; }
+.newsletter-form button { border-radius: 0 4px 4px 0; background: #8e5b1e; font-weight: 700; }
+
+#site-footer .footer-main { padding-top: 54px; padding-bottom: 42px; }
+#site-footer .footer-container { gap: 38px; }
+#site-footer .footer-about img { width: 112px; height: 76px; object-fit: contain; border-radius: 5px; }
+#site-footer .footer-about p { max-width: 280px; line-height: 1.8; }
+#site-footer .footer-links a { width: fit-content; }
+
+@media (max-width: 900px) {
+    #hero-banner { padding: 12px 2.5% 0; }
+    .hero-slider, .hero-overlay { min-height: 420px; }
+    .hero-overlay { padding: 42px 7%; }
+    #shop-by-category .category-card { height: 280px !important; min-height: 280px !important; }
+    .footer-container, .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+    #hero-banner { padding: 8px 10px 0; }
+    .hero-slider, .hero-overlay { min-height: 370px; }
+    .hero-overlay { padding: 32px 22px; background: linear-gradient(90deg,rgba(28,18,10,.78),rgba(28,18,10,.22)); }
+    .hero-content h1 { font-size: clamp(29px,8vw,39px); }
+    .hero-content p { font-size: 14px; }
+    .hero-arrow { width: 34px; height: 34px; font-size: 20px; }
+    .hero-prev { left: 8px; } .hero-next { right: 8px; }
+    #shop-by-category, #islamic-art-collection, #wall-art-collection, #acrylic-mirrors-collection, #wall-clocks-collection, #custom-led-frames-collection { padding-top: 38px; padding-bottom: 38px; }
+    .section-heading { margin-bottom: 24px; padding: 0 10px; }
+    .section-heading h2 { font-size: 24px; }
+    #shop-by-category .category-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 11px; }
+    #shop-by-category .category-card { height: 215px !important; min-height: 215px !important; border-radius: 9px; }
+    #shop-by-category .category-card .category-no-image { min-height: 215px !important; }
+    #shop-by-category .category-card .category-info { padding: 16px 8px !important; }
+    #shop-by-category .category-info h3 { font-size: 13px; }
+    .product-grid { gap: 11px; }
+    .product-card-content { padding: 10px; }
+    .product-card h3 { font-size: 12px; }
+    .product-price { font-size: 13px; }
+    .add-to-cart-btn { padding: 10px 6px; font-size: 11px; }
+    .benefits-container { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px 0; gap: 8px; }
+    .benefit-item { gap: 8px; padding: 10px 8px; }
+    .benefit-item span, .benefit-icon { font-size: 23px; }
+    .benefit-text h3 { font-size: 12px; }
+    .benefit-text p { font-size: 11px; }
+    .feedback-invitation { padding: 26px 16px; }
+    .newsletter-form { flex-direction: column; gap: 8px; }
+    .newsletter-form input, .newsletter-form button { width: 100%; border-radius: 4px; }
+    .footer-container, .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+    #site-footer .footer-main { padding: 38px 6%; }
+    #site-footer .footer-container h3 { font-size: 14px; }
+    #site-footer .footer-links a, #site-footer .footer-about p { font-size: 12px; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide-image, .product-card, .hero-button, .view-all-button, .custom-design-button, .stock-button, .feedback-button { transition: none !important; }
+}
