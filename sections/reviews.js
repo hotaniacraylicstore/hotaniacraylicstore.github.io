@@ -1,44 +1,21 @@
-
-/* HOTANI ACRYLIC STORE - CUSTOMER REVIEWS */
-
+/* HOTANI ACRYLIC STORE - CUSTOMER FEEDBACK INVITATION
+   Do not display invented testimonials or ratings.
+*/
 (function () {
     const section = document.getElementById("customer-reviews");
     if (!section) return;
-
-    const reviews = [
-        {
-            name: "Happy Customer",
-            rating: "★★★★★",
-            message: "Beautiful design and excellent product quality."
-        },
-        {
-            name: "Satisfied Customer",
-            rating: "★★★★★",
-            message: "The product looks amazing on my wall."
-        },
-        {
-            name: "Valued Customer",
-            rating: "★★★★★",
-            message: "Great finishing and a beautiful shopping experience."
-        }
-    ];
-
     section.innerHTML = `
         <div class="section-container">
             <div class="section-heading">
-                <span class="section-subtitle">Customer Feedback</span>
-                <h2>What Our Customers Say</h2>
-                <p>Experiences from our valued customers</p>
+                <span class="section-subtitle">Your Feedback Matters</span>
+                <h2>Share Your HOTANI Experience</h2>
+                <p>Purchased from us? We would love to hear your honest feedback.</p>
             </div>
-
-            <div class="reviews-grid">
-                ${reviews.map(review => `
-                    <article class="review-card">
-                        <div class="review-stars">${review.rating}</div>
-                        <p>"${review.message}"</p>
-                        <h3>${review.name}</h3>
-                    </article>
-                `).join("")}
+            <div class="feedback-invitation">
+                <span class="feedback-mark" aria-hidden="true">“</span>
+                <h3>Your review helps us serve you better.</h3>
+                <p>Tell us about your product, delivery and shopping experience.</p>
+                <a class="feedback-button" href="https://wa.me/923336461771?text=Assalam%20o%20Alaikum%2C%20I%20would%20like%20to%20share%20feedback%20about%20my%20HOTANI%20order." target="_blank" rel="noopener noreferrer">Share Feedback on WhatsApp</a>
             </div>
         </div>
     `;
