@@ -79,7 +79,7 @@
     searchButton.addEventListener("click", () => {
         if (!input.value.trim()) { input.focus(); return; }
         renderResults();
-        if (currentResults.length) window.location.href = productUrl(currentResults[0]);
+        input.focus();
     });
     document.addEventListener("click", event => {
         if (!header.querySelector(".header-search").contains(event.target)) closeResults();
