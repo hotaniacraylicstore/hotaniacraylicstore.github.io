@@ -666,7 +666,7 @@ button.classList.add("active");updateZZPrice();
 }
 
 function updateAllCalculatedPrices(){
-if(isCustomLEDFrame){basePrice=getLEDPrice(selectedLEDSize);calculatedPrice=basePrice;}
+if(isCustomLEDFrame){basePrice=getLEDPrice(selectedLEDSize);if(hasCustomSize){updateSizePrice();}else{calculatedPrice=basePrice;}}
 else if(isKashmiriLeaf){updateSizePrice();}
 else if(hasCustomSize){updateSizePrice();}
 else if(hasCustomPieces){updateCustomPieces();}
@@ -696,7 +696,7 @@ return {name:name,message:message,artworkName:file?file.name:"",artworkFile:file
 function prepareOrder(){
 updateOfferCountdown();
 if(hasCustomSize&&!updateSizePrice())return false;
-if(isCustomLEDFrame){calculatedPrice=getLEDPrice(selectedLEDSize);}
+if(isCustomLEDFrame&&!hasCustomSize){calculatedPrice=getLEDPrice(selectedLEDSize);}
 if(hasCustomPieces){updateCustomPieces();if(isKashmiriLeaf&&hasCustomSize)updateSizePrice();}
 if(hasZZPieces)updateZZPrice();
 if(!isCustomLEDFrame&&!hasCustomSize&&!hasCustomPieces&&!hasZZPieces){calculatedPrice=basePrice;customLabel="";}
@@ -760,7 +760,7 @@ message+="\nPlease confirm the picture and design with me before production.";
 window.open("https://wa.me/923336461771?text="+encodeURIComponent(message),"_blank");
 };
 
-if(isCustomLEDFrame){calculatedPrice=getLEDPrice(selectedLEDSize);}
+if(isCustomLEDFrame){if(hasCustomSize){updateSizePrice();}else{calculatedPrice=getLEDPrice(selectedLEDSize);}}
 else if(isKashmiriLeaf){updateSizePrice();}
 else if(hasCustomSize){updateSizePrice();}
 else if(hasCustomPieces){updateCustomPieces();}
