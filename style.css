@@ -2062,3 +2062,58 @@ body {
     .search-results { max-height: 55vh; }
 }
 @media (prefers-reduced-motion: reduce) { #sticky-site-header { transition: none; } }
+
+
+/* MOBILE: keep logo, menu, search and actions visible while scrolling */
+@media (max-width: 700px) {
+    #sticky-site-header,
+    #sticky-site-header.is-hidden {
+        position: sticky !important;
+        top: 0 !important;
+        transform: translateY(0) !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 10000 !important;
+        box-shadow: 0 4px 14px rgba(49,31,13,.10);
+    }
+    #site-header {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    #site-header .header-container {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        min-height: 0;
+        padding: 9px 12px 10px;
+        gap: 9px 10px;
+    }
+    #site-header .mobile-menu-btn,
+    #site-header .store-logo,
+    #site-header .header-actions {
+        display: flex !important;
+        align-items: center;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    #site-header .header-search {
+        display: flex !important;
+        order: 4;
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: 42px;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    #site-header .header-search input {
+        display: block !important;
+        min-width: 0;
+        width: 100%;
+    }
+    #main-navigation.mobile-nav-open {
+        display: block !important;
+    }
+}
