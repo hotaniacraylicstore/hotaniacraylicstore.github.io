@@ -96,8 +96,15 @@
             window.requestAnimationFrame(() => {
                 const y = window.scrollY || 0;
                 const searchFocused = header.contains(document.activeElement);
-                if (y < 100 || searchFocused || y < lastY - 6) sticky.classList.remove("is-hidden");
-                else if (y > lastY + 8) sticky.classList.add("is-hidden");
+                const isMobile = window.matchMedia("(max-width: 700px)").matches;
+
+                // Keep the full header and search visible on phones.
+                // Desktop retains the hide-on-scroll-down behaviour.
+                if (isMobile || y < 100 || searchFocused || y < lastY - 6) {
+                    sticky.classList.remove("is-hidden");
+                } else if (y > lastY + 8) {
+                    sticky.classList.add("is-hidden");
+                }
                 lastY = y;
                 ticking = false;
             });
