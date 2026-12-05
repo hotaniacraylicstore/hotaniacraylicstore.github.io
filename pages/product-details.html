@@ -964,12 +964,17 @@ let message="Assalam o Alaikum! I want to order:\n\n"+
 "Quantity: "+quantity+"\nUnit Price: "+money(calculatedPrice)+"\nTotal: "+money(total);
 if(personalisation){
 message+="\n\nPERSONALISATION DETAILS:";
-message+=(is3DNamePlate?"\nHouse Name: ":"\nName or Short Text: ")+personalisation.name;
-if(is3DNamePlate)message+="\nHouse Number: "+personalisation.message;
+if(is3DNamePlate){
+message+="\nHouse Name: "+personalisation.name;
+message+="\nHouse Number: "+personalisation.message;
+message+="\nPlease confirm the spelling and layout before production.";
+}else{
+message+="\nName or Short Text: "+personalisation.name;
 message+="\nYour Message: "+(personalisation.message||"Not provided");
 message+="\nArtwork File: "+(personalisation.artworkName||"Not provided");
 if(personalisation.artworkName)message+="\nPlease attach the selected artwork file in this WhatsApp chat.";
 message+="\nPlease share artwork proof for approval before printing.";
+}
 }
 if(isCustomNamePlate){
 message+="\n\nPICTURE PERSONALISATION:";
