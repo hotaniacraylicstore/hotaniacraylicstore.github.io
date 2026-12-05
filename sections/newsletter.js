@@ -32,7 +32,10 @@
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
-        message.textContent = "Thank you for your interest!";
-        form.reset();
+        const email = document.getElementById("newsletter-email").value.trim();
+        const subject = encodeURIComponent("HOTANI ACRYLIC STORE updates");
+        const body = encodeURIComponent("Please add me to your updates list. My email address is: " + email);
+        message.textContent = "Your email app will open so you can send your request.";
+        window.location.href = "mailto:hotaniacrylic@gmail.com?subject=" + subject + "&body=" + body;
     });
 })();
