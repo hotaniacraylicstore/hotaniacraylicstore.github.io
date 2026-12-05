@@ -108,10 +108,10 @@ window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER = {
     "kashmiri-leaf-wall-decor": ["silver-gold-leaf-mirror-wall-decor", "gold-acrylic-flower-wall-decor", "acrylic-mirrors-wall-decor"],
     "silver-gold-leaf-mirror-wall-decor": ["kashmiri-leaf-wall-decor", "gold-acrylic-flower-wall-decor", "acrylic-mirrors-wall-decor"],
     "gold-acrylic-flower-wall-decor": ["silver-gold-leaf-mirror-wall-decor", "kashmiri-leaf-wall-decor", "luxury-gold-black-roman-numeral"],
-    "acrylic-mirrors-wall-decor": ["acrylic-big-circle-decor-mirrors-set", "zz-mirrors-wall-decor", "self-adhesive-unbreakable-oval-shape-acrylic-mirror"],
-    "zz-mirrors-wall-decor": ["acrylic-mirrors-wall-decor", "acrylic-big-circle-decor-mirrors-set", "self-adhesive-unbreakable-oval-shape-acrylic-mirror"],
-    "acrylic-big-circle-decor-mirrors-set": ["zz-mirrors-wall-decor", "acrylic-mirrors-wall-decor", "self-adhesive-unbreakable-oval-shape-acrylic-mirror"],
-    "self-adhesive-unbreakable-oval-shape-acrylic-mirror": ["acrylic-big-circle-decor-mirrors-set", "acrylic-mirrors-wall-decor", "zz-mirrors-wall-decor"],
+    "acrylic-mirrors-wall-decor": ["acrylic-big-circle-decor-mirrors-set", "zz-mirrors-wall-decor", "self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror"],
+    "zz-mirrors-wall-decor": ["acrylic-mirrors-wall-decor", "acrylic-big-circle-decor-mirrors-set", "self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror"],
+    "acrylic-big-circle-decor-mirrors-set": ["zz-mirrors-wall-decor", "acrylic-mirrors-wall-decor", "self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror"],
+    "self-adhesive-unbreakable-imported-oval-shape-acrylic-mirror": ["acrylic-big-circle-decor-mirrors-set", "acrylic-mirrors-wall-decor", "zz-mirrors-wall-decor"],
     "black-white-acrylic-house-name-plate": ["custom-led-wall-frame", "luxury-gold-black-roman-numeral", "gold-acrylic-flower-wall-decor"],
     "custom-led-wall-frame": ["black-white-acrylic-house-name-plate", "gold-acrylic-bismillah", "luxury-gold-black-roman-numeral"]
 };
