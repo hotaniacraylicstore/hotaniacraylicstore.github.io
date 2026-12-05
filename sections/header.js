@@ -85,57 +85,15 @@
         if (!header.querySelector(".header-search").contains(event.target)) closeResults();
     });
 
-    // Mobile: pin the header after its original position has scrolled away.
-    // A spacer preserves the document layout while the header is fixed.
+    // Mobile browsers use native CSS sticky positioning for reliability.
     const sticky = document.getElementById("sticky-site-header");
     if (sticky) {
-        let spacer = document.getElementById("hotani-mobile-header-spacer");
-        if (!spacer) {
-            spacer = document.createElement("div");
-            spacer.id = "hotani-mobile-header-spacer";
-            spacer.setAttribute("aria-hidden", "true");
-            sticky.insertAdjacentElement("afterend", spacer);
-        }
-
-        let headerStart = 0;
-        let ticking = false;
-
-        function measureHeaderStart() {
-            sticky.classList.remove("hotani-mobile-fixed");
-            spacer.style.height = "0px";
-            headerStart = window.scrollY + sticky.getBoundingClientRect().top;
-            updateMobileHeader();
-        }
-
-        function updateMobileHeader() {
-            const mobile = window.matchMedia("(max-width: 900px)").matches;
-            const shouldPin = mobile && window.scrollY >= headerStart;
-            sticky.classList.toggle("hotani-mobile-fixed", shouldPin);
-            spacer.style.height = shouldPin ? sticky.offsetHeight + "px" : "0px";
-
-            // Desktop keeps the original hide-on-scroll-down interaction.
-            if (!mobile) {
-                const y = window.scrollY || 0;
-                const searchFocused = header.contains(document.activeElement);
-                if (y < 100 || searchFocused) sticky.classList.remove("is-hidden");
-            } else {
-                sticky.classList.remove("is-hidden");
-            }
-        }
-
+        sticky.classList.remove("is-hidden", "hotani-mobile-fixed");
         window.addEventListener("scroll", () => {
-            if (ticking) return;
-            ticking = true;
-            window.requestAnimationFrame(() => {
-                updateMobileHeader();
-                ticking = false;
-            });
+            if (window.matchMedia("(max-width: 900px)").matches) {
+                sticky.classList.remove("is-hidden", "hotani-mobile-fixed");
+            }
         }, { passive: true });
-
-        window.addEventListener("resize", measureHeaderStart, { passive: true });
-        window.addEventListener("load", measureHeaderStart, { once: true });
-        header.addEventListener("focusin", () => sticky.classList.remove("is-hidden"));
-        measureHeaderStart();
     }
 
     // Mobile menu toggles the existing navigation list.
