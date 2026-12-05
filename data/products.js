@@ -86,6 +86,36 @@ window.HOTANI_PRODUCTS_DATA = {
 
 };
 
+/* ==========================================
+   FREQUENTLY BOUGHT TOGETHER
+   Curated product pairings for each product.
+   Keep each product's recommendations separate.
+========================================== */
+
+window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER = {
+    "fabi-ayyi-ala-i-rabbikuma-tukazziban": ["round-ayatul-kursi", "gold-acrylic-bismillah", "hasbunallahu-wa-nimal-wakeel"],
+    "gold-acrylic-bismillah": ["horizontal-kalma-tayyiba", "round-ayatul-kursi", "mashaallah-gold-acrylic"],
+    "hasbunallahu-wa-nimal-wakeel": ["mashaallah-la-quwwata", "round-kalma-tayyiba", "gold-acrylic-bismillah"],
+    "horizontal-kalma-tayyiba": ["round-kalma-tayyiba", "gold-acrylic-bismillah", "islamic-3-frame-vertical-wall-art"],
+    "islamic-3-frame-vertical-wall-art": ["round-ayatul-kursi", "horizontal-kalma-tayyiba", "mashaallah-islamic-wall-art"],
+    "islamic-kitchen-bismillah-alhamdulillah": ["gold-acrylic-bismillah", "mashaallah-gold-acrylic", "round-kalma-tayyiba"],
+    "mashaallah-gold-acrylic": ["mashaallah-islamic-wall-art", "gold-acrylic-bismillah", "round-ayatul-kursi"],
+    "mashaallah-islamic-wall-art": ["mashaallah-gold-acrylic", "horizontal-kalma-tayyiba", "round-kalma-tayyiba"],
+    "mashaallah-la-quwwata": ["hasbunallahu-wa-nimal-wakeel", "mashaallah-islamic-wall-art", "gold-acrylic-bismillah"],
+    "round-ayatul-kursi": ["round-kalma-tayyiba", "gold-acrylic-bismillah", "fabi-ayyi-ala-i-rabbikuma-tukazziban"],
+    "round-kalma-tayyiba": ["round-ayatul-kursi", "horizontal-kalma-tayyiba", "gold-acrylic-bismillah"],
+    "luxury-gold-black-roman-numeral": ["gold-acrylic-flower-wall-decor", "acrylic-mirrors-wall-decor", "acrylic-big-circle-decor-mirrors-set"],
+    "kashmiri-leaf-wall-decor": ["silver-gold-leaf-mirror-wall-decor", "gold-acrylic-flower-wall-decor", "acrylic-mirrors-wall-decor"],
+    "silver-gold-leaf-mirror-wall-decor": ["kashmiri-leaf-wall-decor", "gold-acrylic-flower-wall-decor", "acrylic-mirrors-wall-decor"],
+    "gold-acrylic-flower-wall-decor": ["silver-gold-leaf-mirror-wall-decor", "kashmiri-leaf-wall-decor", "luxury-gold-black-roman-numeral"],
+    "acrylic-mirrors-wall-decor": ["acrylic-big-circle-decor-mirrors-set", "zz-mirrors-wall-decor", "self-adhesive-unbreakable-oval-shape-acrylic-mirror"],
+    "zz-mirrors-wall-decor": ["acrylic-mirrors-wall-decor", "acrylic-big-circle-decor-mirrors-set", "self-adhesive-unbreakable-oval-shape-acrylic-mirror"],
+    "acrylic-big-circle-decor-mirrors-set": ["zz-mirrors-wall-decor", "acrylic-mirrors-wall-decor", "self-adhesive-unbreakable-oval-shape-acrylic-mirror"],
+    "self-adhesive-unbreakable-oval-shape-acrylic-mirror": ["acrylic-big-circle-decor-mirrors-set", "acrylic-mirrors-wall-decor", "zz-mirrors-wall-decor"],
+    "black-white-acrylic-house-name-plate": ["custom-led-wall-frame", "luxury-gold-black-roman-numeral", "gold-acrylic-flower-wall-decor"],
+    "custom-led-wall-frame": ["black-white-acrylic-house-name-plate", "gold-acrylic-bismillah", "luxury-gold-black-roman-numeral"]
+};
+
 
 /* ==========================================
    PRODUCT HELPER FUNCTIONS
