@@ -95,6 +95,12 @@ id:"custom-plates",
 name:"Custom Name & Number Plates",
 description:"Personalized designs made for you.",
 link:"custom-plates.html"
+},
+{
+id:"custom-led-frames",
+name:"Custom LED Frames",
+description:"Personalized golden portrait frames with warm LED lighting.",
+link:"collections.html?category=custom-led-frames"
 }
 ];
 
@@ -104,6 +110,8 @@ const selectedName=category==="accessories"
 ? "Acrylic Accessories"
 : category==="wall-decor"
 ? "Wall Decor"
+: category==="custom-led-frames"
+? "Custom LED Frames"
 : "Collection";
 
 document.getElementById("page-title").textContent=selectedName;
