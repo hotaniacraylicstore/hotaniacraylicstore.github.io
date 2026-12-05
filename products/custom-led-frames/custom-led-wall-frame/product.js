@@ -87,6 +87,8 @@
         customSize: {
             enabled: true,
             units: ["Inches", "Feet"],
+            minimumWidth: 10,
+            minimumHeight: 12,
             width: true,
             height: true
         },
