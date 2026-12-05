@@ -34,10 +34,15 @@
                     <a href="pages/terms.html">Terms & Conditions</a>
                 </div>
 
-                <div class="footer-links">
+                <div class="footer-links footer-contact">
                     <h3>Contact</h3>
+                    <a href="mailto:hotaniacrylic@gmail.com">hotaniacrylic@gmail.com</a>
                     <a href="pages/contact.html">Get in Touch</a>
                     <p>Pakistan</p>
+                    <h3 class="footer-social-title">Follow Us</h3>
+                    <a href="https://www.instagram.com/hotani.acrylic.store/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.tiktok.com/@hotaniacrylicstore" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    <a href="https://www.facebook.com/profile.php?id=61597167480489" target="_blank" rel="noopener noreferrer">Facebook</a>
                 </div>
 
             </div>
